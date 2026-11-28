@@ -1,4 +1,4 @@
-;; kanata config for the AlphaGrip AG-5, tuned for writing code  (v8, Swiss French)
+;; kanata config for the AlphaGrip AG-5, tuned for writing code  (v9, Swiss French)
 ;;
 ;; Works with the system layout "French (Switzerland)" (xkb ch(fr)); no switching
 ;; to US needed.
@@ -33,9 +33,11 @@
 ;;   - RED shift (either thumb) = digits and $ # * / + - = @ as the firmware sends them.
 ;;   - Hold SPACE = stock green symbols that green no longer gives, on the same keys:
 ;;       G ~   R %   M ^   N ?   P `   B \   A @
-;;   - Hold TAB -> NAV: arrows under right fingertips (N I O P), Home/PgDn/PgUp/End
-;;     on the outer ends, H/M word jumps; left fingertips Shift/Ctrl/Alt/Super;
-;;     left outer ends clipboard; C Y K L arrows as printed in red; J = Esc.
+;;   - Hold TAB -> NAV: right index is a d-pad (M up, N left, U right, H down);
+;;     word left/right on I ,  Home/End on O .  PgUp/PgDn on P B.
+;;     Left index edits (T copy, F paste, G redo, R undo); left fingertips
+;;     E S A = Shift Ctrl Alt; D Del, W cut, Q Super; C Y K L arrows as printed
+;;     in red; J = Esc.
 ;;   - Ent and BkSp: tap as usual, hold for Ctrl and Alt.
 ;;   - Chords: D+W = Esc, , + . = delete word.
 ;;
@@ -161,13 +163,15 @@
 )
 
 ;; NAV (hold Tab). Undo/redo use the Y position, which is Z on QWERTZ.
+;; Right index is a d-pad (M up, H down, N/U left/right); further fingers go
+;; back (inner end) or forward (outer end) by word, line, page.
 (deflayer nav
-  C-S-y                                 C-rght
-  lsft C-v                              left home
-  del                                   C-left
-  lctl C-c                              down pgdn
-  lalt C-x                              up   pgup
-  lmet C-y                              rght end
+  C-S-y                                 up
+  C-c  C-v                              left   rght
+  C-y                                   down
+  lsft del                              C-left C-rght
+  lctl C-x                              home   end
+  lalt lmet                             pgup   pgdn
   esc _  up rght left down              _ _  _ _ _ _
   _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 )

@@ -57,9 +57,11 @@ Chords (press both within 35 ms, outer rocker ends): `D`+`W` = Esc, `,`+`.` = Ct
 `E )  D (  S }  W {  A ]  Q [  O <  . >`. Six keys are changed for coding:
 `G -  T ;  R :  M ->  N =  B =>`. Unchanged: `F "  U !  H _  I &  , |  P '`.
 
-**Nav**: right fingertips `N I O P` = ← ↓ ↑ → (vim order), outer ends `U , . B` = Home PgDn
-PgUp End, `H`/`M` = word left/right. Left fingertips `T E S A` = Shift Ctrl Alt Super (hold to
-select). Left outer ends `F D W Q` = paste copy cut undo, `G` = redo, `R` = Del, `J` = Esc.
+**Nav**: the right index is a d-pad, `M` ↑, `H` ↓, `N` ←, `U` →. The other right rockers go
+back on the fingertip end and forward on the outer end: `I`/`,` = word left/right, `O`/`.` =
+Home/End, `P`/`B` = PgUp/PgDn. The left index edits: `T` copy, `F` paste, `R` undo, `G` redo.
+Left fingertips `E S A` = Shift Ctrl Alt (hold to select). `D` = Del, `W` = cut, `Q` = Super,
+`J` = Esc.
 
 Drawn as you hold it (left hand on the left). Each key shows the output, stock letter in the corner:
 

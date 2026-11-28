@@ -177,11 +177,11 @@ const LAYERS={
   c:['↑','nav'],y:['→','nav'],k:['←','nav'],l:['↓','nav']}},
  sym:{desc:'Hold Space. The stock green symbols that the green layer no longer gives, on the same keys, plus @.',held:'spc',map:{
   g:['~','sym'],r:['%','op'],m:['^','op'],n:['?','sym'],p:['`','brk'],b:['\\','sym'],a:['@','sym']}},
- nav:{desc:'Hold Tab. Arrows under the right fingertips in vim order, Home/PgDn/PgUp/End on the outer ends, word jumps on H and M. Left fingertips hold Shift, Ctrl, Alt and Super for selecting; left outer ends handle the clipboard.',held:'tab',map:{
-  n:['←','nav'],i:['↓','nav'],o:['↑','nav'],p:['→','nav'],u:['Home','nav'],',':['PgDn','nav'],'.':['PgUp','nav'],b:['End','nav'],
-  h:['← word','nav'],m:['word →','nav'],
-  t:['Shift','mod'],e:['Ctrl','mod'],s:['Alt','mod'],a:['Super','mod'],
-  f:['paste','edit'],d:['copy','edit'],w:['cut','edit'],q:['undo','edit'],g:['redo','edit'],r:['Del','edit'],
+ nav:{desc:'Hold Tab. The right index is a d-pad: M up, H down, N left, U right. The other right fingers move back on the fingertip end and forward on the outer end: by word, to Home/End, by page. The left index edits (copy, paste, undo, redo); the left fingertips E, S and A hold Shift, Ctrl and Alt for selecting.',held:'tab',map:{
+  m:['↑','nav'],n:['←','nav'],u:['→','nav'],h:['↓','nav'],
+  i:['← word','nav'],',':['word →','nav'],o:['Home','nav'],'.':['End','nav'],p:['PgUp','nav'],b:['PgDn','nav'],
+  e:['Shift','mod'],s:['Ctrl','mod'],a:['Alt','mod'],q:['Super','mod'],
+  t:['copy','edit'],f:['paste','edit'],w:['cut','edit'],r:['undo','edit'],g:['redo','edit'],d:['Del','edit'],
   c:['↑','nav'],y:['→','nav'],k:['←','nav'],l:['↓','nav'],j:['Esc','edit']}}
 };
 const TABS=['base','green','red','sym','nav'];

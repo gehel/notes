@@ -25,3 +25,10 @@
   Y/Z correct, green brackets correct.
 - Added Klavaro layouts `alphagripgreen_us` / `alphagripred_us` (basic courses for the green
   and red layers) and symbol drills (`.words`, `.paragraphs`).
+- Rearranged Nav (config v9). Right index is now a d-pad (`M` ↑, `H` ↓, `N` ←, `U` →); the
+  other right rockers go back on the fingertip end and forward on the outer end (`I`/`,`
+  word, `O`/`.` Home/End, `P`/`B` PgUp/PgDn). Left index edits (`T` copy, `F` paste, `R`
+  undo, `G` redo). Modifiers moved one finger out (`E S A` = Shift Ctrl Alt, `Q` Super) so
+  Shift and Ctrl stay on separate rockers; `D` = Del. `kanata --check` passes; cheat sheet
+  and `layer-nav.png` updated (re-rendered with headless Chromium). Installed to
+  `/etc/kanata/` and checked on the device: works.
