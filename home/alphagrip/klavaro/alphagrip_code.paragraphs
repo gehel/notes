@@ -1,0 +1,14 @@
+fn main() { let v: Vec<u8> = vec![]; let s = String::new(); println!("{}", s); }
+def __init__(self, items): self._items = items; self.name = ""; self.ok = not self._items
+match x { Some(v) => v, None => return Err(e), _ => 0 }
+if (a != b && !done || x == y) { *ptr = 0; p->next = NULL; }
+const add = (a, b) => a * b - c / d; let ok = !(a == b) || (c != d);
+use std::collections::HashMap; let mut m: HashMap<&str, i32> = HashMap::new();
+for (int i = 0; i < max_size; i++) { total = total * 2 - data[i] / scale; }
+user = {"name": "guillaume", "tags": ["dev", "linux"], "active": True}
+let result = items.iter().map(|x| x * 2).filter(|x| *x != 0).collect::<Vec<_>>();
+self->buffer[index] = (value & mask) | flags; return_code = -1;
+for i in range(10): total += values[i] * 2 % 7; print(f"{i}: {total:.2f}")
+ssh user@host "ls ~/.config/kanata" && echo "status: $?" || exit 1
+let x = if n % 2 == 0 { n / 2 } else { 3 * n + 1 }; // collatz step
+@app.route("/api/v1/items/<int:id>") def get(id): return items.get(id) or abort(404)

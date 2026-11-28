@@ -1,0 +1,4 @@
+# /etc/udev/rules.d/99-uinput.rules
+# Give the input group read/write access to /dev/uinput, so the _kanata
+# service user (member of input) can create kanata's virtual keyboard.
+KERNEL=="uinput", MODE="0660", GROUP="input", OPTIONS+="static_node=uinput"
