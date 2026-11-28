@@ -1,0 +1,179 @@
+;; kanata config for the AlphaGrip AG-5, tuned for writing code  (v8, Swiss French)
+;;
+;; Works with the system layout "French (Switzerland)" (xkb ch(fr)); no switching
+;; to US needed.
+;;
+;; Why this is needed: kanata reads and sends key POSITIONS (scancodes), and the
+;; OS layout turns positions into characters. The AlphaGrip firmware was built
+;; for US: its green/red symbols are US shift+key combos (green E = Shift+9 = "("
+;; on US, but ")" on Swiss French). This config translates every symbol key from
+;; US to Swiss French, so the printed legends come out right, and the Sym layer
+;; emits Swiss French positions. It also swaps Y and Z (QWERTZ).
+;;
+;; Physical layout (from the unit itself):
+;;   BACK, each grip, top to bottom: small key, index rocker, small key,
+;;   middle rocker, ring rocker, pinky rocker. Rockers are horizontal:
+;;   inner end (fingertip, rest position) / outer end (reach).
+;;     Left hand:  G small | T (inner) – F (outer) | R small
+;;                 E – D (middle) | S – W (ring) | A – Q (pinky)
+;;     Right hand: M small | N (inner) – U (outer) | H small
+;;                 I – ,  (middle) | O – .  (ring) | P – B  (pinky)
+;;   TOP, left thumb:  J V (far), cluster C Y / K L
+;;   TOP, right thumb: X Z (far), cluster Ent BkSp / Space Tab
+;;
+;; Layers:
+;;   The green and red shifts are handled inside the AlphaGrip and send no key of
+;;   their own, but every green/red key sends a unique US shift+key combination
+;;   (measured with evtest). Those combinations are remapped here, so:
+;;   - GREEN shift (either thumb) = coding symbols:
+;;       left:  G -   T ;  F "   R :   E ) D (   S } W {   A ] Q [
+;;       right: M ->  N =  U !   H _   I & , |   O < . >   P '   B =>
+;;     (codes measured per key with agmap.sh; brackets stay as the firmware sends
+;;      them: closers on the inner rocker ends, openers on the outer ends)
+;;   - RED shift (either thumb) = digits and $ # * / + - = @ as the firmware sends them.
+;;   - Hold SPACE = stock green symbols that green no longer gives, on the same keys:
+;;       G ~   R %   M ^   N ?   P `   B \   A @
+;;   - Hold TAB -> NAV: arrows under right fingertips (N I O P), Home/PgDn/PgUp/End
+;;     on the outer ends, H/M word jumps; left fingertips Shift/Ctrl/Alt/Super;
+;;     left outer ends clipboard; C Y K L arrows as printed in red; J = Esc.
+;;   - Ent and BkSp: tap as usual, hold for Ctrl and Alt.
+;;   - Chords: D+W = Esc, , + . = delete word.
+;;
+;; Side effect: white Shift + a red digit key now gives the green symbol that
+;; shares its code (e.g. white Shift + red E = ":" instead of "%").
+;;
+;; Run:  kanata --cfg ~/.config/kanata/alphagrip.kbd
+;; Panic exit: hold Left Ctrl + Space + Esc.
+
+(defcfg
+  process-unmapped-keys yes
+  concurrent-tap-hold yes
+  ;; keyboard interface only, so the trackball is left alone
+  linux-dev /dev/input/by-id/usb-SEJIN_AlphaGrip_AG5_USB_Keyboard-event-kbd
+)
+
+(defsrc
+  ;; left back                          right back
+  g                                     m        ;; index, small key above rocker
+  t f                                   n u      ;; index rocker  (inner, outer)
+  r                                     h        ;; index, small key below rocker
+  e d                                   i ,      ;; middle rocker (inner, outer)
+  s w                                   o .      ;; ring rocker   (inner, outer)
+  a q                                   p b      ;; pinky rocker  (inner, outer)
+  ;; left thumb                         right thumb
+  j v  c y k l                          x z  ret bspc spc tab
+  ;; symbol keys the firmware sends (US positions), translated below
+  grv 1 2 3 4 5 6 7 8 9 0 min eql [ ] \ ; ' /
+)
+
+;; ---- Swiss French output for each character -------------------------------
+;; (unshift ...) drops a Shift that the AlphaGrip firmware may be holding.
+(defalias
+  ch-grave  (macro S-eql spc)              ;; `  (dead grave + space)
+  ch-tilde  (macro (unshift ralt eql) spc) ;; ~  (dead tilde + space)
+  ch-caret  (macro (unshift eql) spc)      ;; ^  (dead circumflex + space)
+  ch-excl   S-]                            ;; !
+  ch-at     (unshift ralt 2)               ;; @
+  ch-hash   (unshift ralt 3)               ;; #
+  ch-dollar (unshift \)                    ;; $
+  ch-pct    S-5                            ;; %
+  ch-amp    S-6                            ;; &
+  ch-star   S-3                            ;; *
+  ch-lpar   S-8                            ;; (
+  ch-rpar   S-9                            ;; )
+  ch-minus  (unshift /)                    ;; -
+  ch-under  S-/                            ;; _
+  ch-eq     S-0                            ;; =
+  ch-plus   S-1                            ;; +
+  ch-lbrk   (unshift ralt [)               ;; [
+  ch-rbrk   (unshift ralt ])               ;; ]
+  ch-lcur   (unshift ralt ')               ;; {
+  ch-rcur   (unshift ralt \)               ;; }
+  ch-bsl    (unshift ralt 102d)            ;; \
+  ch-pipe   (unshift ralt 7)               ;; |
+  ch-semi   S-,                            ;; ;
+  ch-colon  S-.                            ;; :
+  ch-apos   (unshift min)                  ;; '
+  ch-dquo   S-2                            ;; "
+  ch-lt     (unshift 102d)                 ;; <
+  ch-gt     S-102d                         ;; >
+  ch-slash  S-7                            ;; /
+  ch-quest  S-min                          ;; ?
+  ch-arrow  (macro (unshift /) S-102d)     ;; ->
+  ch-fat    (macro S-0 S-102d)             ;; =>
+)
+
+;; ---- What each AlphaGrip key sends (measured) -> what you get ---------
+;; (fork <code without shift> <code with shift> (lsft rsft))
+;; The firmware sends US codes; each line lists which key sends them.
+(defalias
+  us-grv  (fork @ch-apos  @ch-minus (lsft rsft))   ;; green P -> '      green G -> -
+  us-1    (fork 1 @ch-excl   (lsft rsft))          ;; red T 1           green U !
+  us-2    (fork 2 @ch-at     (lsft rsft))          ;; red N 2           red J @
+  us-3    (fork 3 @ch-hash   (lsft rsft))          ;; red F 3           red G #
+  us-4    (fork 4 @ch-dollar (lsft rsft))          ;; red U 4           red M $
+  us-5    (fork 5 @ch-colon  (lsft rsft))          ;; red E 5           green R -> :
+  us-6    (fork 6 @ch-arrow  (lsft rsft))          ;; red I 6           green M -> ->
+  us-7    (fork 7 @ch-amp    (lsft rsft))          ;; red S 7           green I &
+  us-8    (fork 8 @ch-star   (lsft rsft))          ;; red O 8           red . *
+  us-9    (fork 9 @ch-lpar   (lsft rsft))          ;; red A 9           green D (
+  us-0    (fork 0 @ch-rpar   (lsft rsft))          ;; red P 0           green E )
+  us-min  (fork @ch-minus @ch-under (lsft rsft))   ;; red W -           green H _
+  us-eql  (fork @ch-eq    @ch-plus  (lsft rsft))   ;; red Q =           red D +
+  us-lbr  (fork @ch-lbrk  @ch-lcur  (lsft rsft))   ;; green Q [         green W {
+  us-rbr  (fork @ch-rbrk  @ch-rcur  (lsft rsft))   ;; green A ]         green S }
+  us-bsl  (fork @ch-fat   @ch-pipe  (lsft rsft))   ;; green B -> =>     green , |
+  us-sem  (fork @ch-semi  @ch-colon (lsft rsft))   ;; (not sent by the AlphaGrip)
+  us-apo  (fork @ch-semi  @ch-dquo  (lsft rsft))   ;; green T -> ;      green F "
+  us-com  (fork , @ch-lt (lsft rsft))              ;; comma             green O <
+  us-dot  (fork . @ch-gt (lsft rsft))              ;; period            green . >
+  us-sla  (fork @ch-slash @ch-eq    (lsft rsft))   ;; red B /           green N -> =
+
+  ;; right thumb: tap for the key, hold for a layer or modifier
+  spc (tap-hold-release 200 200 spc  (layer-while-held sym))
+  tab (tap-hold-release 200 200 tab  (layer-while-held nav))
+  ret (tap-hold-release 200 200 ret  lctl)
+  bsp (tap-hold-release 200 200 bspc lalt)
+)
+
+(deflayer base
+  g                                     m
+  t f                                   n u
+  r                                     h
+  e d                                   i @us-com
+  s w                                   o @us-dot
+  a q                                   p b
+  j v  c z k l                          x y  @ret @bsp @spc @tab      ;; QWERTZ: Y<->Z swapped
+  @us-grv @us-1 @us-2 @us-3 @us-4 @us-5 @us-6 @us-7 @us-8 @us-9 @us-0
+  @us-min @us-eql @us-lbr @us-rbr @us-bsl @us-sem @us-apo @us-sla
+)
+
+;; SPACE layer (hold Space): symbols green no longer gives, at their printed spot
+(deflayer sym
+  @ch-tilde                             @ch-caret
+  _ _                                   @ch-quest _
+  @ch-pct                               _
+  _ _                                   _ _
+  _ _                                   _ _
+  @ch-at _                              @ch-grave @ch-bsl
+  _ _  _ _ _ _                          _ _  _ _ _ _
+  _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+)
+
+;; NAV (hold Tab). Undo/redo use the Y position, which is Z on QWERTZ.
+(deflayer nav
+  C-S-y                                 C-rght
+  lsft C-v                              left home
+  del                                   C-left
+  lctl C-c                              down pgdn
+  lalt C-x                              up   pgup
+  lmet C-y                              rght end
+  esc _  up rght left down              _ _  _ _ _ _
+  _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+)
+
+;; Chords: outer ends of two adjacent rockers, pressed within 35 ms
+(defchordsv2
+  (d w) esc     35 all-released (sym nav)   ;; left middle + ring reach
+  (, .) C-bspc  35 all-released (sym nav)   ;; right middle + ring reach: delete word
+)

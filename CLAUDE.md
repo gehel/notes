@@ -40,6 +40,9 @@ document in the area:
 - `home/mealie/` — self-hosted Mealie on Infomaniak managed Kubernetes (Helm values,
   kustomize manifests, setup procedure). No `config-review.md`: open items live in its README.
   The kubeconfig stays in `~/.kube/`, never in the repo.
+- `home/alphagrip/` — an AlphaGrip AG-5 handheld keyboard remapped with kanata for coding
+  (Swiss French output, green/red shift layers) and the Klavaro files used to learn it. The
+  config is installed to `/etc/kanata/`; edit it here, then copy and restart the service.
 - `home/rc-car/` — a home-built RC car and its FrSky X-Lite / OpenTX radio setup. Radio
   backups (`.otx` from OpenTX Companion) are committed under `backups/`.
 

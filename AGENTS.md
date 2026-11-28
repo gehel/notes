@@ -10,7 +10,7 @@ Key areas:
 - `planning/` — TaskJuggler project plans (.tjp files)
 - `plantuml/` — Architecture diagrams (.puml files)
 - Topic dirs (`elasticsearch/`, `wdqs/`, `maps/`, `mediawiki/`, etc.) — free-form .txt/.md notes
-- `home/` — Personal home infrastructure notes (network, home-assistant, mealie)
+- `home/` — Personal home infrastructure notes (network, home-assistant, mealie, rc-car, alphagrip)
 
 ## Key Commands and Tools
 

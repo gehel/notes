@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AlphaGrip coding layers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: practical reference card for learning a keymap on an unusual device.
+   IDEA: a wiring-style schematic: each finger is a row, each rocker a pair of boxes, nothing decorative.
+   PICTURE: back keys as two mirrored hand panels, thumb keys as two clusters around the trackball.
+   COLOUR and TYPE: deep green ground, light keycaps, coloured underlines by kind; Inter Tight + Inter, mono glyphs.
+   LAYOUT: title, layer switch, back schematic, thumb schematic, front panel, then chords and notes. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0e1513);--ink:light-dark(#10201c,#e6efe9);--mute:light-dark(#4d615b,#9fb3ab);
+  --hero:#00463c;--heroInk:#e6f5c8;--line:light-dark(#d5e0db,#25332f);
+  --brk:#0a5cff;--op:#00a05a;--sym:#7a5cf0;--nav:#e0a000;--edit:#0f97bf;--mod:#ff6f59;--num:#8a9690}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;font-variant-ligatures:none}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.6vw,48px)}h2{font-size:clamp(22px,3vw,30px);margin-bottom:8px}
+h3{font-size:17px;margin:0 0 4px;color:var(--heroInk);font-weight:600}
+.hero{background:var(--hero);color:var(--heroInk)}
+.hero p{max-width:72ch;margin:12px 0 0;color:#cfe3c0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 8px}
+.tabs button{font:600 16px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #6fa38f;background:transparent;color:var(--heroInk);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--heroInk);color:var(--hero);border-color:var(--heroInk)}
+.tabs button:focus-visible{outline:3px solid #ffb400;outline-offset:2px}
+#desc{min-height:3em;color:#cfe3c0;margin:6px 0 18px;max-width:78ch}
+.view{background:#00362f;border-radius:18px;padding:clamp(12px,2vw,22px);margin-bottom:18px}
+.view .sub{font-size:14px;color:#a9c9b8;margin:0 0 14px}
+/* back */
+.hands{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(12px,4vw,56px)}
+.hand .hl{font-size:13px;font-weight:600;color:#b9d3ad;margin-bottom:6px;display:flex;justify-content:space-between}
+.row{display:grid;grid-template-columns:3.6em minmax(0,1fr) minmax(0,1fr);gap:6px;align-items:center;margin-bottom:8px}
+.hand.r .row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 3.6em}
+.fn{font-size:12px;color:#8fb3a2;text-align:center}
+.pair{grid-column:span 2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px;background:#0c1311;border-radius:16px;padding:4px}
+.single{grid-column:span 2;display:flex;justify-content:center;padding:0 4px}
+.single .k{border-radius:999px;height:clamp(40px,5vw,52px);width:calc(50% - 2px)}
+
+/* keys */
+.k{position:relative;background:#eef3ef;color:#10201c;border-radius:11px;border:1px solid #b9c8c0;box-shadow:inset 0 -3px 0 #c6d3cc;
+  height:clamp(50px,6.4vw,66px);display:grid;place-items:center;padding:2px 4px}
+.k b{font:700 clamp(15px,2.3vw,24px)/1 "JetBrains Mono",ui-monospace,monospace;white-space:nowrap}
+.k b.w{font-size:clamp(11px,1.5vw,16px)}
+.k small{position:absolute;top:3px;left:7px;font-size:12px;font-weight:600;color:#5d6e67}
+.k::after{content:"";position:absolute;left:18%;right:18%;bottom:5px;height:4px;border-radius:3px;background:var(--c,transparent)}
+.k em{position:absolute;bottom:9px;left:0;right:0;text-align:center;font-style:normal;font-size:11px;font-weight:600;color:#c94d3a}
+.k.rest{border:2px solid #00a05a}
+.k.off b{opacity:.25;font-weight:500}
+.k.held{background:var(--mod);color:#fff;border-color:#c94d3a;box-shadow:inset 0 -3px 0 #c94d3a}.k.held small{color:#ffe2dc}
+.k.chord{outline:3px dashed #ffb400;outline-offset:-4px}
+.k.deco{background:#26302d;color:#cfd8d3;border-color:#3b4844;box-shadow:none}.k.deco b{font:600 13px Inter,sans-serif}
+.k.deco.held{background:var(--mod);border-color:#c94d3a;color:#fff}
+/* thumbs */
+.thumbs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(10px,3vw,40px);align-items:center}
+.tc .hl{font-size:13px;font-weight:600;color:#b9d3ad;margin-bottom:6px;text-align:center}
+.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.lab{font-size:12px;color:#8fb3a2;text-align:center;align-self:center}
+.mid{display:grid;gap:8px;justify-items:center;font-size:12px;color:#8fb3a2}
+.ball{width:clamp(56px,9vw,96px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 35%,#55605c,#121715 60%);border:6px solid #26302d}
+.mb{width:42px;height:34px;border-radius:10px;background:#26302d;border:1px solid #3b4844}
+.farL{transform:translateX(30%)}.farR{transform:translateX(-30%)}.sg{color:#5fd36f}.sr{color:#f3a0a8}
+/* front */
+.front{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.front .k{height:44px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;margin-top:6px;color:#cfe3c0}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.note{font-size:14px;color:var(--mute);margin-top:12px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:clamp(24px,4vw,56px)}
+table{border-collapse:collapse;width:100%;margin-top:10px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td code,.kk{font:600 15px "JetBrains Mono",ui-monospace,monospace;white-space:nowrap}
+.kk{display:inline-block;padding:1px 8px;border:1px solid var(--line);border-bottom-width:3px;border-radius:6px}
+ol{padding-inline-start:20px}ol li{margin:6px 0}
+.foot{border-top:1px solid var(--line)}
+@media(max-width:640px){
+  .hands{grid-template-columns:minmax(0,1fr);gap:18px}
+  .thumbs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mid{grid-column:1/-1;grid-row:2;grid-auto-flow:column;align-items:center}
+  .front{grid-template-columns:repeat(5,minmax(0,1fr))}.front .k b{font-size:10px}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <h1>AlphaGrip coding layers: schematic</h1>
+    <p>Hold either <b>green</b> shift for coding symbols, either <b>red</b> shift for digits, <b>Space</b> for the leftover symbols and <b>Tab</b> for navigation. Each box shows the output, with the stock letter in the corner. Ent and BkSp act as Ctrl and Alt when held. Boxes with a green border are fingertip rest positions.</p>
+    <div class="tabs" role="group" aria-label="Layer">
+      <button id="t-base" aria-pressed="false">Base</button>
+      <button id="t-green" aria-pressed="true">Green shift</button>
+      <button id="t-red" aria-pressed="false">Red shift</button>
+      <button id="t-sym" aria-pressed="false">Hold Space</button>
+      <button id="t-nav" aria-pressed="false">Nav: hold Tab</button>
+    </div>
+    <p id="desc"></p>
+
+    <div class="view">
+      <h3>Back: finger keys</h3>
+      <p class="sub">Drawn as you hold it, looking through the device: left hand on the left. Each row is one finger, top to bottom; a rocker is the pair of joined boxes, with the inner end (fingertip) towards the middle.</p>
+      <div class="hands" id="back"></div>
+    </div>
+
+    <div class="view">
+      <h3>Top: thumb keys</h3>
+      <p class="sub">Far-reach keys on top, the 2×2 cluster below, the green and red shifts underneath.</p>
+      <div class="thumbs" id="top"></div>
+    </div>
+
+    <div class="view">
+      <h3>Front panel</h3>
+      <p class="sub">Not remapped. Hold Ent for Ctrl and BkSp for Alt instead, or use the left fingertips in Nav.</p>
+      <div class="front" id="front"></div>
+    </div>
+
+    <div class="legend">
+      <span><i style="background:var(--brk)"></i>Bracket or quote</span>
+      <span><i style="background:var(--op)"></i>Operator</span>
+      <span><i style="background:var(--sym)"></i>Other symbol</span>
+      <span><i style="background:var(--nav)"></i>Movement</span>
+      <span><i style="background:var(--edit)"></i>Editing</span>
+      <span><i style="background:var(--num)"></i>Digit</span>
+      <span><i style="background:var(--mod)"></i>Modifier or held key</span>
+    </div>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap grid2">
+    <div>
+      <h2>Chords</h2>
+      <p class="note" style="margin-top:0">Press both outer rocker ends within 35&nbsp;ms. Those letter pairs never occur together. Dashed on the Base view.</p>
+      <table>
+        <thead><tr><th>Keys</th><th>Output</th></tr></thead>
+        <tbody>
+          <tr><td><span class="kk">D</span> + <span class="kk">W</span> <span class="note">left middle + ring</span></td><td><code>Esc</code></td></tr>
+          <tr><td><span class="kk">,</span> + <span class="kk">.</span> <span class="note">right middle + ring</span></td><td><code>Ctrl+Backspace</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h2>How the green and red shifts work here</h2>
+      <p>The coloured shifts are handled inside the AlphaGrip and send nothing on their own. Every green or red key sends a fixed US key combination, measured key by key on your unit, and kanata rewrites each one, so green gives the coding symbols and everything comes out right on Swiss French.</p>
+      <p>Some printed legends don't match what the firmware sends: the inner rocker ends send closing brackets, for example. Trust this sheet over the stickers; the brackets are kept exactly as the AlphaGrip sends them. The stock green symbols the layer no longer gives (<code>~ % ^ ? ` \</code>) are on the same keys with Space held. Red H and R send a plain comma and period, so they can't be changed.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band foot">
+  <div class="wrap">
+    <h2>Before it works</h2>
+    <ol>
+      <li>The config grabs <code>/dev/input/by-id/usb-SEJIN_AlphaGrip_AG5_USB_Keyboard-event-kbd</code> only, so the trackball is left alone. Your user needs to be in the <code>input</code> group.</li>
+      <li>Keep your <b>Swiss French</b> system layout. The config translates the AlphaGrip's US symbols, including the printed green and red legends, and swaps Y and Z.</li>
+      <li>Run <code>kanata --cfg alphagrip.kbd</code>. Panic exit: Left Ctrl + Space + Esc.</li>
+    </ol>
+  </div>
+</section>
+
+<script>
+{
+const LAYERS={
+ base:{desc:'Stock AlphaGrip letters. Space, Tab, Ent and BkSp type normally when tapped; held, they give the Space layer, Nav, Ctrl and Alt. Dashed keys are chord pairs.',held:null,map:{}},
+ green:{desc:'Hold either GREEN shift. Coding symbols: brackets on the left hand as the AlphaGrip sends them (closer at the fingertip end, opener on the outer end), ; : " - around the left index, operators on the right.',held:'green',map:{
+  g:['-','op'],t:[';','sym'],f:['"','brk'],r:[':','sym'],e:[')','brk'],d:['(','brk'],s:['}','brk'],w:['{','brk'],a:[']','brk'],q:['[','brk'],
+  m:['->','op'],n:['=','op'],u:['!','op'],h:['_','sym'],i:['&','op'],',':['|','op'],'.':['>','brk'],o:['<','brk'],p:["'",'brk'],b:['=>','op']}},
+ red:{desc:'Hold either RED shift. Digits and $ # * / + - = as the AlphaGrip sends them, translated to Swiss French, plus @ on J. The red arrows on C Y K L work too.',held:'red',map:{
+  t:['1','num'],n:['2','num'],f:['3','num'],u:['4','num'],e:['5','num'],i:['6','num'],s:['7','num'],o:['8','num'],a:['9','num'],p:['0','num'],j:['@','sym'],
+  m:['$','sym'],g:['#','sym'],'.':['*','op'],b:['/','op'],d:['+','op'],w:['-','op'],q:['=','op'],h:[',','sym'],r:['.','sym'],',':['Enter','edit'],
+  c:['↑','nav'],y:['→','nav'],k:['←','nav'],l:['↓','nav']}},
+ sym:{desc:'Hold Space. The stock green symbols that the green layer no longer gives, on the same keys, plus @.',held:'spc',map:{
+  g:['~','sym'],r:['%','op'],m:['^','op'],n:['?','sym'],p:['`','brk'],b:['\\','sym'],a:['@','sym']}},
+ nav:{desc:'Hold Tab. Arrows under the right fingertips in vim order, Home/PgDn/PgUp/End on the outer ends, word jumps on H and M. Left fingertips hold Shift, Ctrl, Alt and Super for selecting; left outer ends handle the clipboard.',held:'tab',map:{
+  n:['←','nav'],i:['↓','nav'],o:['↑','nav'],p:['→','nav'],u:['Home','nav'],',':['PgDn','nav'],'.':['PgUp','nav'],b:['End','nav'],
+  h:['← word','nav'],m:['word →','nav'],
+  t:['Shift','mod'],e:['Ctrl','mod'],s:['Alt','mod'],a:['Super','mod'],
+  f:['paste','edit'],d:['copy','edit'],w:['cut','edit'],q:['undo','edit'],g:['redo','edit'],r:['Del','edit'],
+  c:['↑','nav'],y:['→','nav'],k:['←','nav'],l:['↓','nav'],j:['Esc','edit']}}
+};
+const TABS=['base','green','red','sym','nav'];
+const HOLD={ret:'hold Ctrl',bspc:'hold Alt',spc:'hold Sym',tab:'hold Nav'};
+const CHORD=new Set(['d','w',',','.']);
+const REST=new Set(['a','s','e','t','n','i','o','p']);
+const NAME={spc:'Space',tab:'Tab',ret:'Ent',bspc:'BkSp'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+let cur='green';
+
+const key=id=>{
+  const ly=LAYERS[cur],m=ly.map[id],stock=NAME[id]||id.toUpperCase();
+  let out=stock,c='',cls='k';
+  if(REST.has(id)) cls+=' rest';
+  if(id===ly.held){cls+=' held';out=stock+' ⇩'}
+  else if(cur!=='base'){ if(m){out=m[0];c=`var(--${m[1]})`} else cls+=' off' }
+  else if(CHORD.has(id)) cls+=' chord';
+  const wide=out.length>2?' class="w"':'';
+  const hold=(cur==='base'&&HOLD[id])?`<em>${HOLD[id]}</em>`:'';
+  return `<div class="${cls}" style="--c:${c||'transparent'}" title="${esc(stock)}: ${esc(out)}"><small>${esc(stock)}</small><b${wide}>${esc(out)}</b>${hold}</div>`;
+};
+const deco=(t,cls='')=>{const h=(cls==='sg'&&cur==='green')||(cls==='sr'&&cur==='red');return `<div class="k deco${h?' held':''}"><b class="${h?'':cls}">${t}</b></div>`};
+
+// Back. Rows per finger, top to bottom. Pairs listed [outer, inner].
+const LEFT=[['index','single','g'],['index','pair','f','t'],['index','single','r'],['middle','pair','d','e'],['ring','pair','w','s'],['pinky','pair','q','a']];
+const RIGHT=[['index','single','m'],['index','pair','n','u'],['index','single','h'],['middle','pair','i',','],['ring','pair','o','.'],['pinky','pair','p','b']];
+const hand=(rows,side)=>`<div class="hand ${side}"><div class="hl">${side==='l'?'<span>Left hand</span><span>outer ← → centre</span>':'<span>centre ← → outer</span><span>Right hand</span>'}</div>${
+  rows.map(([f,type,a,b])=>{
+    const fn=`<div class="fn">${f}</div>`;
+    const body=type==='pair'?`<div class="pair">${key(a)}${key(b)}</div>`:`<div class="single">${key(a)}</div>`;
+    return `<div class="row">${side==='l'?fn+body:body+fn}</div>`;
+  }).join('')}</div>`;
+
+const drawTop=()=>{
+  const lt=`<div class="tc"><div class="hl">Left thumb</div><div class="tgrid">
+    <div class="lab">far</div><div class="farL">${key('j')}</div><div class="farL">${key('v')}</div>
+    ${deco('Shift')}${key('c')}${key('y')}
+    <div class="lab"></div>${key('k')}${key('l')}
+    <div class="lab"></div>${deco('Shift','sg')}${deco('Shift','sr')}</div></div>`;
+  const rt=`<div class="tc"><div class="hl">Right thumb</div><div class="tgrid">
+    <div class="farR">${key('x')}</div><div class="farR">${key('z')}</div><div class="lab">far</div>
+    ${key('ret')}${key('bspc')}${deco('Shift')}
+    ${key('spc')}${key('tab')}<div class="lab"></div>
+    ${deco('Shift','sr')}${deco('Shift','sg')}<div class="lab"></div></div></div>`;
+  const mid=`<div class="mid"><div class="mb"></div><div class="mb"></div><span>mouse</span><div class="ball"></div><span>trackball</span></div>`;
+  document.getElementById('top').innerHTML=lt+mid+rt;
+};
+const drawFront=()=>{
+  const lit=LAYERS[cur].held==='tab';
+  document.getElementById('front').innerHTML=['Win','Esc','PrtSc','Ctrl','Alt','Num Lock','Pause','Caps Lock','Del','Fn Lock']
+    .map(t=>`<div class="k deco" ${lit&&/Win|Ctrl|Alt/.test(t)?'style="outline:2px solid var(--mod);outline-offset:-2px"':''}><b>${t}</b></div>`).join('');
+};
+const render=()=>{
+  document.getElementById('back').innerHTML=hand(LEFT,'l')+hand(RIGHT,'r');
+  drawTop();drawFront();
+  document.getElementById('desc').textContent=LAYERS[cur].desc;
+  for(const n of TABS) document.getElementById('t-'+n).setAttribute('aria-pressed',String(n===cur));
+};
+for(const n of TABS) document.getElementById('t-'+n).addEventListener('click',()=>{cur=n;try{location.hash=n}catch(e){};render()});
+const h0=(location.hash||'').slice(1); if(LAYERS[h0]) cur=h0;
+window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(LAYERS[v]){cur=v;render()}});
+render();
+}
+</script>
+</body>
+</html>
