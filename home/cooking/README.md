@@ -114,6 +114,8 @@ constraint yet.
 | [Cabillaud au four sur lit de poireaux fondus](recipes/cabillaud-poireaux-fondus.md) | Yes | Baseline |
 | [Bœuf bourguignon](recipes/boeuf-bourguignon.md) | Yes (without the mash) | Baseline |
 | [Purée de pommes de terre](recipes/puree-pommes-de-terre.md) | No — carb side | Baseline |
+| [Dhal de lentilles corail](recipes/dhal-lentilles-corail.md) | No — legumes (lunch dish) | Baseline |
+| [Poulet sauce moutarde](recipes/poulet-sauce-moutarde.md) | Yes (without the mash) | Baseline |
 
 ## Conventions
 

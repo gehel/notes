@@ -165,3 +165,12 @@ repas. Le bilan de chaque repas va dans l'`## Historique` de la recette.
   [choux de Bruxelles rôtis](recipes/choux-de-bruxelles-rotis.md) (~700 g, pour toute la
   famille), [purée de pommes de terre](recipes/puree-pommes-de-terre.md) pour France et les
   enfants. France et les enfants rentrent pour le repas. Commencer le bourguignon vers 15 h.
+
+## 2026-11-30 lun
+
+- midi : [dhal de lentilles corail](recipes/dhal-lentilles-corail.md), [riz](recipes/riz.md),
+  carottes en crudité. Guillaume seul avec les enfants ; France réchauffe une portion plus tard.
+- soir : [poulet sauce moutarde](recipes/poulet-sauce-moutarde.md),
+  [choux de Bruxelles rôtis](recipes/choux-de-bruxelles-rotis.md) (ceux du frigo, plus des
+  carottes s'il n'y en a pas assez), le reste de [purée](recipes/puree-pommes-de-terre.md) de
+  dimanche pour France et les enfants. Léger : Guillaume mange avant le kendo.
