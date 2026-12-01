@@ -174,3 +174,14 @@ repas. Le bilan de chaque repas va dans l'`## Historique` de la recette.
   [choux de Bruxelles rôtis](recipes/choux-de-bruxelles-rotis.md) (ceux du frigo, plus des
   carottes s'il n'y en a pas assez), le reste de [purée](recipes/puree-pommes-de-terre.md) de
   dimanche pour France et les enfants. Léger : Guillaume mange avant le kendo.
+
+## 2026-12-01 mar
+
+- soir : plateau de fromages, carottes rôties au four (beaucoup, pour toute la famille), le
+  reste de dhal et des [pommes de terre rôties](recipes/pommes-de-terre-roties.md) pour les
+  enfants. Guillaume seul avec les enfants ; France mange au travail.
+
+## 2026-12-02 mer
+
+- midi : le reste du [bœuf bourguignon](recipes/boeuf-bourguignon.md) de dimanche. *(restes)*
+  Guillaume seul.
