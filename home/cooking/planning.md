@@ -177,9 +177,10 @@ repas. Le bilan de chaque repas va dans l'`## Historique` de la recette.
 
 ## 2026-12-01 mar
 
-- soir : plateau de fromages, carottes rôties au four (beaucoup, pour toute la famille), le
-  reste de dhal et des [pommes de terre rôties](recipes/pommes-de-terre-roties.md) pour les
-  enfants. Guillaume seul avec les enfants ; France mange au travail.
+- soir : [plateau de fromages](recipes/plateau-de-fromages.md),
+  [carottes rôties](recipes/carottes-roties.md) (beaucoup, pour tout le monde), le reste du
+  [dhal](recipes/dhal-lentilles-corail.md) de lundi *(restes)* et des
+  [pommes de terre rôties](recipes/pommes-de-terre-roties.md) pour les enfants. Guillaume seul avec les enfants ; France mange au travail.
 
 ## 2026-12-02 mer
 
