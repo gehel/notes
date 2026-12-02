@@ -186,3 +186,5 @@ repas. Le bilan de chaque repas va dans l'`## Historique` de la recette.
 
 - midi : le reste du [bœuf bourguignon](recipes/boeuf-bourguignon.md) de dimanche. *(restes)*
   Guillaume seul.
+- soir : [saumon au four et brocoli](recipes/saumon-brocoli.md), [riz](recipes/riz.md) pour
+  France et les enfants.
