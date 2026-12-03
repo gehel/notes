@@ -188,3 +188,10 @@ repas. Le bilan de chaque repas va dans l'`## Historique` de la recette.
   Guillaume seul.
 - soir : [saumon au four et brocoli](recipes/saumon-brocoli.md), [riz](recipes/riz.md) pour
   France et les enfants.
+
+## 2026-12-03 jeu
+
+- soir : [frittata aux poireaux, champignons et épinards](recipes/frittata-poireaux-champignons.md)
+  (7 œufs), [courge rôtie](recipes/courge-rotie.md),
+  [pommes de terre rôties](recipes/pommes-de-terre-roties.md) pour France et les enfants
+  (les pommes de terre qui restent).
