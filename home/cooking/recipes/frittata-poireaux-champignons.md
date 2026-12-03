@@ -8,7 +8,7 @@
 
 ## Ingrédients
 
-- Œufs : 7 (10 était trop, 2026-11-16)
+- Œufs : 7
 - Poireau : 2, émincés en demi-rondelles et lavés
 - Champignons : ~300 g, en lamelles
 - Épinards : ~150 g, frais
