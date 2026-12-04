@@ -201,3 +201,7 @@ repas. Le bilan de chaque repas va dans l'`## Historique` de la recette.
 - midi : le reste de la [frittata](recipes/frittata-poireaux-champignons.md) et de la
   [courge rôtie](recipes/courge-rotie.md) de jeudi *(restes)*, [pâtes](recipes/pates.md) au
   gruyère râpé.
+- soir : [cabillaud poêlé sur lit d'épinards à l'ail](recipes/cabillaud-epinards.md) (les
+  ~400 g d'épinards qui restent), [carottes rôties](recipes/carottes-roties.md) (beaucoup,
+  pour tout le monde), le reste des [pommes de terre rôties](recipes/pommes-de-terre-roties.md)
+  de jeudi pour France et les enfants.

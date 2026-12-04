@@ -118,6 +118,7 @@ constraint yet.
 | [Carottes rôties au four](recipes/carottes-roties.md) | Yes | Baseline |
 | [Dhal de lentilles corail](recipes/dhal-lentilles-corail.md) | No — legumes (lunch dish) | Baseline |
 | [Poulet sauce moutarde](recipes/poulet-sauce-moutarde.md) | Yes (without the mash) | Baseline |
+| [Cabillaud poêlé sur lit d'épinards à l'ail](recipes/cabillaud-epinards.md) | Yes | Baseline |
 
 ## Conventions
 
