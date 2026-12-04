@@ -195,3 +195,9 @@ repas. Le bilan de chaque repas va dans l'`## Historique` de la recette.
   (7 œufs), [courge rôtie](recipes/courge-rotie.md),
   [pommes de terre rôties](recipes/pommes-de-terre-roties.md) pour France et les enfants
   (les pommes de terre qui restent).
+
+## 2026-12-04 ven
+
+- midi : le reste de la [frittata](recipes/frittata-poireaux-champignons.md) et de la
+  [courge rôtie](recipes/courge-rotie.md) de jeudi *(restes)*, [pâtes](recipes/pates.md) au
+  gruyère râpé.
