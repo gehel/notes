@@ -28,3 +28,23 @@
 - Still to do: back up the final configuration into `backups/`.
 - Committed `frsky-taranis-x-lite-pro.otx` as the current config: the file saved by Companion,
   not read back from the radio.
+
+## 2026-12-06
+
+- Steering was reversed: right stick left turned the car right. Ticked **Invert** on CH1 in the
+  Outputs tab. CH1 has no subtrim, so inverting didn't move the center.
+- Added three speed modes on SB as three lines on input `I2 Thr`. Each line has a switch and a
+  weight, and OpenTX uses the first line whose switch is on. SB up = 100%, middle = 50%,
+  down = 20% (10% was the first idea). The weight also limits reverse and brake, as intended:
+  the radio can't limit reverse without brake, because the ESC tells them apart from the
+  same stick-down signal.
+- First attempt: 100% in one SB position and 0 in the other two. An input with no active line
+  outputs 0, so `I2` had only one line that could turn on. In the saved config all three
+  lines now sit under `I2`. Reported working on the car.
+- Saved the new config over `frsky-taranis-x-lite-pro.otx`. Diffing the decoded files
+  against the 2026-11-22 version: only the car model (`model3.bin`) and one radio-settings
+  field changed. The car model diff is the CH1 Invert bit plus the two new `I2` lines.
+- Found while decoding: Companion's arrows are the opposite of the notes' up/down.
+  `SF1` (the SA safety override) is on `SA↑`, and SB full speed is on `SB↓`. Recorded both in
+  the README.
+- Documented in the README how to decode the `.otx` model file to check a change.
