@@ -5098,3 +5098,23 @@ removed, Infomaniak `motioneye` bucket deleted. Left: revoke MotionEye's Gmail a
 wipe the Pi Zero 2 W.
 Gmail app password used by MotionEye revoked (Guillaume, 2026-11-19). Only wiping the Pi Zero
 2 W is left.
+
+## users -> Mealie on Home Assistant (TCP 9925) (2026-12-07)
+
+Mealie now runs as an HA add-on, with its web port on host port 9925 (`home/mealie/`).
+Request: everyone on the users VLAN reaches it directly. Wireguard also jumps into
+`users2services` (dispatch 38), so the phone gets it too.
+
+**Prepared, not applied** (router terminal, short lines, paste once): one accept above
+`users2services`' deny-all, the same shape as rule 64 (HA web).
+```
+:global cmt "users2services: Mealie (HA add-on)"
+:global tgt [/ip/firewall/filter/find comment="users2services: deny everything else"]
+/ip/firewall/filter/add chain=users2services action=accept disabled=yes comment=$cmt place-before=$tgt
+/ip/firewall/filter/set [find comment=$cmt] connection-state=new protocol=tcp
+/ip/firewall/filter/set [find comment=$cmt] dst-address=192.168.20.60 dst-port=9925 disabled=no
+/system/script/environment/remove [find name=cmt]
+/system/script/environment/remove [find name=tgt]
+/ip/firewall/filter/print where chain=users2services
+```
+IPv4 only: `mealie.home.ledcom.fr` is a Pi-hole local A record.
