@@ -220,4 +220,9 @@ kubectl patch pv "$(kubectl -n mealie get pvc mealie-data -o jsonpath='{.spec.vo
 
 ## Hard-won lessons
 
-*(None yet.)*
+- **Store sandbox secrets from a normal terminal, not the IDE's.** In the IDE's terminal,
+  `secret-tool store` saved the Mealie token outside the GNOME keyring: `search` showed it
+  as `[no path]`, and that terminal could not see the KitchenOwl entry, which *is* in the
+  `login` collection. nono reads the real keyring, so it said `Secret not found in keystore`.
+  Check: `secret-tool search --all service nono` must show a path such as `[/19]` for every
+  entry (2026-12-07).

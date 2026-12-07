@@ -44,3 +44,10 @@ Checked from the sandbox: the ingress URL answers 200 on `home.ledcom.fr:443`. P
 add-on behind `mealie.home.ledcom.fr`, with a non-admin `claude` Mealie user's token, rather
 than an HA long-lived token through ingress. Mealie runs next to KitchenOwl for now. Steps in
 README.md, "API access from the sandbox". Nothing of it is done or verified yet.
+
+**Token (2026-12-07):** the first `secret-tool store` ran in the IDE's terminal and saved the
+token outside the GNOME keyring (`[no path]`). nono, which reads the real keyring, said
+`Secret not found in keystore: mealie_token`, also in a plain `nono run --env-credential-map`
+on the host. Stored again from a normal terminal: entry `[/19]`, `service = nono`,
+`username = mealie_token`, in the `login` collection next to KitchenOwl's `[/18]`. Not yet
+checked from inside the sandbox.
