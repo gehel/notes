@@ -78,6 +78,13 @@ is wrong. The time of that reading is not known yet. Guillaume started charging 
 2026-12-07 anyway. Next: after a few hours, run `sync.sh` and check node 17 in
 `zwave-js-current.log`, the repair issue, and the live battery level.
 
+**Update 2026-12-07, ~16:15:** Guillaume re-interviewed node 17 while it was charging, and HA
+now shows the valve as connected again. The cause is not certain. By then it had charged for
+less than an hour, and the last reading was 54 %. That makes the re-interview, after the Z-Wave
+JS 1.12.0 update, the more likely fix, but charging may have helped. Not yet verified from a
+sync. If the valve fails again with a good battery, suspect the link or the interview state
+first.
+
 **Next step:** read `sensor.thermostat_bathroom_upstairs_battery_level_2` and the
 `…_charge_battery_now` sensor live (Developer Tools → States), then charge the valve with USB.
 Close this finding only when the climate entity is back, the repair issue is gone, and
