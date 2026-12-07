@@ -74,7 +74,9 @@ bathroom are the other candidates.
 
 **Update 2026-12-07:** Guillaume reports that the last battery level HA recorded is 54.0 %. This
 makes an empty battery less likely, unless that reading is old or the cell is worn and its gauge
-is wrong. The time of that reading is not known yet.
+is wrong. The time of that reading is not known yet. Guillaume started charging the valve on
+2026-12-07 anyway. Next: after a few hours, run `sync.sh` and check node 17 in
+`zwave-js-current.log`, the repair issue, and the live battery level.
 
 **Next step:** read `sensor.thermostat_bathroom_upstairs_battery_level_2` and the
 `…_charge_battery_now` sensor live (Developer Tools → States), then charge the valve with USB.
