@@ -14,7 +14,9 @@ instead of building the Infomaniak cluster. The Kubernetes plan below (Architect
 is **on hold**: nothing was ever created at Infomaniak. Keep it for reference until a decision
 says otherwise.
 
-Next step: API access for Claude, see "API access from the sandbox" below. Mealie runs **next to
+Claude's API access works (verified 2026-12-07, Mealie v3.29.0): user `claude`, token
+`MEALIE_TOKEN` in the sandbox, API at `http://mealie.home.ledcom.fr:9925`. Mealie is still
+empty (no recipes, foods or units). Next step: `cooking/scripts/mealie.py`. Mealie runs **next to
 KitchenOwl** for now (decided 2026-12-07); retiring KitchenOwl is a later decision.
 
 ## API access from the sandbox

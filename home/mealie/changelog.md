@@ -51,3 +51,10 @@ token outside the GNOME keyring (`[no path]`). nono, which reads the real keyrin
 on the host. Stored again from a normal terminal: entry `[/19]`, `service = nono`,
 `username = mealie_token`, in the `login` collection next to KitchenOwl's `[/18]`. Not yet
 checked from inside the sandbox.
+
+**API access verified (2026-12-07, after a Claude restart):** `MEALIE_TOKEN` is set in the
+sandbox. `GET /api/app/about` gives `v3.29.0`, not v3.30.0 as the Kubernetes plan pinned.
+`GET /api/users/self` gives `claude`, household `Family`, group `Home`, `admin` false,
+`canOrganize` true, the other `can*` false. Shopping lists, meal plans, recipes, foods and
+units all list with `total 0`. Write check: created a shopping list `claude-test` and
+deleted it (HTTP 200).
