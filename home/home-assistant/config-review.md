@@ -55,6 +55,44 @@ the next unrelated restart.
 | openssl x509 -noout -dates` shows a `notAfter` about 90 days out. The `home-assistant` MCP
 connects again.
 
+### 32. Maintenance dashboard triage (medium, opened 2026-12-07)
+
+Triage of HA's built-in Maintenance dashboard, from Guillaume's screenshots and the 16:18 sync on
+2026-12-07.
+
+**Noise, safe to clean up:**
+- About 14 thermostat tiles showing `Unavailable` are mostly the dynamically created
+  "Replace battery soon/now" binary sensors (Power Management notification events 10 and 11),
+  e.g. `binary_sensor.bathroom_upstairs_thermostat_bathroom_upstairs_replace_battery_soon`.
+  The 16:15 re-interview of node 17 shows the FGT-001 now reports only Power Management events
+  12 and 13, so nothing provides these entities any more. Delete them. If the device ever sends
+  those events again, Z-Wave JS creates them again. `charge_battery_soon/now` (events 14 and 15)
+  already cover the same alert.
+- The duplicate battery-level tiles are finding 14. Disable the duplicates listed there.
+- `Buttons Kids` (TS0044) shows three `Unavailable` battery tiles. They are probably
+  per-endpoint copies (`sensor.buttons_kids_battery_2/_3/_4`), last changed 2026-12-03, next to
+  the main sensor at 98 %. Delete them after you check that the main sensor still updates.
+- `octoprint Health: Problem` is expected while OctoPrint is off (see README).
+- `Water - West` water supply `Problem`: seasonal if the garden water is shut off for winter.
+
+**Needs attention:**
+- Smoke detectors (Workshop, Under the Stairs, Aqara `lumi.sensor_smoke.acn03`): battery
+  `Unknown`. These are safety devices. Press the test button on each, and check in ZHA when they
+  were last seen.
+- `Button Oscar` (IKEA RODRET): `Unavailable`. Press it to wake it. Replace the battery if it
+  stays unavailable.
+- `NTCHT02 Excellux`: `Unavailable`. Not identified yet.
+- Aqara temperature sensors (`lumi.sensor_ht.agl02`: Parent's Bedroom, Playroom, Buanderie,
+  Workshop): battery `Unknown`. These may only report battery occasionally. Check whether their
+  temperature is current. If not, treat them as offline.
+- `motioneye Health: Problem`: SSH unreachable since 08:23, no recovery logged.
+- `during.home.ledcom.ch Health: Problem`: the log shows it recovered at 10:05, but the dashboard
+  still shows a problem. Check it live.
+- `Water - East`: finding 16 (physical check).
+- Batteries to plan: Kitchen climate sensor 36 % (TS0201), Button entrance 50 %. Thermostats are
+  at 53–61 % (Kitchen, Playroom, Parent's Bedroom, Hall Downstairs): plan a charging round, not
+  urgent.
+
 ### 15. IotaWatt's Energy dashboard aggregates reference sensors that don't exist (medium)
 
 Found 2026-09-11 while confirming finding 1's IotaWatt fix (now closed — see `changelog.md`).
