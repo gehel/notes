@@ -72,6 +72,10 @@ still too low. Most likely cause: the battery is empty again, three months into 
 season. The September recovery took many hours of charging. A worn cell or a bad link from the
 bathroom are the other candidates.
 
+**Update 2026-12-07:** Guillaume reports that the last battery level HA recorded is 54.0 %. This
+makes an empty battery less likely, unless that reading is old or the cell is worn and its gauge
+is wrong. The time of that reading is not known yet.
+
 **Next step:** read `sensor.thermostat_bathroom_upstairs_battery_level_2` and the
 `…_charge_battery_now` sensor live (Developer Tools → States), then charge the valve with USB.
 Close this finding only when the climate entity is back, the repair issue is gone, and
