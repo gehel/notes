@@ -157,6 +157,24 @@ constraint yet.
   `sync-plan --prune --apply`. "midi"/"soir"
   rather than "dîner"/"souper", which mean different meals in Switzerland and in France.
   Family feedback is always worth recording — "les enfants n'y ont pas touché" included.
+- **Recipe metadata for Mealie** (2026-12-07): after the prose bullets (`Assiette du soir`,
+  `Statut`, `Pour`), each recipe header has structured bullets that `mealie.py` turns into
+  Mealie fields, and keeps out of the description:
+  - `**Portions :** 4` — how many people the quantities feed (4 = the whole family; 3 =
+    Guillaume and the kids, or France and the kids for a carb side).
+  - `**Rendement :** 24 boulettes` — only where a count or volume means something (bread,
+    tart, meatballs, soup).
+  - `**Temps :** préparation 20 min, cuisson 30 min, total 50 min` — `1 h 30` style. Only
+    the parts the recipe's steps or notes actually give; leave the others out.
+  - `**Catégorie :**` — one of `Plat principal`, `Accompagnement légumes`,
+    `Accompagnement féculent`, `Soupe`.
+  - `**Tags :**` — from: `Assiette du soir` (fits Guillaume's evening plate, possibly
+    without the carb side), the protein (`Volaille`, `Bœuf`, `Porc`, `Poisson`,
+    `Végétarien`, `Protéine végétale`), `Plat de midi`, `Rapide` (≤ ~30 min),
+    `Avant le kendo`, `Se réchauffe`, `Version de Guillaume`. Reuse these before inventing
+    new ones; `sync-recipes` creates any new tag, category or tool.
+  - `**Ustensiles :**` — the equipment it needs (`Four`, `Plaque`, `Actifry`,
+    `Cuiseur à riz`, `Machine à pain`…).
 - When Guillaume describes how he makes a dish, his version replaces the baseline and the
   status flips to "version de Guillaume". Never present a baseline as his recipe.
 - Quantities are for the whole family unless stated otherwise; carb sides are sized for the

@@ -7,6 +7,11 @@
   Attention au gras : dégraisser la sauce avant de servir (voir les étapes).
 - **Statut :** recette de base générique, pas encore la version de Guillaume.
 - **Pour :** toute la famille, avec un peu de restes : ~1,5 kg de bœuf.
+- **Portions :** 6
+- **Temps :** préparation 45 min, cuisson 3 h, total 3 h 30
+- **Catégorie :** Plat principal
+- **Tags :** Assiette du soir, Bœuf, Se réchauffe
+- **Ustensiles :** Cocotte, Four, Poêle
 
 ## Ingrédients
 

@@ -6,6 +6,11 @@
   la quantité d'ailes et de paprika, le temps de cuisson, la quantité par fournée.)*
 - **Pour :** toute la famille, ~1,5–2 kg d'ailes. L'Actifry en prend ~1 kg à la fois : compter
   deux fournées, et garder la première au chaud au four.
+- **Portions :** 4
+- **Temps :** préparation 10 min, cuisson 1 h, total 1 h 10
+- **Catégorie :** Plat principal
+- **Tags :** Assiette du soir, Volaille
+- **Ustensiles :** Actifry, Four
 
 ## Ingrédients
 

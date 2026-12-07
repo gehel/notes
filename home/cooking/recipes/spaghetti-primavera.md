@@ -6,6 +6,10 @@
   pâtes maison ou sèches, quels légumes, crème ou pas.)*
 - **Pour :** toute la famille en plat : ~450 g de spaghetti secs (~120 g par adulte et pour
   Oscar, ~80 g pour Augustin).
+- **Portions :** 4
+- **Catégorie :** Plat principal
+- **Tags :** Plat de midi, Végétarien
+- **Ustensiles :** Casserole, Micro-ondes
 
 ## Ingrédients
 

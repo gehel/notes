@@ -342,7 +342,13 @@ def parse_recipe(path, cat):
             "display": "",
             "referenceId": str(uuid.uuid4()),
         })
-    header = [plain(b) for b in bullets(md.split("## ", 1)[0].splitlines())]
+    header, meta = [], {}
+    for b in bullets(md.split("## ", 1)[0].splitlines()):
+        m = META_BULLET.match(b)
+        if m:
+            meta[m.group(1)] = m.group(2).strip()
+        else:
+            header.append(plain(b))
     steps = numbered(secs.get("Étapes", []))
     notes = []
     for heading in ("Notes", "Historique"):
@@ -357,8 +363,84 @@ def parse_recipe(path, cat):
         "recipeInstructions": [{"id": str(uuid.uuid4()), "title": "", "summary": "",
                                 "text": s, "ingredientReferences": []} for s in steps],
         "notes": notes,
+        **parse_meta(meta, path.name),
     }
     return recipe, unknown
+
+
+META_BULLET = re.compile(
+    r"^\*\*(Portions|Rendement|Temps|Catégorie|Tags|Ustensiles) :\*\*\s*(.*)$", re.DOTALL)
+TIME_PART = re.compile(r"^(préparation|cuisson|total)\s+(.+)$")
+TIME_FIELDS = {"préparation": "prepTime", "cuisson": "performTime", "total": "totalTime"}
+DURATION = re.compile(r"^(?:(\d+)\s*h)?\s*(?:(\d+)\s*(?:min)?)?$")
+
+
+def seconds(duration, where):
+    """"1 h 30" or "45 min" -> seconds."""
+    m = DURATION.match(duration.strip())
+    if not m or not (m.group(1) or m.group(2)):
+        sys.exit(f"{where}: cannot read the duration '{duration}'.")
+    return int(m.group(1) or 0) * 3600 + int(m.group(2) or 0) * 60
+
+
+def names(text):
+    return [n.strip() for n in text.split(",") if n.strip()]
+
+
+def parse_meta(meta, where):
+    """The Mealie fields of the "Portions", "Temps", "Tags"... header bullets.
+
+    Every field is always set, so that a bullet removed from a file is
+    also cleared in Mealie.
+    """
+    fields = {"recipeServings": 0, "recipeYieldQuantity": 0, "recipeYield": "",
+              "prepTime": None, "performTime": None, "totalTime": None,
+              "prepTimeSeconds": None, "performTimeSeconds": None, "totalTimeSeconds": None,
+              "recipeCategory": [], "tags": [], "tools": []}
+    if "Portions" in meta:
+        fields["recipeServings"] = to_number(meta["Portions"].split()[0])
+    if "Rendement" in meta:
+        number, _, unit = meta["Rendement"].partition(" ")
+        fields["recipeYieldQuantity"] = to_number(number)
+        fields["recipeYield"] = unit.strip()
+    for part in names(meta.get("Temps", "")):
+        m = TIME_PART.match(part)
+        if not m:
+            sys.exit(f"{where}: cannot read the time '{part}'.")
+        key = TIME_FIELDS[m.group(1)]
+        fields[key] = m.group(2).strip()
+        fields[key + "Seconds"] = seconds(m.group(2), where)
+    fields["recipeCategory"] = names(meta.get("Catégorie", ""))
+    fields["tags"] = names(meta.get("Tags", ""))
+    fields["tools"] = names(meta.get("Ustensiles", ""))
+    return fields
+
+
+ORGANIZERS = {"recipeCategory": "categories", "tags": "tags", "tools": "tools"}
+
+
+class Organizers:
+    """Categories, tags and tools by name, created when missing."""
+
+    def __init__(self, api, apply):
+        self.api, self.apply = api, apply
+        self.known = {key: {o["name"].casefold(): o for o in api.all(f"/organizers/{path}")}
+                      for key, path in ORGANIZERS.items()}
+        self.created = []
+
+    def resolve(self, key, wanted):
+        out = []
+        for name in wanted:
+            found = self.known[key].get(name.casefold())
+            if not found:
+                self.created.append(f"{ORGANIZERS[key]}: {name}")
+                if self.apply:
+                    found = self.api.post(f"/organizers/{ORGANIZERS[key]}", {"name": name})
+                else:
+                    found = {"id": None, "name": name, "slug": None}
+                self.known[key][name.casefold()] = found
+            out.append(found)
+        return out
 
 
 def comparable(recipe):
@@ -372,6 +454,11 @@ def comparable(recipe):
          for i in recipe.get("recipeIngredient") or []],
         [s.get("text") for s in recipe.get("recipeInstructions") or []],
         [(n.get("title"), n.get("text")) for n in recipe.get("notes") or []],
+        float(recipe.get("recipeServings") or 0), float(recipe.get("recipeYieldQuantity") or 0),
+        recipe.get("recipeYield") or "",
+        [recipe.get(k) or None for k in ("prepTime", "performTime", "totalTime")],
+        [recipe.get(k + "Seconds") for k in ("prepTime", "performTime", "totalTime")],
+        [sorted(o["name"].casefold() for o in recipe.get(k) or []) for k in ORGANIZERS],
     )
 
 
@@ -394,6 +481,7 @@ def describe(i):
 
 def cmd_sync_recipes(api, args):
     cat = Catalog(api)
+    organizers = Organizers(api, args.apply)
     summaries = api.all("/recipes")
     by_file = managed(summaries)
     by_name = {r["name"].casefold(): r for r in summaries}
@@ -415,6 +503,8 @@ def cmd_sync_recipes(api, args):
             target = other
         current = api.get(f"/recipes/{target['slug']}") if target else None
         api_recipe = {**recipe, "recipeIngredient": [to_api(i) for i in recipe["recipeIngredient"]]}
+        for key in ORGANIZERS:
+            api_recipe[key] = organizers.resolve(key, recipe[key])
         if current and comparable(current) == comparable(api_recipe):
             print(f"OK     {path.name}")
             continue
@@ -428,6 +518,9 @@ def cmd_sync_recipes(api, args):
             slug = api.post("/recipes", {"name": recipe["name"]})
             current = api.get(f"/recipes/{slug}")
         api.put(f"/recipes/{current['slug']}", {**current, **api_recipe})
+    if organizers.created:
+        print(f"\nNew organizers{'' if args.apply else ' (created with --apply)'}: "
+              + "; ".join(organizers.created))
     if skipped:
         print(f"\n{len(skipped)} recipe(s) skipped. Add the missing Articles to "
               f"{CATALOG.name}, then run sync-catalog.")

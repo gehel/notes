@@ -5,6 +5,11 @@
   quelle recette, quel programme, quelle taille de pain.)*
 - **Pour :** un pain — plus que ce que France et les enfants mangent en un repas ; le reste
   sert au petit-déjeuner.
+- **Rendement :** 1 pain
+- **Temps :** préparation 5 min
+- **Catégorie :** Accompagnement féculent
+- **Tags :** Version de Guillaume
+- **Ustensiles :** Machine à pain
 
 ## Ingrédients
 

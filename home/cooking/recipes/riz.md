@@ -5,6 +5,11 @@
 - **Pour :** France + les deux enfants (7 et 10 ans) en accompagnement : **2 mesures**, le
   minimum du cuiseur. C'est plus que ce que les trois mangent, donc il y a toujours des
   restes.
+- **Portions :** 3
+- **Temps :** préparation 5 min, total 45 min
+- **Catégorie :** Accompagnement féculent
+- **Tags :** Version de Guillaume
+- **Ustensiles :** Cuiseur à riz
 
 ## Ingrédients
 

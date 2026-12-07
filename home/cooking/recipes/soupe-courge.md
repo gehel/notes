@@ -9,6 +9,12 @@
   ci-dessous sont des estimations.)*
 - **Pour :** toute la famille en plat (avec saucisses et pain), ~1,5 l : ~1 kg de chair de
   courge, soit une Hokkaido de ~1,2 kg.
+- **Portions :** 4
+- **Rendement :** 1,5 l
+- **Temps :** préparation 10 min, cuisson 25 min, total 35 min
+- **Catégorie :** Soupe
+- **Tags :** Assiette du soir, Végétarien, Se réchauffe, Version de Guillaume
+- **Ustensiles :** Casserole, Mixeur plongeant
 
 ## Ingrédients
 

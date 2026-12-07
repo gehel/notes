@@ -6,6 +6,10 @@
   herbes.)*
 - **Pour :** France + les deux enfants (7 et 10 ans) en accompagnement. Compter ~100 g de
   farine et 1 œuf par personne ; 300 g laisse un peu de marge avec des portions d'enfants.
+- **Portions :** 3
+- **Temps :** préparation 10 min, cuisson 15 min, total 50 min
+- **Catégorie :** Accompagnement féculent
+- **Ustensiles :** Casserole, Écumoire, Poêle
 
 ## Ingrédients
 

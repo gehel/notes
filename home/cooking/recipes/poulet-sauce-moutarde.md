@@ -7,6 +7,11 @@
 - **Pour :** toute la famille, avec une grosse part pour Guillaume : ~800 g de poulet. Servir
   avec des [choux de Bruxelles rôtis](choux-de-bruxelles-rotis.md), et une
   [purée](puree-pommes-de-terre.md) pour France et les enfants.
+- **Portions :** 4
+- **Temps :** préparation 10 min, cuisson 20 min, total 30 min
+- **Catégorie :** Plat principal
+- **Tags :** Assiette du soir, Volaille, Rapide, Avant le kendo
+- **Ustensiles :** Poêle
 
 ## Ingrédients
 

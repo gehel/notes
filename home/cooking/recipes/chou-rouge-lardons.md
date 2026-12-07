@@ -7,6 +7,11 @@
 - **Pour :** toute la famille. 1 gros chou rouge et ~300 g de lardons pour 4, les lardons
   servant de protéine — la part de Guillaume est plus grande, puisqu'il n'a pas de féculent.
   1 gros chou suffit pour 4 (confirmé le 2026-10-30).
+- **Portions :** 4
+- **Temps :** total 20 min
+- **Catégorie :** Plat principal
+- **Tags :** Assiette du soir, Porc, Rapide, Version de Guillaume
+- **Ustensiles :** Poêle
 
 ## Ingrédients
 

@@ -7,6 +7,11 @@
   brocoli.
 - **Pour :** toute la famille : ~650 g de cabillaud (~180 g pour Guillaume, ~150 g chacun
   pour France et Oscar, ~100–120 g pour Augustin) et ~1,2 kg de poireaux.
+- **Portions :** 4
+- **Temps :** préparation 15 min, cuisson 30 min, total 40 min
+- **Catégorie :** Plat principal
+- **Tags :** Assiette du soir, Poisson
+- **Ustensiles :** Sauteuse, Four, Plat à four
 
 ## Ingrédients
 

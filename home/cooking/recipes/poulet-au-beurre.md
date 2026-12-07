@@ -6,6 +6,11 @@
 - **Statut :** recette de base générique, pas encore la version de Guillaume.
 - **Pour :** toute la famille, en plat avec du [riz](riz.md) : ~700 g de poulet, ~600 g de
   carottes.
+- **Portions :** 4
+- **Temps :** total 35 min
+- **Catégorie :** Plat principal
+- **Tags :** Assiette du soir, Volaille, Se réchauffe
+- **Ustensiles :** Poêle, Mixeur plongeant
 
 ## Ingrédients
 

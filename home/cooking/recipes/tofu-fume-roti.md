@@ -5,6 +5,11 @@
 - **Statut :** recette de base générique, pas encore la version de Guillaume.
 - **Pour :** Guillaume et les deux enfants, avec une plus grosse part pour Guillaume : ~500 g
   (2 paquets). Compter ~150 g de plus si France est là.
+- **Portions :** 3
+- **Temps :** préparation 5 min, cuisson 15 min, total 20 min
+- **Catégorie :** Plat principal
+- **Tags :** Assiette du soir, Végétarien, Protéine végétale, Rapide
+- **Ustensiles :** Four, Plaque
 
 ## Ingrédients
 

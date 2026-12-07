@@ -5,6 +5,11 @@
 - **Pour :** toute la famille, avec une grosse part pour Guillaume. Servir avec un légume cuit
   (p. ex. [carottes et chou-fleur rôtis](carottes-chou-fleur-rotis.md)) et, pour France et
   les enfants, des [pommes de terre bouillies](pommes-de-terre-bouillies.md).
+- **Portions :** 4
+- **Temps :** total 30 min
+- **Catégorie :** Plat principal
+- **Tags :** Assiette du soir, Végétarien, Rapide, Avant le kendo
+- **Ustensiles :** Poêle allant au four, Four
 
 ## Ingrédients
 

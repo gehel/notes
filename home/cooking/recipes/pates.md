@@ -6,6 +6,11 @@
   quelles pâtes.)*
 - **Pour :** ~120 g crues par adulte et pour Oscar, ~80–100 g pour Augustin. Le soir, en
   accompagnement pour France et les enfants : ~350 g. À midi, pour les quatre : ~450 g.
+- **Portions :** 3
+- **Temps :** total 15 min
+- **Catégorie :** Accompagnement féculent
+- **Tags :** Rapide
+- **Ustensiles :** Casserole, Passoire
 
 ## Ingrédients
 

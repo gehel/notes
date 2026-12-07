@@ -5,6 +5,11 @@
 - **Statut :** recette de base générique, pas encore la version de Guillaume.
 - **Pour :** toute la famille, avec une portion pour France à réchauffer plus tard. Servir avec
   du [riz](riz.md) et des carottes en crudité.
+- **Portions :** 4
+- **Temps :** total 30 min
+- **Catégorie :** Plat principal
+- **Tags :** Plat de midi, Végétarien, Protéine végétale, Rapide, Se réchauffe
+- **Ustensiles :** Casserole
 
 ## Ingrédients
 

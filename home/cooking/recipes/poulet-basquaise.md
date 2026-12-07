@@ -7,6 +7,11 @@
 - **Pour :** Guillaume et les deux enfants (le mardi soir) ; pour toute la famille, passer à
   ~1 kg de poulet. Servir avec du [pain](pain.md) maison pour les enfants (ou du riz, des
   pommes de terre).
+- **Portions :** 3
+- **Temps :** préparation 20 min, cuisson 40 min, total 1 h
+- **Catégorie :** Plat principal
+- **Tags :** Assiette du soir, Volaille, Se réchauffe
+- **Ustensiles :** Cocotte
 
 ## Ingrédients
 

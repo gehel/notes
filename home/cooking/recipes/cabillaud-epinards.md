@@ -7,6 +7,11 @@
 - **Statut :** recette de base générique, pas encore la version de Guillaume.
 - **Pour :** toute la famille : ~600 g de cabillaud (~180 g pour Guillaume, ~150 g chacun
   pour France et Oscar, ~100–120 g pour Augustin) et ~400 g d'épinards frais.
+- **Portions :** 4
+- **Temps :** préparation 10 min, cuisson 12 min, total 20 min
+- **Catégorie :** Plat principal
+- **Tags :** Assiette du soir, Poisson, Rapide
+- **Ustensiles :** Sauteuse
 
 ## Ingrédients
 

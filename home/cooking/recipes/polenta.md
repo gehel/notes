@@ -6,6 +6,11 @@
   quelle polenta, sur le feu ou au four.)*
 - **Pour :** toute la famille en plat de midi : 300 g de polenta grossière (~80 g par adulte
   et pour Oscar, ~60 g pour Augustin).
+- **Portions :** 4
+- **Temps :** préparation 5 min, cuisson 45 min, total 50 min
+- **Catégorie :** Accompagnement féculent
+- **Tags :** Plat de midi, Végétarien
+- **Ustensiles :** Cocotte, Four, Fouet
 
 ## Ingrédients
 

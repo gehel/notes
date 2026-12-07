@@ -7,6 +7,12 @@
   ce qu'il met dedans.)*
 - **Pour :** une omelette par personne — 3 œufs pour Guillaume, 2 pour France et pour Oscar,
   1–2 pour Augustin : ~9 œufs en tout.
+- **Portions :** 4
+- **Rendement :** 4 omelettes
+- **Temps :** total 10 min
+- **Catégorie :** Plat principal
+- **Tags :** Assiette du soir, Végétarien, Rapide, Avant le kendo
+- **Ustensiles :** Micro-ondes
 
 ## Ingrédients
 

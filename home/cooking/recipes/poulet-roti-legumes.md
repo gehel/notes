@@ -5,6 +5,11 @@
 - **Statut :** recette de base générique, pas encore la version de Guillaume.
 - **Pour :** toute la famille. Un poulet de ~1,8 kg pour 4, la part de Guillaume plus grande
   puisqu'il n'a pas de féculent. Un poulet de ~2 kg en laisse pour le midi du lendemain.
+- **Portions :** 4
+- **Temps :** préparation 15 min, cuisson 1 h 30, total 2 h
+- **Catégorie :** Plat principal
+- **Tags :** Assiette du soir, Volaille
+- **Ustensiles :** Four, Plat à rôtir
 
 ## Ingrédients
 

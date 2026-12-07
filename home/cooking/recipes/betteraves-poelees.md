@@ -6,6 +6,11 @@
   maison, c.-à-d. à partir de betteraves crues.
 - **Pour :** toute la famille, ~1 betterave moyenne (~150 g) par adulte et pour Oscar, à peu
   près la moitié pour Augustin — ~4 betteraves moyennes en tout.
+- **Portions :** 4
+- **Temps :** préparation 15 min, cuisson 15 min, total 30 min
+- **Catégorie :** Accompagnement légumes
+- **Tags :** Assiette du soir, Rapide
+- **Ustensiles :** Poêle
 
 ## Ingrédients
 

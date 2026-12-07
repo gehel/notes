@@ -75,3 +75,15 @@ Guillaume loaded Mealie's French seed foods (576) and units (23). Added
 - `sync-plan`: 99 entries for 2026-10-29..2026-12-07. A second run: `99 entries already in
   sync`. 2026-11-07's "repas à préciser" line went in as `side`.
 - `shop 2026-12-07` dry run only: nothing on a shopping list yet, and no list exists.
+
+## 2026-12-07 — servings, times, categories, tags and tools
+
+Added structured header bullets to the 40 recipes (`Portions`, `Rendement`, `Temps`,
+`Catégorie`, `Tags`, `Ustensiles`; convention in the cooking README) and taught
+`mealie.py` to push them. `sync-recipes --apply` created 4 categories, 12 tags and 24 tools
+and updated all 40 recipes. A second run: 40 `OK`. Spot check through the API of
+`boulettes-de-viande-a-la-sauce-tomate` (servings 4, yield 24 boulettes, 20/30/50 min,
+`totalTimeSeconds` 3000, category, 3 tags, 4 tools) and `pain` (yield 1 pain, prep only).
+Times come only from what each recipe's steps or notes give: `hachis-parmentier` and
+`spaghetti-primavera` have none. Also pushed to KitchenOwl (`kitchenowl.py sync-recipes
+--apply`: 39 updated, `spaghetti-primavera` skipped as before, a recipe made in the app).

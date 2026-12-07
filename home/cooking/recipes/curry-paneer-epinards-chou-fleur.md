@@ -6,6 +6,11 @@
 - **Statut :** recette de base générique, pas encore la version de Guillaume.
 - **Pour :** toute la famille, avec une grosse part pour Guillaume. Servir avec du
   [riz](riz.md) pour France et les enfants.
+- **Portions :** 4
+- **Temps :** total 1 h 30
+- **Catégorie :** Plat principal
+- **Tags :** Assiette du soir, Végétarien
+- **Ustensiles :** Casserole, Passoire, Four, Plaque, Cocotte, Mixeur plongeant
 
 ## Ingrédients
 

@@ -6,6 +6,11 @@
 - **Pour :** toute la famille, ~450 g en tout (deux blocs de 250 g) : ~150 g pour Guillaume,
   qui n'a pas de féculent, ~100 g pour France, ~120 g pour Oscar (une portion complète, et
   même plus), ~80 g pour Augustin (les deux constatés le 2026-10-29).
+- **Portions :** 4
+- **Temps :** préparation 5 min, cuisson 6 min, total 10 min
+- **Catégorie :** Plat principal
+- **Tags :** Assiette du soir, Végétarien, Rapide
+- **Ustensiles :** Poêle
 
 ## Ingrédients
 

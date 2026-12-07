@@ -5,6 +5,10 @@
 - **Statut :** recette de base générique, pas encore la version de France, qui le prépare.
 - **Pour :** toute la famille : ~700 g de viande, ~1 kg de pommes de terre pour France et les
   enfants.
+- **Portions :** 4
+- **Catégorie :** Plat principal
+- **Tags :** Assiette du soir, Bœuf
+- **Ustensiles :** Casserole, Poêle, Presse-purée, Four, Plat à gratin
 
 ## Ingrédients
 

@@ -6,6 +6,11 @@
 - **Statut :** recette de base générique, pas encore la version de Guillaume. Connu : rôtie au
   four. *(Inconnu : quelle courge, comment elle est coupée, l'assaisonnement.)*
 - **Pour :** toute la famille en accompagnement, ~1–1,5 kg de courge entière (une Hokkaido).
+- **Portions :** 4
+- **Temps :** préparation 15 min, cuisson 35 min, total 50 min
+- **Catégorie :** Accompagnement légumes
+- **Tags :** Assiette du soir
+- **Ustensiles :** Four, Plaque
 
 ## Ingrédients
 

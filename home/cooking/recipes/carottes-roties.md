@@ -5,6 +5,11 @@
 - **Statut :** recette de base générique, pas encore la version de Guillaume.
 - **Pour :** 3 (Guillaume et les enfants) en accompagnement, ~800 g, dont une grosse part
   pour Guillaume. Pour les quatre : ~1 kg.
+- **Portions :** 3
+- **Temps :** préparation 10 min, cuisson 35 min, total 45 min
+- **Catégorie :** Accompagnement légumes
+- **Tags :** Assiette du soir
+- **Ustensiles :** Four, Plaque
 
 ## Ingrédients
 

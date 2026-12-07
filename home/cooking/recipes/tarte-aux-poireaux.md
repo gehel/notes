@@ -4,6 +4,11 @@
 - **Statut :** version de Guillaume pour les ingrédients (2026-11-06). Les étapes restent une
   base générique, à confirmer. *(Inconnu : pâte maison ou achetée.)*
 - **Pour :** une tarte. *(Inconnu : pour combien de personnes.)*
+- **Rendement :** 1 tarte
+- **Temps :** préparation 15 min, cuisson 40 min, total 1 h
+- **Catégorie :** Plat principal
+- **Tags :** Plat de midi, Végétarien
+- **Ustensiles :** Four, Moule à tarte
 
 ## Ingrédients
 

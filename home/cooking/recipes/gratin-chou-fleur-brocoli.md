@@ -6,6 +6,11 @@
 - **Statut :** recette de base générique, pas encore la version de Guillaume.
 - **Pour :** toute la famille en plat principal : ~1,5 kg de légumes, 6 œufs, ~120 g de
   gruyère.
+- **Portions :** 4
+- **Temps :** préparation 25 min, cuisson 35 min, total 1 h
+- **Catégorie :** Plat principal
+- **Tags :** Assiette du soir, Végétarien, Se réchauffe
+- **Ustensiles :** Four, Plat à gratin, Casserole
 
 ## Ingrédients
 

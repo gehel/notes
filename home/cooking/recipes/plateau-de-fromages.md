@@ -6,6 +6,11 @@
   quels fromages la famille préfère.)*
 - **Pour :** 3 (Guillaume et les enfants) : ~150 g pour Guillaume, ~100 g pour Oscar, ~60 g
   pour Augustin. Pour les quatre, compter ~100 g de plus.
+- **Portions :** 3
+- **Temps :** préparation 5 min
+- **Catégorie :** Plat principal
+- **Tags :** Assiette du soir, Végétarien, Rapide
+- **Ustensiles :** Planche
 
 ## Ingrédients
 

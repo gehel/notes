@@ -8,6 +8,12 @@
   mise de côté pour France. Pâtes pour les enfants (et France) : ~120 g crues par adulte et
   pour Oscar, ~80–100 g pour Augustin. Légumes : ~1,5 kg en tout — dans la sauce et sur une
   plaque à rôtir, pour que Guillaume en ait beaucoup sans les pâtes.
+- **Portions :** 4
+- **Rendement :** 24 boulettes
+- **Temps :** préparation 20 min, cuisson 30 min, total 50 min
+- **Catégorie :** Plat principal
+- **Tags :** Assiette du soir, Bœuf, Se réchauffe
+- **Ustensiles :** Four, Plaque, Poêle, Casserole
 
 ## Ingrédients
 

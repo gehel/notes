@@ -8,6 +8,11 @@
 - **Pour :** toute la famille : ~650 g de cabillaud (~180 g pour Guillaume, qui n'a pas de
   féculent, ~150 g chacun pour France et Oscar, ~100–120 g pour Augustin) et 2 têtes de
   brocoli (~800 g).
+- **Portions :** 4
+- **Temps :** préparation 10 min, cuisson 12 min, total 20 min
+- **Catégorie :** Plat principal
+- **Tags :** Assiette du soir, Poisson, Rapide
+- **Ustensiles :** Four, Plat à four, Casserole
 
 ## Ingrédients
 

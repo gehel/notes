@@ -4,6 +4,11 @@
   en glucides. En plat du soir, il lui faut une protéine à côté (steak, poulet, œufs au plat).
 - **Statut :** recette de base générique, pas encore la version de Guillaume.
 - **Pour :** toute la famille, sur de la [polenta](polenta.md) : ~600 g de champignons.
+- **Portions :** 4
+- **Temps :** total 25 min
+- **Catégorie :** Plat principal
+- **Tags :** Assiette du soir, Végétarien, Rapide
+- **Ustensiles :** Poêle
 
 ## Ingrédients
 

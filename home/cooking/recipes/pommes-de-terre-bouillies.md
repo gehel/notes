@@ -4,6 +4,10 @@
 - **Statut :** recette de base générique, pas encore la version de Guillaume.
 - **Pour :** France + les deux enfants (7 et 10 ans) en accompagnement : ~700 g de pommes de
   terre.
+- **Portions :** 3
+- **Temps :** préparation 10 min, cuisson 20 min, total 30 min
+- **Catégorie :** Accompagnement féculent
+- **Ustensiles :** Casserole
 
 ## Ingrédients
 

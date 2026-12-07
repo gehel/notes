@@ -10,6 +10,11 @@
 - **Pour :** Guillaume et les deux enfants (le mardi soir) : un filet mignon de ~450–600 g
   (~200 g pour Guillaume, ~150 g pour Oscar, ~100 g pour Augustin) et ~1 kg de légumes. Pour
   4, compter ~700 g de filet (deux petits filets).
+- **Portions :** 3
+- **Temps :** préparation 20 min, total 2 h
+- **Catégorie :** Plat principal
+- **Tags :** Assiette du soir, Porc
+- **Ustensiles :** Bain sous vide, Machine sous vide, Poêle, Four, Plaque
 
 ## Ingrédients
 

@@ -5,6 +5,11 @@
 - **Statut :** recette de base générique, pas encore la version de Guillaume.
 - **Pour :** toute la famille, avec une grosse part de tofu et de légumes pour Guillaume.
   Servir avec du [riz](riz.md) pour France et les enfants.
+- **Portions :** 4
+- **Temps :** total 30 min
+- **Catégorie :** Plat principal
+- **Tags :** Assiette du soir, Végétarien, Protéine végétale, Rapide, Avant le kendo
+- **Ustensiles :** Wok
 
 ## Ingrédients
 

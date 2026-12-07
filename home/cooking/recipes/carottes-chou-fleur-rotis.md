@@ -3,6 +3,11 @@
 - **Assiette du soir de Guillaume :** oui.
 - **Statut :** recette de base générique, pas encore la version de Guillaume.
 - **Pour :** toute la famille en accompagnement, avec une grosse part pour Guillaume.
+- **Portions :** 4
+- **Temps :** préparation 10 min, cuisson 30 min, total 40 min
+- **Catégorie :** Accompagnement légumes
+- **Tags :** Assiette du soir
+- **Ustensiles :** Four, Plaque
 
 ## Ingrédients
 
