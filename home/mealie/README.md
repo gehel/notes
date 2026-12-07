@@ -37,7 +37,10 @@ token (decided 2026-12-07):
    mealie_token`, the same way as `kitchenowl_token`, and expose it as `MEALIE_TOKEN`.
 5. **Sandbox.** Add `mealie.home.ledcom.fr` (port 9925) to the nono allowlist, with GET *and*
    POST/PUT/DELETE: writing shopping lists, recipes and meal plans needs them.
-6. **Check:** `curl -s http://mealie.home.ledcom.fr:9925/api/app/about` (version), then
+6. **`BASE_URL`** = `http://mealie.home.ledcom.fr:9925`, in the add-on's configuration. Mealie
+   uses it for the links it generates (invitations, shared recipes, password resets). The
+   ingress URL can't be used: it only works with an HA session.
+7. **Check:** `curl -s http://mealie.home.ledcom.fr:9925/api/app/about` (version), then
    `curl -s -H "Authorization: Bearer $MEALIE_TOKEN" http://mealie.home.ledcom.fr:9925/api/users/self`.
 
 ## Architecture (Infomaniak plan, on hold)
