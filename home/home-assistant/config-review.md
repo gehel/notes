@@ -65,9 +65,10 @@ Triage of HA's built-in Maintenance dashboard, from Guillaume's screenshots and 
   "Replace battery soon/now" binary sensors (Power Management notification events 10 and 11),
   e.g. `binary_sensor.bathroom_upstairs_thermostat_bathroom_upstairs_replace_battery_soon`.
   The 16:15 re-interview of node 17 shows the FGT-001 now reports only Power Management events
-  12 and 13, so nothing provides these entities any more. Delete them. If the device ever sends
-  those events again, Z-Wave JS creates them again. `charge_battery_soon/now` (events 14 and 15)
-  already cover the same alert.
+  12 and 13. **Correction:** Z-Wave JS still provides these entities, so HA refuses to delete
+  them ("You can only delete 0 of the 14 entities", 2026-12-07). Disable them instead. No
+  automation, script, scene or dashboard uses them (checked with grep on the 16:18 sync).
+  `charge_battery_soon/now` (events 14 and 15) already cover the same alert.
 - The duplicate battery-level tiles are finding 14. Disable the duplicates listed there.
 - `Buttons Kids` (TS0044) shows three `Unavailable` battery tiles. They are probably
   per-endpoint copies (`sensor.buttons_kids_battery_2/_3/_4`), last changed 2026-12-03, next to
