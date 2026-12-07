@@ -55,41 +55,6 @@ the next unrelated restart.
 | openssl x509 -noout -dates` shows a `notAfter` about 90 days out. The `home-assistant` MCP
 connects again.
 
-### 31. Bathroom Upstairs Z-Wave thermostat `unavailable` again (medium, opened 2026-12-07)
-
-Device `a8427eb3…` (Fibaro FGT-001, Z-Wave node 17, `climate.thermostat_bathroom_upstairs`).
-It was fixed by charging on 2026-09-10 (see `changelog.md`). About three months later it is
-unavailable again: `better_thermostat` logs it as unavailable at 08:24, right after the 08:21 HA
-restart, and it was the only valve flagged then. `.storage/repairs.issue_registry` has a new
-`missing_entity_climate.thermostat_bathroom_upstairs` issue, created 2026-12-07T07:24Z.
-
-The Z-Wave JS app was updated from 1.11.0 to 1.12.0 at 15:33–15:37. After the restart, node 17
-reported "alive", "ready" and replied to a ping at 15:37:22. At 15:45:23 the log shows
-`Timed out while waiting for a response from the node (ZW0201)`. It is the only node with a
-timeout. The other nodes only show harmless duplicate-frame drops. In September the same valve
-showed this pattern (it answered sometimes, with timeouts in between) while its battery was
-still too low. Most likely cause: the battery is empty again, three months into the heating
-season. The September recovery took many hours of charging. A worn cell or a bad link from the
-bathroom are the other candidates.
-
-**Update 2026-12-07:** Guillaume reports that the last battery level HA recorded is 54.0 %. This
-makes an empty battery less likely, unless that reading is old or the cell is worn and its gauge
-is wrong. The time of that reading is not known yet. Guillaume started charging the valve on
-2026-12-07 anyway. Next: after a few hours, run `sync.sh` and check node 17 in
-`zwave-js-current.log`, the repair issue, and the live battery level.
-
-**Update 2026-12-07, ~16:15:** Guillaume re-interviewed node 17 while it was charging, and HA
-now shows the valve as connected again. The cause is not certain. By then it had charged for
-less than an hour, and the last reading was 54 %. That makes the re-interview, after the Z-Wave
-JS 1.12.0 update, the more likely fix, but charging may have helped. Not yet verified from a
-sync. If the valve fails again with a good battery, suspect the link or the interview state
-first.
-
-**Next step:** read `sensor.thermostat_bathroom_upstairs_battery_level_2` and the
-`…_charge_battery_now` sensor live (Developer Tools → States), then charge the valve with USB.
-Close this finding only when the climate entity is back, the repair issue is gone, and
-`zwave-js-current.log` shows clean reads from node 17.
-
 ### 15. IotaWatt's Energy dashboard aggregates reference sensors that don't exist (medium)
 
 Found 2026-09-11 while confirming finding 1's IotaWatt fix (now closed — see `changelog.md`).

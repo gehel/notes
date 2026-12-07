@@ -401,3 +401,35 @@ integration (`http://motioneye.home.ledcom.fr:8765`).
 **motionEye integration added** (Guillaume): `http://motioneye.home.ledcom.fr:8765`. The
 camera showed no image until streaming was turned on in motionEye (stream port 9081, opened
 in `services2iot`, see `home/network/changelog.md`). HA now shows the camera.
+
+## Bathroom Upstairs Z-Wave thermostat unavailable again, back after re-interview (was finding 31, medium, closed 2026-12-07)
+
+Device `a8427eb3…` (Fibaro FGT-001, Z-Wave node 17, `climate.thermostat_bathroom_upstairs`) was
+unavailable from the 08:21 HA restart on 2026-12-07. It was the only valve that
+`better_thermostat` flagged then, and HA opened a `missing_entity` repair issue. The Z-Wave JS
+app was updated from 1.11.0 to 1.12.0 at 15:33–15:37. After that restart node 17 answered one
+ping, then timed out (`ZW0201`) at 15:45.
+
+The valve went unavailable once before, in September, and that time charging fixed it (see
+above). This time the last battery reading was 54 %. Guillaume put the valve on charge anyway
+and re-interviewed node 17 at about 16:15, after less than an hour of charging. The valve came
+back. **The cause is not certain.** Charging that briefly from 54 % probably did not fix it on its
+own, so the re-interview, after the Z-Wave JS update, is the more likely fix. If this valve fails
+again while its battery is good, look at the link or the interview state first, not at the
+battery.
+
+**Verified** (sync at 16:18): `zwave-js-current.log` shows the interview of node 17 at 16:15:58
+ending with `Interview completed` and `The node is ready to be used`. Every query got a reply,
+including the air temperature, the thermostat mode (`Heat`), the setpoints, the notifications,
+the configuration parameters and the clock. There was one `ZW0201` timeout at 16:15:55, on a
+multi-channel association query early in the interview, and the interview went on without it.
+`.storage/repairs.issue_registry` no longer has
+`missing_entity_climate.thermostat_bathroom_upstairs`. Guillaume read 72 % live on
+`battery_level_2`, which shows the sensor reports again. The log covers only a few minutes after
+the interview, so this verifies the reconnection, not long-term stability.
+
+Two things the interview showed, neither one worked on:
+- The air temperature reads 39 °C. This is probably heat from charging, or the valve sits near
+  the hot radiator while it charges. Check it again once the valve is back on the radiator.
+- The valve's clock reports Saturday 08:04, which is wrong. That is cosmetic unless the valve's
+  own schedule is in use.
