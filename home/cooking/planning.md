@@ -205,3 +205,13 @@ repas. Le bilan de chaque repas va dans l'`## Historique` de la recette.
   ~400 g d'épinards qui restent), [carottes rôties](recipes/carottes-roties.md) (beaucoup,
   pour tout le monde), le reste des [pommes de terre rôties](recipes/pommes-de-terre-roties.md)
   de jeudi pour France et les enfants.
+
+## 2026-12-07 lun
+
+- midi : [tofu sauté aux légumes](recipes/tofu-saute-legumes.md), le reste de [riz](recipes/riz.md)
+  de dimanche, sauté au wok après les légumes. Guillaume seul avec les enfants ; France
+  réchauffe une portion plus tard.
+- soir : [poulet basquaise](recipes/poulet-basquaise.md) (~1 kg de poulet, pour 4), le reste de
+  [pommes de terre bouillies](recipes/pommes-de-terre-bouillies.md) pour France et les enfants,
+  réchauffées à l'Actifry. Léger : Guillaume mange
+  avant le kendo.
