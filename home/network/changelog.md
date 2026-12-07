@@ -5133,3 +5133,8 @@ web). But it printed **`I - INVALID`** straight after the `/add`. The README's h
 record this as transient several times. **Still to verify:** a re-print without the `I` flag, and a
 users-VLAN client reaching `mealie.home.ledcom.fr:9925`. Until then, `firewall.md` is not
 updated.
+
+**Re-print** (Guillaume, 2026-12-07): rule 5 `users2services: Mealie (HA add-on)` now prints
+without the `I` flag, between the DoT reject (4) and the deny-all (6). The `INVALID` was the
+known transient one. **Still to verify:** a users-VLAN client (not in `mgmt`) reaching
+`mealie.home.ledcom.fr:9925`.
