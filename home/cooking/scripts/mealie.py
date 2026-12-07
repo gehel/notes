@@ -1,0 +1,661 @@
+#!/usr/bin/env python3
+"""Sync the recipes and the meal plan of home/cooking with Mealie.
+
+Usage:
+  mealie.py pull
+  mealie.py sync-catalog [--apply]
+  mealie.py sync-recipes [--apply] [recipes/x.md ...]
+  mealie.py sync-plan [--prune] [--apply]
+  mealie.py shop [--apply] DATE|recipes/x.md ...
+
+pull writes a read-only snapshot of Mealie to mealie/ (gitignored) and
+prints a summary.
+
+sync-catalog applies mealie-catalog.json: it renames foods, adds aliases
+to foods, and creates the missing foods and units. Run it first, and
+again after each change to that file.
+
+sync-recipes pushes recipes/*.md to Mealie. Each ingredient must resolve
+to a Mealie food: its "Article" must equal the name, the plural or an
+alias of a food (case is ignored, accents are not). The script never
+writes an ingredient as free text: a recipe with an unknown Article is
+skipped. Add the Article to mealie-catalog.json, as an alias of an
+existing food or as a new food, then run sync-catalog. The quantity
+gives the amount and the unit, if the unit is in Mealie. The script
+finds each recipe by its source marker in the "orgURL" field.
+
+sync-plan pushes planning.md to the Mealie meal plan. Each "- midi :"
+line gives lunch entries, each "- soir :" line dinner entries, any other
+line "side" entries: one entry for each linked recipe. The text of the line goes in the first entry. A
+line with no recipe gives one note entry. sync-plan lists the Mealie
+entries between the first and last day of planning.md that are not in
+the file, and removes them only with --prune.
+
+shop adds the ingredients of recipes to the shopping list, without the
+optional ones and the PANTRY items. Give recipe files, or days of
+planning.md: a day gives all its recipes, except the meals marked
+"(restes)". Mealie adds the quantities to the items already on the
+list, so do not run shop twice for the same meal.
+
+The write commands only print what they would do, unless --apply is
+given.
+
+Environment:
+  MEALIE_TOKEN          API token (required). Inside the nono sandbox it
+                        comes from the keyring entry
+                        `service nono username mealie_token`.
+  MEALIE_BASE_URL       default http://mealie.home.ledcom.fr:9925
+  MEALIE_SHOPPING_LIST  shopping list name. Default: the only list, or
+                        a new list "Courses" if there is none.
+
+Python standard library only.
+"""
+
+import argparse
+import datetime as dt
+import json
+import os
+import re
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+import uuid
+from pathlib import Path
+
+from kitchenowl import PANTRY, bullets, plain, sections, SOURCE_PREFIX
+
+COOKING = Path(__file__).resolve().parent.parent
+RECIPES = COOKING / "recipes"
+PLANNING = COOKING / "planning.md"
+CATALOG = COOKING / "mealie-catalog.json"
+SNAPSHOT = COOKING / "mealie"
+DEFAULT_LIST_NAME = "Courses"
+
+
+# --- HTTP -------------------------------------------------------------------
+
+class Api:
+    def __init__(self):
+        self.token = os.environ.get("MEALIE_TOKEN")
+        if not self.token:
+            sys.exit("MEALIE_TOKEN is not set.")
+        base = os.environ.get("MEALIE_BASE_URL", "http://mealie.home.ledcom.fr:9925")
+        self.base = base.rstrip("/") + "/api"
+
+    def call(self, method, path, body=None):
+        data = json.dumps(body).encode() if body is not None else None
+        req = urllib.request.Request(self.base + path, data=data, method=method)
+        req.add_header("Authorization", "Bearer " + self.token)
+        req.add_header("Accept", "application/json")
+        req.add_header("Accept-Language", "fr-FR")
+        if data is not None:
+            req.add_header("Content-Type", "application/json")
+        try:
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                raw = resp.read()
+        except urllib.error.HTTPError as e:
+            sys.exit(f"{method} {path}: HTTP {e.code} {e.read()[:500]!r}")
+        return json.loads(raw) if raw else None
+
+    def get(self, path):
+        return self.call("GET", path)
+
+    def post(self, path, body):
+        return self.call("POST", path, body)
+
+    def put(self, path, body):
+        return self.call("PUT", path, body)
+
+    def delete(self, path):
+        return self.call("DELETE", path)
+
+    def all(self, path, **params):
+        """Return every item of a paginated list."""
+        params["perPage"] = -1
+        sep = "&" if "?" in path else "?"
+        return self.get(path + sep + urllib.parse.urlencode(params))["items"]
+
+
+# --- Catalog: foods and units ----------------------------------------------
+
+def food_index(foods):
+    """Map each name, plural and alias (casefolded) to its food."""
+    index = {}
+    for f in foods:
+        names = [f["name"], f.get("pluralName")] + [a["name"] for a in f.get("aliases") or []]
+        for n in names:
+            if n:
+                index.setdefault(n.casefold(), f)
+    return index
+
+
+def unit_index(units):
+    index = {}
+    for u in units:
+        names = [u["name"], u.get("pluralName"), u.get("abbreviation"),
+                 u.get("pluralAbbreviation")] + [a["name"] for a in u.get("aliases") or []]
+        for n in names:
+            if n:
+                index.setdefault(n.casefold(), u)
+    return index
+
+
+class Catalog:
+    def __init__(self, api):
+        self.foods = api.all("/foods")
+        self.units = api.all("/units")
+        self.food = food_index(self.foods)
+        self.unit = unit_index(self.units)
+
+
+def ref(entry):
+    """The short form of a food or a unit, for an ingredient."""
+    return {"id": entry["id"], "name": entry["name"]} if entry else None
+
+
+def cmd_sync_catalog(api, args):
+    spec = json.loads(CATALOG.read_text())
+    cat = Catalog(api)
+    by_name = {f["name"].casefold(): f for f in cat.foods}
+    labels = {l["name"]: l["id"] for l in api.all("/groups/labels")}
+    changes = 0
+
+    for old, new in spec.get("renames", {}).items():
+        food = by_name.get(old.casefold())
+        if not food:
+            if new["name"].casefold() not in by_name:
+                print(f"WARN   rename: no food '{old}'")
+            continue
+        print(f"RENAME food '{old}' → '{new['name']}'")
+        changes += 1
+        if args.apply:
+            food = api.put(f"/foods/{food['id']}", {**food, **new})
+        by_name.pop(old.casefold())
+        by_name[new["name"].casefold()] = {**food, **new}
+
+    for spec_food in spec.get("foods", []):
+        name = spec_food["name"]
+        if name.casefold() in by_name:
+            continue
+        if spec_food.get("label") not in labels:
+            sys.exit(f"Unknown label '{spec_food.get('label')}' for '{name}'.")
+        body = {
+            "name": name,
+            "pluralName": spec_food.get("pluralName"),
+            "aliases": [{"name": a} for a in spec_food.get("aliases", [])],
+            "labelId": labels[spec_food["label"]],
+        }
+        print(f"CREATE food '{name}' ({spec_food['label']})")
+        changes += 1
+        by_name[name.casefold()] = api.post("/foods", body) if args.apply else body
+
+    for article, target in spec.get("aliases", {}).items():
+        food = by_name.get(target.casefold())
+        if not food:
+            print(f"WARN   alias '{article}': no food '{target}'")
+            continue
+        aliases = food.get("aliases") or []
+        if article.casefold() in (a["name"].casefold() for a in aliases):
+            continue
+        print(f"ALIAS  '{article}' → food '{food['name']}'")
+        changes += 1
+        food["aliases"] = aliases + [{"name": article}]
+        if args.apply:
+            by_name[target.casefold()] = api.put(f"/foods/{food['id']}", food)
+
+    for spec_unit in spec.get("units", []):
+        if spec_unit["name"].casefold() in cat.unit:
+            continue
+        print(f"CREATE unit '{spec_unit['name']}'"
+              + (f" ({spec_unit['abbreviation']})" if spec_unit.get("abbreviation") else ""))
+        changes += 1
+        if args.apply:
+            api.post("/units", spec_unit)
+
+    units = {u["name"].casefold(): u for u in cat.units}
+    for name, fields in spec.get("unitUpdates", {}).items():
+        unit = units.get(name.casefold())
+        if not unit:
+            print(f"WARN   unit update: no unit '{name}'")
+            continue
+        if all(unit.get(k) == v for k, v in fields.items()):
+            continue
+        print(f"UPDATE unit '{name}': {fields}")
+        changes += 1
+        unit.update(fields)
+        if args.apply:
+            units[name.casefold()] = api.put(f"/units/{unit['id']}", unit)
+
+    for word, target in spec.get("unitAliases", {}).items():
+        unit = units.get(target.casefold())
+        if not unit:
+            print(f"WARN   unit alias '{word}': no unit '{target}'")
+            continue
+        aliases = unit.get("aliases") or []
+        if word.casefold() in (a["name"].casefold() for a in aliases):
+            continue
+        print(f"ALIAS  unit '{word}' → '{unit['name']}'")
+        changes += 1
+        unit["aliases"] = aliases + [{"name": word}]
+        if args.apply:
+            units[target.casefold()] = api.put(f"/units/{unit['id']}", unit)
+
+    print(f"{changes} change(s).")
+    if changes and not args.apply:
+        print("\nDry run. Run again with --apply to write.")
+
+
+# --- Recipes ----------------------------------------------------------------
+
+OPTIONAL = re.compile(r"\s*\(facultatif\)", re.IGNORECASE)
+NUMBER = r"(?:\d+(?:,\d+)?|½|¼|¾)"
+AMOUNT = re.compile(rf"^~?\s*({NUMBER})(?:\s*[–-]\s*({NUMBER}))?(?=\s|$)\s*")
+ARTICLE_ONE = re.compile(r"^(?:un|une)\s+")
+FRACTIONS = {"½": 0.5, "¼": 0.25, "¾": 0.75}
+
+
+def to_number(text):
+    return FRACTIONS.get(text) or float(text.replace(",", "."))
+
+
+def split_quantity(description):
+    """Split "2 cs, à l'ancienne" into ("2 cs", "à l'ancienne").
+
+    The quantity stops at the first ", " outside brackets. "~6,5 dl" has
+    no space after its comma, so it stays whole.
+    """
+    depth = 0
+    for i, c in enumerate(description):
+        depth += (c == "(") - (c == ")")
+        if depth == 0 and description.startswith(", ", i):
+            return description[:i].strip(), description[i + 2:].strip()
+    return description.strip(), ""
+
+
+def parse_amount(quantity, units):
+    """Return (number or None, unit or None, rest of the text).
+
+    A range ("2–3 gousses") gives its upper bound: the shopping list
+    should not run short. "une pincée" counts as 1 when a unit follows.
+    """
+    m = AMOUNT.match(quantity)
+    number = None
+    if m:
+        number = to_number(m.group(2) or m.group(1))
+        rest = quantity[m.end():]
+    else:
+        m = ARTICLE_ONE.match(quantity)
+        rest = quantity[m.end():] if m else quantity
+    word = rest.split(" ", 1)[0]
+    unit = units.get(word.casefold()) if word else None
+    if unit and (number is not None or m):
+        number = 1.0 if number is None else number
+        rest = rest[len(word):].strip()
+    elif number is None:
+        return None, None, quantity
+    return number, unit, rest
+
+
+def numbered(lines):
+    """Join each "1. " step with its indented continuation lines."""
+    steps = []
+    for line in lines:
+        m = re.match(r"^\d+\.\s+", line)
+        if m:
+            steps.append(line[m.end():].strip())
+        elif line.startswith("  ") and steps:
+            steps[-1] += " " + line.strip()
+    return steps
+
+
+def parse_recipe(path, cat):
+    """Read a recipe file. Return (recipe fields, unknown Articles)."""
+    md = path.read_text()
+    title = next(l[2:].strip() for l in md.splitlines() if l.startswith("# "))
+    secs = sections(md)
+    ingredients, unknown = [], []
+    for text in bullets(secs.get("Ingrédients", [])):
+        original = plain(text).strip()
+        optional = bool(OPTIONAL.search(original))
+        line = OPTIONAL.sub("", original)
+        article, _, description = (p.strip() for p in line.partition(":"))
+        food = cat.food.get(article.casefold())
+        if not food:
+            unknown.append(article)
+            continue
+        quantity, details = split_quantity(description)
+        number, unit, rest = parse_amount(quantity, cat.unit)
+        rest = rest.lstrip("—– ").strip()
+        note = ", ".join(p for p in (rest, details) if p)
+        if optional:
+            note = (note + " (facultatif)").strip()
+        ingredients.append({
+            "article": article,
+            "optional": optional,
+            "quantity": number,
+            "unit": ref(unit),
+            "food": ref(food),
+            "note": note,
+            "originalText": original,
+            "title": None,
+            "display": "",
+            "referenceId": str(uuid.uuid4()),
+        })
+    header = [plain(b) for b in bullets(md.split("## ", 1)[0].splitlines())]
+    steps = numbered(secs.get("Étapes", []))
+    notes = []
+    for heading in ("Notes", "Historique"):
+        body = plain("\n".join(secs.get(heading, [])).strip())
+        if body:
+            notes.append({"title": heading, "text": body})
+    recipe = {
+        "name": title,
+        "description": "\n".join("- " + h for h in header),
+        "orgURL": SOURCE_PREFIX + path.name,
+        "recipeIngredient": ingredients,
+        "recipeInstructions": [{"id": str(uuid.uuid4()), "title": "", "summary": "",
+                                "text": s, "ingredientReferences": []} for s in steps],
+        "notes": notes,
+    }
+    return recipe, unknown
+
+
+def comparable(recipe):
+    """The fields that sync-recipes writes, in a form that compares."""
+    def amount(q):
+        return None if q is None else round(float(q), 3)
+    return (
+        recipe.get("name"), recipe.get("description") or "", recipe.get("orgURL"),
+        [(amount(i.get("quantity")), (i.get("unit") or {}).get("id"),
+          (i.get("food") or {}).get("id"), i.get("note") or "")
+         for i in recipe.get("recipeIngredient") or []],
+        [s.get("text") for s in recipe.get("recipeInstructions") or []],
+        [(n.get("title"), n.get("text")) for n in recipe.get("notes") or []],
+    )
+
+
+def to_api(ingredient):
+    """Drop the local-only keys of an ingredient."""
+    return {k: v for k, v in ingredient.items() if k not in ("article", "optional")}
+
+
+def managed(summaries):
+    return {r["orgURL"][len(SOURCE_PREFIX):]: r for r in summaries
+            if (r.get("orgURL") or "").startswith(SOURCE_PREFIX)}
+
+
+def describe(i):
+    unit = f" {i['unit']['name']}" if i["unit"] else ""
+    qty = f"{i['quantity']:g}{unit} " if i["quantity"] is not None else ""
+    note = f" — {i['note']}" if i["note"] else ""
+    return f"{qty}{i['food']['name']}{note}"
+
+
+def cmd_sync_recipes(api, args):
+    cat = Catalog(api)
+    summaries = api.all("/recipes")
+    by_file = managed(summaries)
+    by_name = {r["name"].casefold(): r for r in summaries}
+    paths = [Path(p).resolve() for p in args.recipes] or sorted(RECIPES.glob("*.md"))
+    skipped = {}
+    for path in paths:
+        recipe, unknown = parse_recipe(path, cat)
+        if unknown:
+            skipped[path.name] = unknown
+            print(f"SKIP   {path.name}: no Mealie food for {', '.join(unknown)}")
+            continue
+        target = by_file.get(path.name)
+        if not target and recipe["name"].casefold() in by_name:
+            other = by_name[recipe["name"].casefold()]
+            if not args.adopt:
+                print(f"SKIP   {path.name}: Mealie already has '{other['name']}' "
+                      f"({other['slug']}), made in the app. Use --adopt to replace it.")
+                continue
+            target = other
+        current = api.get(f"/recipes/{target['slug']}") if target else None
+        api_recipe = {**recipe, "recipeIngredient": [to_api(i) for i in recipe["recipeIngredient"]]}
+        if current and comparable(current) == comparable(api_recipe):
+            print(f"OK     {path.name}")
+            continue
+        print(f"{'UPDATE ' + target['slug'] if target else 'CREATE'} {path.name} → '{recipe['name']}'")
+        if args.verbose or not target:
+            for i in recipe["recipeIngredient"]:
+                print(f"         {describe(i)}")
+        if not args.apply:
+            continue
+        if not target:
+            slug = api.post("/recipes", {"name": recipe["name"]})
+            current = api.get(f"/recipes/{slug}")
+        api.put(f"/recipes/{current['slug']}", {**current, **api_recipe})
+    if skipped:
+        print(f"\n{len(skipped)} recipe(s) skipped. Add the missing Articles to "
+              f"{CATALOG.name}, then run sync-catalog.")
+    if not args.apply:
+        print("\nDry run. Run again with --apply to write.")
+
+
+# --- Meal plan --------------------------------------------------------------
+
+DAY = re.compile(r"## (\d{4}-\d{2}-\d{2})\b")
+RECIPE_LINK = re.compile(r"\]\(recipes/([^)]+\.md)\)")
+LEFTOVERS = re.compile(r"\(restes\)", re.IGNORECASE)
+MEAL = re.compile(r"^(midi|soir)\b[^:]*:\s*", re.IGNORECASE)
+ENTRY_TYPES = {"midi": "lunch", "soir": "dinner"}
+
+
+def parse_planning(path=PLANNING):
+    """Return [(date, entry type, text, [recipe files], leftovers?)]."""
+    days, current = {}, None
+    for line in path.read_text().splitlines():
+        m = DAY.match(line)
+        if m:
+            current = dt.date.fromisoformat(m.group(1))
+            days[current] = []
+        elif line.startswith("## "):
+            current = None
+        elif current:
+            days[current].append(line)
+    meals = []
+    for date, lines in days.items():
+        for meal in bullets(lines):
+            m = MEAL.match(meal)
+            if m:
+                kind = ENTRY_TYPES[m.group(1).lower()]
+            else:
+                kind = "side"
+                print(f"WARN   {date}: no 'midi :' or 'soir :', planned as 'side': "
+                      f"{plain(meal)[:50]}…")
+            meals.append((date, kind, plain(meal),
+                          RECIPE_LINK.findall(meal), bool(LEFTOVERS.search(meal))))
+    return meals
+
+
+def find_recipes(summaries):
+    """Return a function: recipe file name -> Mealie recipe summary, or None."""
+    by_file = managed(summaries)
+
+    def find(name):
+        return by_file.get(name)
+    return find
+
+
+def cmd_sync_plan(api, args):
+    find = find_recipes(api.all("/recipes"))
+    meals = parse_planning()
+    first, last = min(m[0] for m in meals), max(m[0] for m in meals)
+    wanted, missing = {}, False
+    for date, kind, text, names, _ in meals:
+        if not names:
+            wanted[(date.isoformat(), kind, None, text)] = {"text": ""}
+            continue
+        for n, name in enumerate(names):
+            recipe = find(name)
+            if not recipe:
+                print(f"{date}: {name} is not in Mealie yet. Run sync-recipes first.")
+                missing = True
+                continue
+            wanted[(date.isoformat(), kind, recipe["id"], "")] = {
+                "text": text if n == 0 else "", "name": recipe["name"]}
+    if missing:
+        sys.exit("Nothing written.")
+    remote = {}
+    for e in api.all("/households/mealplans", start_date=first.isoformat(),
+                     end_date=last.isoformat()):
+        key = (e["date"], e["entryType"], e.get("recipeId"),
+               "" if e.get("recipeId") else e.get("title") or "")
+        remote[key] = e
+    same = 0
+    for key in sorted(wanted, key=lambda k: (k[0], k[1])):
+        date, kind, recipe_id, title = key
+        label = wanted[key].get("name") or title[:70]
+        body = {"date": date, "entryType": kind, "recipeId": recipe_id,
+                "title": title, "text": wanted[key]["text"]}
+        if key not in remote:
+            print(f"ADD    {date} {kind:6} {label}")
+            if args.apply:
+                api.post("/households/mealplans", body)
+        elif (remote[key].get("text") or "") != wanted[key]["text"]:
+            print(f"UPDATE {date} {kind:6} {label}: note")
+            if args.apply:
+                api.put(f"/households/mealplans/{remote[key]['id']}", {**remote[key], **body})
+        else:
+            same += 1
+    for key in sorted(remote.keys() - wanted.keys(), key=lambda k: (k[0], k[1])):
+        e = remote[key]
+        label = (e.get("recipe") or {}).get("name") or e.get("title")
+        if args.prune:
+            print(f"REMOVE {key[0]} {key[1]:6} {label}")
+            if args.apply:
+                api.delete(f"/households/mealplans/{e['id']}")
+        else:
+            print(f"ONLY IN MEALIE {key[0]} {key[1]:6} {label}: add it to planning.md, "
+                  f"or use --prune.")
+    print(f"{same} entries already in sync ({first}..{last}).")
+    if not args.apply:
+        print("\nDry run. Run again with --apply to write.")
+
+
+# --- Shopping list ----------------------------------------------------------
+
+def shopping_list(api, create):
+    lists = api.all("/households/shopping/lists")
+    wanted = os.environ.get("MEALIE_SHOPPING_LIST")
+    if wanted:
+        found = [l for l in lists if l["name"] == wanted]
+        if not found:
+            sys.exit(f"No shopping list '{wanted}'.")
+        return found[0]
+    if len(lists) == 1:
+        return lists[0]
+    if lists:
+        sys.exit(f"Several shopping lists ({', '.join(l['name'] for l in lists)}): "
+                 f"set MEALIE_SHOPPING_LIST.")
+    if not create:
+        return {"id": None, "name": DEFAULT_LIST_NAME + " (new)"}
+    return api.post("/households/shopping/lists", {"name": DEFAULT_LIST_NAME})
+
+
+def cmd_shop(api, args):
+    cat = Catalog(api)
+    find = find_recipes(api.all("/recipes"))
+    names = []
+    meals = None
+    for arg in args.what:
+        try:
+            date = dt.date.fromisoformat(arg)
+        except ValueError:
+            names.append(Path(arg).name)
+            continue
+        meals = meals if meals is not None else parse_planning()
+        day = [m for m in meals if m[0] == date]
+        if not day:
+            sys.exit(f"{date} is not in planning.md.")
+        names += [n for _, _, _, files, leftovers in day if not leftovers for n in files]
+    target = shopping_list(api, args.apply)
+    bulk = []
+    for name in dict.fromkeys(names):
+        recipe = find(name)
+        if not recipe:
+            sys.exit(f"{name} is not in Mealie yet. Run sync-recipes first.")
+        parsed, unknown = parse_recipe(RECIPES / name, cat)
+        if unknown:
+            sys.exit(f"{name}: no Mealie food for {', '.join(unknown)}.")
+        keep = [i for i in parsed["recipeIngredient"]
+                if not i["optional"] and i["article"].casefold() not in PANTRY]
+        print(f"{recipe['name']}:")
+        for i in keep:
+            print(f"  {describe(i)}")
+        bulk.append({"recipeId": recipe["id"], "recipeIncrementQuantity": 1,
+                     "recipeIngredients": [to_api(i) for i in keep]})
+    print(f"→ shopping list '{target['name']}'")
+    if args.apply and bulk:
+        api.post(f"/households/shopping/lists/{target['id']}/recipe", bulk)
+    if not args.apply:
+        print("\nDry run. Run again with --apply to write.")
+
+
+# --- Pull -------------------------------------------------------------------
+
+def cmd_pull(api, args):
+    SNAPSHOT.mkdir(exist_ok=True)
+    today = dt.date.today()
+    data = {
+        "recipes": api.all("/recipes"),
+        "mealplans": api.all("/households/mealplans",
+                             start_date=(today - dt.timedelta(days=14)).isoformat(),
+                             end_date=(today + dt.timedelta(days=30)).isoformat()),
+        "shoppinglists": [api.get(f"/households/shopping/lists/{l['id']}")
+                          for l in api.all("/households/shopping/lists")],
+    }
+    for name, value in data.items():
+        (SNAPSHOT / f"{name}.json").write_text(
+            json.dumps(value, ensure_ascii=False, indent=2) + "\n")
+    print(f"Recipes ({len(data['recipes'])}):")
+    for r in sorted(data["recipes"], key=lambda r: r["name"]):
+        mark = " [notes-home]" if (r.get("orgURL") or "").startswith(SOURCE_PREFIX) else ""
+        print(f"  {r['slug']}{mark}")
+    print("Meal plan (-14..+30 days):")
+    for e in sorted(data["mealplans"], key=lambda e: (e["date"], e["entryType"])):
+        label = (e.get("recipe") or {}).get("name") or e.get("title")
+        print(f"  {e['date']} {e['entryType']:6} {label}")
+    for sl in data["shoppinglists"]:
+        print(f"Shopping list {sl['name']}:")
+        for i in sl.get("listItems", []):
+            mark = "x" if i.get("checked") else " "
+            print(f"  [{mark}] {i.get('display') or i.get('note')}")
+    print(f"Snapshot written to {SNAPSHOT}/")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    sub = parser.add_subparsers(dest="command", required=True)
+    sub.add_parser("pull")
+    p = sub.add_parser("sync-catalog")
+    p.add_argument("--apply", action="store_true")
+    p = sub.add_parser("sync-recipes")
+    p.add_argument("--apply", action="store_true")
+    p.add_argument("--adopt", action="store_true",
+                   help="replace a recipe of the same name made in the app")
+    p.add_argument("-v", "--verbose", action="store_true",
+                   help="list the ingredients of updated recipes too")
+    p.add_argument("recipes", nargs="*")
+    p = sub.add_parser("sync-plan")
+    p.add_argument("--apply", action="store_true")
+    p.add_argument("--prune", action="store_true")
+    p = sub.add_parser("shop")
+    p.add_argument("--apply", action="store_true")
+    p.add_argument("what", nargs="+")
+    args = parser.parse_args()
+    api = Api()
+    {
+        "pull": cmd_pull,
+        "sync-catalog": cmd_sync_catalog,
+        "sync-recipes": cmd_sync_recipes,
+        "sync-plan": cmd_sync_plan,
+        "shop": cmd_shop,
+    }[args.command](api, args)
+
+
+if __name__ == "__main__":
+    main()

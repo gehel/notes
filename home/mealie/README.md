@@ -15,8 +15,8 @@ is **on hold**: nothing was ever created at Infomaniak. Keep it for reference un
 says otherwise.
 
 Claude's API access works (verified 2026-12-07, Mealie v3.29.0): user `claude`, token
-`MEALIE_TOKEN` in the sandbox, API at `http://mealie.home.ledcom.fr:9925`. Mealie is still
-empty (no recipes, foods or units). Next step: `cooking/scripts/mealie.py`. Mealie runs **next to
+`MEALIE_TOKEN` in the sandbox, API at `http://mealie.home.ledcom.fr:9925`. It holds the 40 recipes and the meal plan of
+`home/cooking/`, pushed by `cooking/scripts/mealie.py` (see the cooking README). Mealie runs **next to
 KitchenOwl** for now (decided 2026-12-07); retiring KitchenOwl is a later decision.
 
 ## API access from the sandbox

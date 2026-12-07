@@ -72,6 +72,7 @@ fabric.properties
 # Raw KitchenOwl snapshot (scripts/kitchenowl.py pull): household and user
 # details. Regenerate it; don't commit it. See home/cooking/README.md.
 /home/cooking/kitchenowl/
+/home/cooking/mealie/
 
 # Marp slide tooling: node deps and rendered decks
 /node_modules/

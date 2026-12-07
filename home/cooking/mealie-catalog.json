@@ -1,0 +1,73 @@
+{
+  "_doc": "Mealie catalog additions for recipes/*.md. See scripts/mealie.py sync-catalog. renames: foods to rename (English names from the seed data -> French). aliases: recipe Article -> existing Mealie food. foods: foods to create. units: units to create. unitUpdates: fields to set on existing units. unitAliases: recipe unit word -> existing unit.",
+  "renames": {
+    "tomato paste": {"name": "concentré de tomates"},
+    "canned tomato": {"name": "tomates en conserve", "pluralName": null},
+    "polente": {"name": "polenta"}
+  },
+  "aliases": {"Betterave rouge": "betterave", "Cèleri-rave": "céleri-rave", "Épinards": "épinard", "Filet de poulet": "poitrine de poulet", "Filet mignon de porc": "filet de porc", "Gingembre": "racine de gingembre", "Halloumi": "fromage halloumi", "Huile": "huile végétale", "Laurier": "feuille de laurier", "Poulet": "poulet entier", "Sésame": "graine de sésame", "Tomates en morceaux": "tomates en conserve", "Yaourt nature": "yaourt"},
+  "foods": [
+    {"name": "amandes effilées", "label": "Baking"},
+    {"name": "amidon de maïs", "label": "Baking"},
+    {"name": "bouillon de bœuf", "label": "Condiments"},
+    {"name": "bouillon de légumes", "label": "Condiments"},
+    {"name": "bœuf à braiser", "label": "Viande"},
+    {"name": "cabillaud", "label": "Produits de la mer"},
+    {"name": "champignon", "pluralName": "champignons", "label": "Fruits & Légumes"},
+    {"name": "courge", "pluralName": "courges", "label": "Fruits & Légumes"},
+    {
+      "name": "crème fraîche",
+      "aliases": [
+        "crème fraiche"
+      ],
+      "label": "Produits laitiers"
+    },
+    {
+      "name": "cèpe",
+      "pluralName": "cèpes",
+      "aliases": [
+        "cèpes de Bordeaux"
+      ],
+      "label": "Fruits & Légumes"
+    },
+    {"name": "eau", "label": "Autre"},
+    {"name": "huile de tournesol", "label": "Oils"},
+    {"name": "lardons", "label": "Charcuterie"},
+    {"name": "levure sèche", "label": "Baking"},
+    {"name": "miel", "label": "Condiments"},
+    {"name": "passata", "label": "Conserves"},
+    {
+      "name": "oignon grelot",
+      "pluralName": "oignons grelots",
+      "aliases": [
+        "petits oignons grelots"
+      ],
+      "label": "Fruits & Légumes"
+    },
+    {"name": "piment d'Espelette", "label": "Épices"},
+    {"name": "pâte feuilletée", "label": "Produits cuisinés"},
+    {"name": "pâtes", "label": "Céréales"},
+    {"name": "poivre", "label": "Épices"},
+    {"name": "sbrinz", "label": "Produits laitiers"},
+    {"name": "sel", "label": "Épices"},
+    {"name": "tofu fumé", "label": "Produits sains"},
+    {"name": "viande hachée", "label": "Viande"}
+  ],
+  "units": [
+    {"name": "décilitre", "pluralName": "décilitres", "abbreviation": "dl"},
+    {"name": "feuille", "pluralName": "feuilles"},
+    {"name": "tête", "pluralName": "têtes"},
+    {"name": "tranche", "pluralName": "tranches"},
+    {"name": "mesure", "pluralName": "mesures"},
+    {"name": "noisette", "pluralName": "noisettes"},
+    {"name": "boule", "pluralName": "boules"},
+    {"name": "branche", "pluralName": "branches"},
+    {"name": "morceau", "pluralName": "morceaux"},
+    {"name": "filet", "pluralName": "filets"},
+    {"name": "centimètre", "pluralName": "centimètres", "abbreviation": "cm"}
+  ],
+  "unitUpdates": {
+    "centilitre": {"abbreviation": "cl"}
+  },
+  "unitAliases": {"cs": "cuillère à soupe", "cc": "cuillère à café"}
+}

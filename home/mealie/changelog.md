@@ -58,3 +58,20 @@ sandbox. `GET /api/app/about` gives `v3.29.0`, not v3.30.0 as the Kubernetes pla
 `canOrganize` true, the other `can*` false. Shopping lists, meal plans, recipes, foods and
 units all list with `total 0`. Write check: created a shopping list `claude-test` and
 deleted it (HTTP 200).
+
+## 2026-12-07 — catalog, recipes and meal plan from home/cooking
+
+Guillaume loaded Mealie's French seed foods (576) and units (23). Added
+`cooking/scripts/mealie.py` and `cooking/mealie-catalog.json`, then, all with `--apply`:
+
+- `sync-catalog`: 55 changes. Renamed the seed's `tomato paste`, `canned tomato` and `polente`
+  to French. Created 25 foods (with labels) and 11 units (`décilitre`, `centimètre`,
+  `feuille`, `tête`…). Added 12 food aliases for recipe `Article` names (`Épinards` →
+  `épinard`…), the unit aliases `cs`/`cc`, and set centilitre's abbreviation to `cl` (the seed
+  had `fl oz`). A second run: `0 change(s)`.
+- `sync-recipes`: created all 40 recipes. No recipe skipped: every ingredient is a Mealie food.
+  A second run: 40 `OK`. Spot check of `poulet-sauce-moutarde` through the API: foods, units
+  (plural display) and 5 steps as expected.
+- `sync-plan`: 99 entries for 2026-10-29..2026-12-07. A second run: `99 entries already in
+  sync`. 2026-11-07's "repas à préciser" line went in as `side`.
+- `shop 2026-12-07` dry run only: nothing on a shopping list yet, and no list exists.

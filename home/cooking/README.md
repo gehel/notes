@@ -75,6 +75,20 @@ constraint yet.
   details, including `PANTRY`: the staples (salt, oil, dried spices…) that `plan` never puts
   on the shopping list.
 
+- `scripts/mealie.py` — the same sync with Mealie (`home/mealie/`, a Home Assistant add-on,
+  API at `http://mealie.home.ledcom.fr:9925`), run **next to KitchenOwl** for now
+  (2026-12-07). Commands: `pull` (snapshot to `mealie/`, gitignored), `sync-catalog`,
+  `sync-recipes`, `sync-plan` and `shop`, dry runs unless given `--apply`. Unlike KitchenOwl,
+  Mealie's meal plan keeps lunch/dinner and each line's text. The token is `MEALIE_TOKEN`,
+  from the keyring entry `service nono username mealie_token`. The script's header holds the
+  details.
+- [`mealie-catalog.json`](mealie-catalog.json) — how recipe `Article` names map to Mealie
+  foods and units: aliases of existing foods, foods and units to create, renames of the seed
+  data's English names. **Every ingredient must be a real Mealie food, never free text**
+  (Guillaume, 2026-12-07): `sync-recipes` skips a recipe with an unknown `Article`. Add it to
+  this file (as an alias if Mealie has the food under another name, else as a new food with
+  a label), run `sync-catalog --apply`, then `sync-recipes`.
+
 ## Recipes
 
 | Recipe | Evening plate for Guillaume? | Status |
@@ -133,7 +147,8 @@ constraint yet.
   the meatballs and in the sauce) can appear twice; the script merges the lines. Run
   `sync-recipes` without `--apply` to see which names would create new catalog items.
 - **Planning a meal:** add it to `planning.md`, then `sync-recipes --apply` for any new
-  recipe, `sync-plan --apply`, and `shop DATE --apply` if it needs shopping. Run `pull` first:
+  recipe, `sync-plan --apply`, and `shop DATE --apply` if it needs shopping. Do the same
+  with `mealie.py` while both run (`sync-catalog` first if a recipe brings a new `Article`). Run `pull` first:
   the family also edits the planner and the shopping list in the app. A planner change made
   in the app goes back into `planning.md` (or `sync-plan` re-adds what was removed).
 - **Logging a meal once cooked:** add a line to each recipe's `## Historique`, as
