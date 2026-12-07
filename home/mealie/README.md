@@ -1,17 +1,46 @@
-# Mealie on Infomaniak Kubernetes
+# Mealie
 
 Self-hosting [Mealie](https://mealie.io) (recipe manager, meal planner, shopping lists) for the
-family on Infomaniak's managed Kubernetes. Started 2026-11-03. Read this first: it holds the
+family: now a Home Assistant add-on, first planned on Infomaniak's managed Kubernetes. Started
+2026-11-03. Read this first: it holds the
 current status, the decisions and their reasons, the setup procedure, and links everything
 else. Every change gets logged in [changelog.md](changelog.md) as it happens.
 
 ## Status
 
-**2026-11-03: manifests written, nothing created at Infomaniak yet.** No Public Cloud project,
-cluster, DNS record or certificate exists. Next step: "Setup" below, from step 1. None of the
-manifests has been applied to a real cluster yet, so treat the first run as a test of them.
+**2026-12-07: Mealie now runs as a Home Assistant add-on** (slug `a0d7b954_mealie`), reached
+through HA ingress at https://home.ledcom.fr/a0d7b954_mealie. Guillaume installed it there
+instead of building the Infomaniak cluster. The Kubernetes plan below (Architecture → Operations)
+is **on hold**: nothing was ever created at Infomaniak. Keep it for reference until a decision
+says otherwise.
 
-## Architecture
+Next step: API access for Claude, see "API access from the sandbox" below. Mealie runs **next to
+KitchenOwl** for now (decided 2026-12-07); retiring KitchenOwl is a later decision.
+
+## API access from the sandbox
+
+HA ingress authenticates with an HA session, not a Mealie token, and the sandbox only reaches
+`home.ledcom.fr` on 443 (HA itself). Going through ingress would need an HA long-lived token,
+which controls the whole house. So the API goes through a LAN port instead, with a Mealie-only
+token (decided 2026-12-07):
+
+1. **Add-on port.** HA → Settings → Add-ons → Mealie → Configuration → Network: give the web
+   port a host port (suggested `9925`). Restart the add-on.
+2. **DNS.** Pi-hole → Local DNS records: `mealie.home.ledcom.fr` → `192.168.20.60` (hostname,
+   not IP: the `home/home-assistant` convention).
+3. **Firewall.** `users2services` only lets non-`mgmt` hosts reach HA on 443
+   (`home/network/firewall.md`, rule 64). The laptop is fine if it's in `mgmt` (rule 61). Phones
+   keep using the ingress URL, so no rule is needed for them.
+4. **Mealie user and token.** In Mealie, create a non-admin user `claude` in the household (so
+   its edits show as its own and it can't change site settings). Logged in as `claude`:
+   Profile → API Tokens → create. Store it in the keyring as `service nono username
+   mealie_token`, the same way as `kitchenowl_token`, and expose it as `MEALIE_TOKEN`.
+5. **Sandbox.** Add `mealie.home.ledcom.fr` (port 9925) to the nono allowlist, with GET *and*
+   POST/PUT/DELETE: writing shopping lists, recipes and meal plans needs them.
+6. **Check:** `curl -s http://mealie.home.ledcom.fr:9925/api/app/about` (version), then
+   `curl -s -H "Authorization: Bearer $MEALIE_TOKEN" http://mealie.home.ledcom.fr:9925/api/users/self`.
+
+## Architecture (Infomaniak plan, on hold)
 
 ```
 browser ──HTTPS──> mealie.ledcom.fr (A record at Gandi)

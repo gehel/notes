@@ -31,3 +31,16 @@ Checked in upstream source rather than assumed:
 - cert-manager v1.21.3's HTTP-01 solver pods are non-root, RuntimeDefault seccomp, no
   capabilities (`pkg/issuer/acme/http/pod.go`), so they pass the `mealie` namespace's
   `restricted` Pod Security level.
+
+## 2026-12-07 — installed as a Home Assistant add-on; API access planned
+
+Guillaume installed Mealie as an HA add-on (`a0d7b954_mealie`, ingress at
+https://home.ledcom.fr/a0d7b954_mealie). The Infomaniak cluster was never created; that plan
+is on hold.
+
+Checked from the sandbox: the ingress URL answers 200 on `home.ledcom.fr:443`. Ports 8123 and
+9925 on `home.ledcom.fr` fail (proxy 502), and `192.168.20.60` is not on the nono allowlist
+(proxy 403). So there is no API path for a Mealie token yet. Decided: a LAN host port on the
+add-on behind `mealie.home.ledcom.fr`, with a non-admin `claude` Mealie user's token, rather
+than an HA long-lived token through ingress. Mealie runs next to KitchenOwl for now. Steps in
+README.md, "API access from the sandbox". Nothing of it is done or verified yet.
