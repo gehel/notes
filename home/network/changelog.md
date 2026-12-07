@@ -5118,3 +5118,18 @@ Request: everyone on the users VLAN reaches it directly. Wireguard also jumps in
 /ip/firewall/filter/print where chain=users2services
 ```
 IPv4 only: `mealie.home.ledcom.fr` is a Pi-hole local A record.
+
+**Applied** (Guillaume, router terminal, 2026-12-07), then printed:
+```
+4    ;;; users2services: reject DoT probe (853), quiet
+     chain=users2services action=reject reject-with=tcp-reset protocol=tcp dst-address=192.168.20.40 dst-port=853
+5  I ;;; users2services: Mealie (HA add-on)
+     chain=users2services action=accept connection-state=new protocol=tcp dst-address=192.168.20.60 dst-port=9925
+6    ;;; users2services: deny everything else
+     chain=users2services action=drop log=yes log-prefix="users2services"
+```
+(Rules 0-3 unchanged, trimmed.) Right place, right matchers, the same shape as rule 3 (HA
+web). But it printed **`I - INVALID`** straight after the `/add`. The README's hard-won lessons
+record this as transient several times. **Still to verify:** a re-print without the `I` flag, and a
+users-VLAN client reaching `mealie.home.ledcom.fr:9925`. Until then, `firewall.md` is not
+updated.
