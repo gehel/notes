@@ -5341,3 +5341,10 @@ protocol in the add, and the comment in a short global to keep the line short:
 /system/script/environment/remove [find name=c]
 /ip/firewall/nat/print
 ```
+
+**Step 1 done** (Guillaume, 2026-12-08): the third NAT version worked. `nat/print` rule 2
+`signaire - HTTP (8080)`: `chain=dstnat action=dst-nat to-addresses=192.168.20.70
+to-ports=8080 protocol=tcp in-interface-list=WAN dst-port=8080`, not disabled. Lesson for a
+`dst-nat` add: `to-addresses`, `to-ports` and `protocol` all go in the add itself; the
+add-disabled-then-`set` pattern used for filter rules does not work here. Nothing answers on
+`.20.70` yet: the Pi binds it in step 2.
