@@ -5480,3 +5480,15 @@ redirects to `https://signaire.ledcom.fr:8443/login` (check the `Location:` head
 /ip/firewall/filter/print where chain=internet2services
 /ip/firewall/filter/print where chain=users2services
 ```
+
+**Step A applied** (Guillaume, router terminal, 2026-12-08). Every add worked first time.
+- NAT: 3 `signaire - HTTPS (8443)` (WAN 8443 -> `.20.70:8443`) and 4 `signaire - ACME HTTP-01
+  (80)` (WAN 80 -> `.20.70:80`), next to 2 `signaire - HTTP (8080)`. **Rule 4 printed `I`.**
+- `internet2services`: 10 `signaire HTTPS (8443)` and 11 `signaire ACME HTTP-01 (80)`, after HA's
+  (8) and the 8080 one (9). **Both printed `I`.**
+- `users2services`: `signaire HTTPS (8443)` printed between rule 6 (`signaire (8080)`) and the
+  deny-all (7), so in the right place. It carries print number 12: RouterOS kept the numbers of
+  the previous print and gave the new rule the next free one. The print order is the real
+  order. **It printed `I`.**
+- All four `I` flags right after the add: the known transient flag (README lesson), seen for the
+  first time on a NAT rule. To re-print in step D.
