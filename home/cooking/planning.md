@@ -215,3 +215,10 @@ repas. Le bilan de chaque repas va dans l'`## Historique` de la recette.
   [pommes de terre bouillies](recipes/pommes-de-terre-bouillies.md) pour France et les enfants,
   réchauffées à l'Actifry. Léger : Guillaume mange
   avant le kendo.
+
+## 2026-12-08 mar
+
+- soir : le reste de la sauce du [poulet basquaise](recipes/poulet-basquaise.md) de lundi soir
+  (plus de poulet), avec le reste du [tofu sauté](recipes/tofu-saute-legumes.md) de lundi midi
+  *(restes)*, [pain](recipes/pain.md) maison pour les enfants. Guillaume seul avec les
+  enfants ; France mange au travail.
