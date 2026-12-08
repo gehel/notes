@@ -5327,3 +5327,17 @@ deassign removes it again later, as for any other lease.
 /ip/firewall/filter/print where chain=users2services
 /ip/firewall/filter/print where chain=internet2services
 ```
+
+**Re-print and second NAT attempt** (Guillaume, 2026-12-08). Rules 6
+(`users2services: signaire (8080)`) and 9 (`internet2services: signaire HTTP (8080)`) now print
+without `I`: the transient flag. **The NAT add failed again:** `failure: to-ports valid only for
+tcp/udp/sctp/dccp`. `to-ports` needs `protocol=` in the same command. The `set` after it
+matched nothing again; `nat/print` still shows only rules 0 and 1. Third version, with the
+protocol in the add, and the comment in a short global to keep the line short:
+```
+:global c "signaire - HTTP (8080)"
+/ip/firewall/nat/add chain=dstnat action=dst-nat protocol=tcp to-addresses=192.168.20.70 to-ports=8080 disabled=yes comment=$c
+/ip/firewall/nat/set [find comment=$c] in-interface-list=WAN dst-port=8080 disabled=no
+/system/script/environment/remove [find name=c]
+/ip/firewall/nat/print
+```
