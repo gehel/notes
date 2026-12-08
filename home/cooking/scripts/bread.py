@@ -5,8 +5,8 @@ Usage:
   bread.py pdf [-o FILE] [bread/x.json ...]
 
 pdf writes all the recipes (or the given ones) to one PDF, by default
-bread/recettes-pain.pdf (gitignored). The PDF has large black text in
-one column, to stay readable from a poor printer: the ingredient table
+bread/recettes-pain.pdf (gitignored). The PDF is A4 landscape, in two
+columns of large black text, to stay readable from a poor printer: the ingredient table
 of each recipe, in all its sizes, with where each ingredient goes, and
 the footnotes below it as "*n". The first page tells what to do with
 each place in the machine.
@@ -262,12 +262,12 @@ def pdf_string(text):
 
 # --- PDF: drawing -----------------------------------------------------------
 
-PAGE_WIDTH, PAGE_HEIGHT = 595.28, 841.89  # A4, in points
-MARGIN = 40
-TOP, BOTTOM = PAGE_HEIGHT - 36, 48
+PAGE_WIDTH, PAGE_HEIGHT = 841.89, 595.28  # A4 landscape, in points
+MARGIN = 30
+TOP, BOTTOM = PAGE_HEIGHT - 26, 36
 CONTENT_WIDTH = PAGE_WIDTH - 2 * MARGIN
-COLUMN_GAP = 18
-COLUMN_COUNT = 1
+COLUMN_GAP = 22
+COLUMN_COUNT = 2
 COLUMN_WIDTH = (CONTENT_WIDTH - (COLUMN_COUNT - 1) * COLUMN_GAP) / COLUMN_COUNT
 COLUMN_LEFTS = tuple(MARGIN + i * (COLUMN_WIDTH + COLUMN_GAP) for i in range(COLUMN_COUNT))
 
@@ -412,16 +412,16 @@ def pdf_bytes(pages, title):
 PDF_TITLE = "Recettes de pain"
 WHERE_SHORT = {"doseur": "Doseur", "moule": "Moule", "distributeur": "Distributeur",
                "bip": "Au bip"}
-WHERE_COLUMN = 82
-SIZE_COLUMN = 72
-CELL_PAD = 3
-BODY_SIZE = 12
-BODY_LEADING = 14.5
-HEADER_SIZE = 11
-HEADER_HEIGHT = 18
-NOTE_SIZE = 11
-NOTE_LEADING = 13.5
-RECIPE_GAP = 20
+WHERE_COLUMN = 68
+SIZE_COLUMN = 54
+CELL_PAD = 2
+BODY_SIZE = 10
+BODY_LEADING = 12
+HEADER_SIZE = 9.5
+HEADER_HEIGHT = 15
+NOTE_SIZE = 9.5
+NOTE_LEADING = 11.5
+RECIPE_GAP = 14
 THIN_LINE, THICK_LINE = 0.6, 1.2
 
 

@@ -90,9 +90,9 @@ constraint yet.
   the manual's recipes, not Guillaume's: his own bread is [`recipes/pain.md`](recipes/pain.md).
 - `scripts/bread.py pdf` — prints `bread/*.json` to `bread/recettes-pain.pdf` (gitignored):
   every size of each recipe and where each ingredient goes; the first page says what to do
-  with each place in the machine. Large black text in one column (8 pages): Guillaume's
-  printer is poor, and grey or small text (2026-12-08: 7.5 pt in two columns) does not
-  read once printed. Standard
+  with each place in the machine. A4 landscape, two columns, 10 pt black text, 5 pages:
+  Guillaume's printer is poor, and grey or small text (2026-12-08: 7.5 pt, grey details)
+  does not read once printed; 10 pt black is fine. Standard
   library only, no PDF package needed. `mealie.py sync-recipes` pushes the same files to
   Mealie (size L, or the only size; the other sizes go in a note), with the tag `Pain`. Their source marker is
   `notes-home:home/cooking/bread/<file>.json`.
