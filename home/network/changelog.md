@@ -5583,3 +5583,14 @@ config does not prove the `sed` matched (it is silent when it does not): to chec
 `curl -sI` (no `strict-transport-security`) or `grep -A3 reverse_proxy /etc/caddy/Caddyfile`.
 `https://signaire.ledcom.fr:8443` works from the phone on mobile data, so WAN 8443 -> Caddy is
 verified.
+
+**HSTS strip and NTP verified** (Guillaume, 2026-12-08).
+- `curl -sI https://signaire.ledcom.fr:8443/ | grep -i strict` from the desktop: nothing.
+  `/etc/caddy/Caddyfile`: `reverse_proxy 127.0.0.1:8080 { header_down
+  -Strict-Transport-Security }`.
+- `timedatectl show-timesync --all`: `SystemNTPServers=192.168.20.1`,
+  `FallbackNTPServers=192.168.20.1`.
+
+**Still open:** `https://signaire.ledcom.fr:8443` from a `users` client outside `mgmt` (tests
+`users2services: signaire HTTPS (8443)`), and a login redirect that keeps `:8443`. Then
+`firewall.md`.

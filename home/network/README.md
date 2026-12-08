@@ -130,10 +130,10 @@ wipe the Pi.
 
 **signaire Raspberry Pi** (`.20.70`, switch-main `ether3`, 2026-12-08, temporary, see
 `changelog.md`). Signaire behind Caddy at `https://signaire.ledcom.fr:8443` (Let's Encrypt over
-WAN 80, HTTP-01), reachable from `users` and the internet, not in HA's path. **Open:**
-Signaire's HSTS header (proposed: strip it in Caddy); checks from a `users` client outside
-`mgmt` and from mobile data on 8443; a login redirect keeping `:8443`; the Pi's NTP output.
-Then `firewall.md` (rules not added there yet, nor the Mealie one).
+WAN 80, HTTP-01), reachable from `users` and the internet, not in HA's path. Verified: from
+mobile data on 8443, Caddy strips Signaire's HSTS header, NTP from `192.168.20.1`. **Open:** a
+check from a `users` client outside `mgmt`, and a login redirect keeping `:8443`. Then
+`firewall.md` (rules not added there yet, nor the Mealie one).
 
 **switch-office is on the office's power for now** (Guillaume, 2026-10-28): it goes off when
 the office does, which is expected. The separate power strip decided 2026-10-20 is not in
