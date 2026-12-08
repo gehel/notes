@@ -5303,3 +5303,27 @@ deassign removes it again later, as for any other lease.
 /ip/dns/static/print where name~"signaire"
 /ip/dhcp-server/lease/print where host-name=signaire
 ```
+
+**Step 1 applied, NAT rule missing** (Guillaume, router terminal, 2026-12-08 16:52).
+- Wired lease, `.10.112`: `mac-address=B8:27:EB:94:F6:12`, `client-id="1:b8:27:eb:94:f6:12"`,
+  `host-name="signaire"`, `server=dhcp-home`, bound. So wire `B8:27:EB:94:F6:12`, wifi
+  `B8:27:EB:C1:A3:47`.
+- Reservation `192.168.20.70` on `dhcp-services`, MAC only (no `client-id`, like the printer's),
+  comment "signaire Raspberry Pi, wired", `status=waiting` (expected until step 2).
+- `http-outbound`: `192.168.20.70` "signaire Raspberry Pi" added next to HA.
+- `users2services` rule 6 `users2services: signaire (8080)`, between Mealie (5) and the deny-all
+  (7); `internet2services` rule 9 `internet2services: signaire HTTP (8080)`, after HA's. Both
+  matchers right, **both printed `I - INVALID`** straight after the add (the known transient
+  flag, README lesson). Re-print needed.
+- **The dst-nat was not created:** `/ip/firewall/nat/add ... action=dst-nat disabled=yes` failed
+  with `failure: to-addresses or to-ports must be specified`. A `dst-nat` add needs its target in
+  the same command, even disabled. The two `nat/set [find comment=...]` lines after it matched
+  nothing and did nothing, silently (README lesson). `nat/print` shows only the masquerade and
+  HA's 443 rule. Fixed command, `to-addresses`/`to-ports` in the add:
+```
+/ip/firewall/nat/add chain=dstnat action=dst-nat to-addresses=192.168.20.70 to-ports=8080 disabled=yes comment="signaire - HTTP (8080)"
+/ip/firewall/nat/set [find comment="signaire - HTTP (8080)"] protocol=tcp in-interface-list=WAN dst-port=8080 disabled=no
+/ip/firewall/nat/print
+/ip/firewall/filter/print where chain=users2services
+/ip/firewall/filter/print where chain=internet2services
+```
