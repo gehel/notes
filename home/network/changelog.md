@@ -5138,3 +5138,168 @@ updated.
 without the `I` flag, between the DoT reject (4) and the deny-all (6). The `INVALID` was the
 known transient one. **Still to verify:** a users-VLAN client (not in `mgmt`) reaching
 `mealie.home.ledcom.fr:9925`.
+
+## signaire Raspberry Pi on `services`, reachable from `users` and the internet (2026-12-08)
+
+**New device** (Guillaume): a Raspberry Pi to run Signaire (https://github.com/gehel/signaire),
+a Spring Boot web app installed from its Debian package: a systemd service `signaire` that
+listens on **TCP 8080 on every address** (`server.port=8080`, plain HTTP). Requests:
+- On `services`, wired. Wifi off once the move works; wifi stays up during the move so the Pi
+  stays reachable.
+- Reachable from `users` and from the internet.
+- **Not in Home Assistant's path** (Guillaume: the Pi is temporary and may crash). WAN 443
+  stays HA's alone. Signaire gets its own WAN port, **8080, plain HTTP** ("good enough").
+  The same port on WAN and LAN means one URL, `http://signaire.ledcom.fr:8080`, works from
+  both, as long as Pi-hole answers the name with the LAN address.
+
+**State from the 2026-12-08 16:41 dumps.** It does not match what was first reported (wire
+`.30.197`, wifi `.10.112`): the two are the other way round.
+- Wire: switch-main `ether3`, `pvid=10`, untagged member of VLAN 10 only, link up. The
+  lease-script record `signaire.home.ledcom.fr` -> `192.168.10.112` (`dhcp-home`).
+- Wifi: `B8:27:EB:C1:A3:47` on `LEDCOM-IoT` (`ap-switch-main-1-1`, -32 dBm, up 2h48m), so the
+  `pool-iot` lease, `.30.197`. `pool-iot` shows 1 used. The wired MAC is not in the dumps
+  (`dump-configs.sh` does not print leases): step 1 reads it from the `.10.112` lease.
+- Guillaume created the Pi-hole local record and the Gandi A record for `signaire.ledcom.fr`.
+
+**Design.**
+- Address `192.168.20.70`, outside `pool-services` (`.100`-`.200`), reservation on
+  `dhcp-services` for the wired MAC. Hostname `signaire`.
+- switch-main `ether3` becomes a `services` access port: `pvid=20`, untagged in VLAN 20, out of
+  VLAN 10. Comment `signaire Raspberry Pi (services)`, like `ether21`/`ether23`.
+- NAT: dst-nat WAN TCP 8080 -> `192.168.20.70:8080`, the same shape as HA's 443 rule (no
+  `dst-address=`). Accept in `internet2services` (no deny-all there, so the add's position does
+  not matter).
+- `users2services`: everyone -> `192.168.20.70` TCP 8080, above the deny-all. `wireguard1`
+  jumps into `users2services` too, so the phone gets it. `mgmt` hosts already have full access
+  (SSH).
+- `http-outbound`: the Pi joins it, for apt (Raspberry Pi OS and Debian mirrors use plain HTTP).
+  HTTPS to SignSuisse (`www.sgb-fss.ch`) is already open to every `services` host.
+- IPv4 only. No IPv6 list for the Pi: apt is forced to IPv4 on the Pi instead (step 4), or it
+  would wait on IPv6 port 80, which `services2internet` (IPv6) drops.
+- **lease-script ordering.** The script removes every record with the lease's hostname on any
+  deassign, by name only. The Pi has the hostname `signaire` on three leases (`dhcp-home`
+  `.10.112`, `dhcp-iot` `.30.197`, then `dhcp-services` `.20.70`). The old leases are removed
+  explicitly and the record re-added once at the end (step 5), or their later expiry would
+  delete the `.20.70` record.
+
+**Risks, accepted by Guillaume or flagged to him:** Signaire logins cross the internet in clear
+text (plain HTTP). Signaire's README.Debian says "anyone on the network can register": register
+the admin first, and consider `signaire.accounts.registration-enabled=false` in
+`/etc/signaire/application.properties`, before step 1's dst-nat goes live.
+
+### Step 1, router (prepared, not applied)
+
+Short lines, paste once. The `get` fails loudly ("no such item") if no lease has `.10.112`.
+```
+/ip/dhcp-server/lease/print detail where address=192.168.10.112
+:global mac [/ip/dhcp-server/lease/get [find address=192.168.10.112] mac-address]
+:put $mac
+/ip/dhcp-server/lease/add server=dhcp-services address=192.168.20.70 mac-address=$mac
+/ip/dhcp-server/lease/set [find address=192.168.20.70] comment="signaire Raspberry Pi, wired"
+/ip/firewall/address-list/add list=http-outbound address=192.168.20.70
+/ip/firewall/address-list/set [find address=192.168.20.70] comment="signaire Raspberry Pi"
+:global cmt "users2services: signaire (8080)"
+:global tgt [/ip/firewall/filter/find comment="users2services: deny everything else"]
+/ip/firewall/filter/add chain=users2services action=accept disabled=yes comment=$cmt place-before=$tgt
+/ip/firewall/filter/set [find comment=$cmt] connection-state=new protocol=tcp
+/ip/firewall/filter/set [find comment=$cmt] dst-address=192.168.20.70 dst-port=8080 disabled=no
+:global cmt "internet2services: signaire HTTP (8080)"
+/ip/firewall/filter/add chain=internet2services action=accept disabled=yes comment=$cmt
+/ip/firewall/filter/set [find comment=$cmt] connection-state=new connection-nat-state=dstnat
+/ip/firewall/filter/set [find comment=$cmt] protocol=tcp dst-address=192.168.20.70 dst-port=8080 disabled=no
+/ip/firewall/nat/add chain=dstnat action=dst-nat comment="signaire - HTTP (8080)" disabled=yes
+/ip/firewall/nat/set [find comment="signaire - HTTP (8080)"] protocol=tcp in-interface-list=WAN dst-port=8080
+/ip/firewall/nat/set [find comment="signaire - HTTP (8080)"] to-addresses=192.168.20.70 to-ports=8080 disabled=no
+/system/script/environment/remove [find name=cmt]
+/system/script/environment/remove [find name=tgt]
+/system/script/environment/remove [find name=mac]
+/ip/dhcp-server/lease/print detail where server=dhcp-services
+/ip/firewall/address-list/print where list=http-outbound
+/ip/firewall/filter/print where chain=users2services
+/ip/firewall/filter/print where chain=internet2services
+/ip/firewall/nat/print
+```
+To check: the lease's `host-name` is `signaire` and its MAC is not the wifi one
+(`B8:27:EB:C1:A3:47`); the reservation is `waiting` (expected until step 2). The users2services
+accept sits right above the deny-all; no `X`, and re-print if `I` shows (README lesson). If
+`print where` comes back empty, use the unfiltered `print` (README lesson).
+
+### Step 2, the wire moves to `services` (prepared, not applied)
+
+**switch-main**, first block. The VLAN 20 row first, then `pvid`: the other order can create a
+dynamic "added by pvid" row for VLAN 20, and the plain `find vlan-ids=20` would then match two
+rows (README lesson). The last lines rebuild VLAN 10's long untagged list without `ether3`
+(README lesson: never retype it) and only print it.
+```
+/interface/bridge/vlan/print detail
+/interface/bridge/vlan/set [find vlan-ids=20] untagged=ether21,ether23,ether3
+/interface/bridge/port/set [find interface=ether3] pvid=20
+/interface/ethernet/set [find default-name=ether3] comment="signaire Raspberry Pi (services)"
+:global v10 [/interface/bridge/vlan/find vlan-ids=10]
+:put [:len $v10]
+:global n10 ""
+:foreach p in=[/interface/bridge/vlan/get $v10 untagged] do={:if ($p != "ether3") do={:if ([:len $n10] > 0) do={:set n10 ($n10 . ",")}; :set n10 ($n10 . $p)}}
+:put $n10
+```
+Check before going on: `:put [:len $v10]` gives `1`, and `$n10` lists 21 ports, `ether1,ether2,
+ether4,...,ether20,ether22,sfp1`, with no `ether3`.
+
+**router**, while the Pi's wire still holds `.10.112`: remove that lease, so its deassign runs
+now and not after the `.20.70` bind.
+```
+/ip/dhcp-server/lease/remove [find address=192.168.10.112]
+```
+
+**switch-main**, second block: set VLAN 10, then bounce `ether3` so the Pi asks for a new
+lease (it gets a NAK for `.10.112` on VLAN 20, then `.20.70`).
+```
+/interface/bridge/vlan/set $v10 untagged=$n10
+/interface/ethernet/disable [find default-name=ether3]
+:delay 5s
+/interface/ethernet/enable [find default-name=ether3]
+/system/script/environment/remove [find name=v10]
+/system/script/environment/remove [find name=n10]
+/interface/bridge/vlan/print detail
+/interface/bridge/port/print detail where interface=ether3
+```
+To check: VLAN 20 `current-untagged` has `ether3`, VLAN 10 `untagged` has 21 ports and no
+`ether3`, `ether3` `pvid=20`. Then on the router,
+`/ip/dhcp-server/lease/print detail where address=192.168.20.70` is `bound`. From the desktop,
+`ssh` to `192.168.20.70` and `curl -sI http://192.168.20.70:8080/`.
+**Rollback** if the Pi does not bind on VLAN 20 (it stays reachable on wifi, `.30.197`, from
+`mgmt` hosts): on switch-main, `ether3` back into VLAN 10's `untagged` list, `pvid=10`, out of
+VLAN 20, and bounce it again.
+
+### Step 3, from a client not in `mgmt` and from outside (not done)
+
+`http://signaire.ledcom.fr:8080` from a `users` client that is not in `mgmt` (Pi-hole's record
+must answer `192.168.20.70`; `dig +short signaire.ledcom.fr @192.168.20.40`), and from the
+phone on mobile data with WireGuard off (the Gandi record must be the Internet-Box's public
+address).
+
+### Step 4, on the Pi (Guillaume, not done)
+
+```
+sudo mkdir -p /etc/systemd/timesyncd.conf.d
+printf '[Time]\nNTP=192.168.20.1\nFallbackNTP=192.168.20.1\n' | sudo tee /etc/systemd/timesyncd.conf.d/local.conf
+sudo systemctl restart systemd-timesyncd
+timedatectl show-timesync --all | grep -E '^(SystemNTPServers|FallbackNTPServers|ServerName)='
+echo 'Acquire::ForceIPv4 "true";' | sudo tee /etc/apt/apt.conf.d/99force-ipv4
+sudo apt update
+echo 'dtoverlay=disable-wifi' | sudo tee -a /boot/firmware/config.txt
+sudo reboot
+```
+`FallbackNTP` names the same server (README lesson: an empty value does not clear the list).
+After the reboot: `ip -br addr` shows only `eth0` with `192.168.20.70`, no `wlan0`.
+
+### Step 5, router clean-up (prepared, not applied; after step 4)
+
+Removing the wifi lease runs its deassign, which deletes `signaire.home.ledcom.fr`. The next
+line puts back the record the lease-script would write for `.20.70`; the `.20.70` lease's own
+deassign removes it again later, as for any other lease.
+```
+/ip/dhcp-server/lease/remove [find address=192.168.30.197]
+/ip/dns/static/add name=signaire.home.ledcom.fr address=192.168.20.70 type=A ttl=5m comment="dhcp-to-dns: dhcp-services"
+/ip/dns/static/print where name~"signaire"
+/ip/dhcp-server/lease/print where host-name=signaire
+```
