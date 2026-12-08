@@ -5368,3 +5368,115 @@ ports, no `ether3` (22 minus one, checked).
   MAC-only reservation matches a client that sends a client-id.
 - From the desktop (`mgmt`): `ssh 192.168.20.70` works; `curl -sI http://192.168.20.70:8080/`
   -> `HTTP/1.1 200`, Signaire's headers (`Content-Language: fr`, `X-Frame-Options: DENY`).
+
+**Steps 3-5** (Guillaume, 2026-12-08 evening).
+- Step 3: `http://signaire.ledcom.fr:8080` **works from the phone on mobile data** (Gandi record
+  and dst-nat verified). `dig +short signaire.ledcom.fr @192.168.20.40` -> `192.168.20.70`
+  (Pi-hole local record). **Not reported:** a `users` client outside `mgmt`; to test with the
+  8443 version below.
+- Step 4: after the reboot, `ip -br addr` shows `lo` and `eth0` only: `192.168.20.70/24`,
+  `2a02:1210:7621:9ac1:ba27:ebff:fe94:f612/64` (EUI-64 from `B8:27:EB:94:F6:12`, so no privacy
+  addresses), no `wlan0`. Wifi off. **Not pasted:** the `timedatectl show-timesync --all` and
+  `apt update` output.
+- Step 5: `.30.197` lease removed; `signaire.home.ledcom.fr` A `192.168.20.70` re-added
+  ("dhcp-to-dns: dhcp-services"), the only `signaire` record; the only `signaire` lease is
+  `.20.70` `dhcp-services` bound.
+
+## signaire: TLS on the Pi with Let's Encrypt, WAN 8443, no more 8080 (2026-12-08)
+
+**Request** (Guillaume): terminate TLS on the signaire Pi with Let's Encrypt, on port 8443, and
+remove the 8080 NAT. Still not in HA's path: WAN 443 stays HA's.
+
+**Design.**
+- **Caddy** on the Pi (Debian package), `https_port 8443`, reverse proxy to Signaire on
+  `127.0.0.1:8080`. Caddy gets and renews the certificate itself.
+- **ACME challenge: HTTP-01, WAN TCP 80 -> Pi:80** (new dst-nat). WAN 80 has no forward today.
+  The alternatives were worse: TLS-ALPN-01 needs WAN 443 (HA's); DNS-01 needs a Gandi token on
+  the Pi with write access to the whole `ledcom.fr` zone (Gandi tokens are scoped per domain,
+  not per name) and a custom Caddy build with the Gandi plugin, which is too much privilege
+  on a Pi that is expected to crash. Caddy's TLS-ALPN challenge is turned off, so it never
+  tries WAN 443. Port 80 also serves Caddy's redirect to `https://signaire.ledcom.fr:8443`.
+- **Signaire bound to `127.0.0.1`** (`server.address`), so 8080 is reachable only through
+  Caddy, and `server.forward-headers-strategy=framework`, so its redirects (login) use the
+  scheme and `host:port` from Caddy's `X-Forwarded-Proto`/`X-Forwarded-Host`. *Assumption, not
+  verified:* Tomcat's `native` strategy would take the port from a missing `X-Forwarded-Port`
+  and send redirects to 443; `framework` reads the port from `X-Forwarded-Host`. To verify with
+  a login redirect (step C).
+- Router: dst-nat WAN 8443 and 80 to the Pi, with their `internet2services` accepts;
+  `users2services` -> Pi TCP 8443. The 8080 rules (dst-nat, `internet2services`,
+  `users2services`) are removed only after HTTPS works (step D), so external access never
+  breaks.
+- Lesson from the previous entry: a `dst-nat` add carries `protocol`, `to-addresses` and
+  `to-ports` itself.
+
+### Step A, router (prepared, not applied)
+```
+/ip/firewall/nat/add chain=dstnat action=dst-nat protocol=tcp to-addresses=192.168.20.70 to-ports=8443 disabled=yes comment="signaire - HTTPS (8443)"
+/ip/firewall/nat/set [find comment="signaire - HTTPS (8443)"] in-interface-list=WAN dst-port=8443 disabled=no
+/ip/firewall/nat/add chain=dstnat action=dst-nat protocol=tcp to-addresses=192.168.20.70 to-ports=80 disabled=yes comment="signaire - ACME HTTP-01 (80)"
+/ip/firewall/nat/set [find comment="signaire - ACME HTTP-01 (80)"] in-interface-list=WAN dst-port=80 disabled=no
+:global cmt "internet2services: signaire HTTPS (8443)"
+/ip/firewall/filter/add chain=internet2services action=accept disabled=yes comment=$cmt
+/ip/firewall/filter/set [find comment=$cmt] connection-state=new connection-nat-state=dstnat
+/ip/firewall/filter/set [find comment=$cmt] protocol=tcp dst-address=192.168.20.70 dst-port=8443 disabled=no
+:global cmt "internet2services: signaire ACME HTTP-01 (80)"
+/ip/firewall/filter/add chain=internet2services action=accept disabled=yes comment=$cmt
+/ip/firewall/filter/set [find comment=$cmt] connection-state=new connection-nat-state=dstnat
+/ip/firewall/filter/set [find comment=$cmt] protocol=tcp dst-address=192.168.20.70 dst-port=80 disabled=no
+:global cmt "users2services: signaire HTTPS (8443)"
+:global tgt [/ip/firewall/filter/find comment="users2services: deny everything else"]
+/ip/firewall/filter/add chain=users2services action=accept disabled=yes comment=$cmt place-before=$tgt
+/ip/firewall/filter/set [find comment=$cmt] connection-state=new protocol=tcp
+/ip/firewall/filter/set [find comment=$cmt] dst-address=192.168.20.70 dst-port=8443 disabled=no
+/system/script/environment/remove [find name=cmt]
+/system/script/environment/remove [find name=tgt]
+/ip/firewall/nat/print
+/ip/firewall/filter/print where chain=internet2services
+/ip/firewall/filter/print where chain=users2services
+```
+
+### Step B, Caddy on the Pi (Guillaume, not done)
+```
+sudo apt install -y caddy
+sudo tee /etc/caddy/Caddyfile >/dev/null <<'CADDY'
+{
+	https_port 8443
+}
+
+signaire.ledcom.fr {
+	tls {
+		issuer acme {
+			disable_tlsalpn_challenge
+		}
+	}
+	reverse_proxy 127.0.0.1:8080
+}
+CADDY
+sudo caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
+sudo systemctl restart caddy
+sudo journalctl -u caddy --since "-5 min" --no-pager | grep -iE 'certificate|error|challenge'
+```
+Expected in the log: `certificate obtained successfully` for `signaire.ledcom.fr`. Then from
+the desktop: `curl -sI https://signaire.ledcom.fr:8443/` -> `200`, and
+`curl -sI http://signaire.ledcom.fr/` -> a redirect to `https://signaire.ledcom.fr:8443/`.
+
+### Step C, Signaire behind Caddy (Guillaume, not done)
+```
+printf '\n# Behind Caddy (TLS on 8443)\nserver.address=127.0.0.1\nserver.forward-headers-strategy=framework\n' | sudo tee -a /etc/signaire/application.properties
+sudo systemctl restart signaire
+sudo ss -tlnp | grep -E ':(80|8080|8443)\b'
+```
+Expected: `java` on `127.0.0.1:8080` only, `caddy` on `*:80` and `*:8443`. From the desktop:
+`curl -sI https://signaire.ledcom.fr:8443/login` -> `200`, and a page that needs a login
+redirects to `https://signaire.ledcom.fr:8443/login` (check the `Location:` header), not to
+`http://` or to port 443.
+
+### Step D, router: remove the 8080 rules (prepared, not applied; after step C)
+```
+/ip/firewall/nat/remove [find comment="signaire - HTTP (8080)"]
+/ip/firewall/filter/remove [find comment="internet2services: signaire HTTP (8080)"]
+/ip/firewall/filter/remove [find comment="users2services: signaire (8080)"]
+/ip/firewall/nat/print
+/ip/firewall/filter/print where chain=internet2services
+/ip/firewall/filter/print where chain=users2services
+```
