@@ -30,7 +30,7 @@ The `router1`-`router6` Pi-hole records stay as aliases until 2026-10-27.
 | Device | Address | Role |
 |---|---|---|
 | router | `192.168.10.1` (also `.10.6` until the rollback week ends); WAN `ether1` `192.168.1.103` | edge router: firewall, NAT44 + NAT66, DHCP, DNS forwarder, NTP, WireGuard (`192.168.50.1`), legacy CAPsMAN manager |
-| switch-main | `192.168.10.2` | L2 switch, 24×GE + SFP, VLAN trunks to router (`ether1`), switch-office (`ether16`) and switch-livingroom (`ether12`); Pi-hole, HA, OctoPrint wired; CAPsMAN CAP (2.4 GHz, `LEDCOM` + `LEDCOM-IoT`) |
+| switch-main | `192.168.10.2` | L2 switch, 24×GE + SFP, VLAN trunks to router (`ether1`), switch-office (`ether16`) and switch-livingroom (`ether12`); Pi-hole, HA, signaire, OctoPrint wired; CAPsMAN CAP (2.4 GHz, `LEDCOM` + `LEDCOM-IoT`) |
 | switch-office | `192.168.10.3` | L2 switch, office, 5×GE: desktop, printer |
 | ap-main | `192.168.10.4` | standalone `wifi-qcom-ac` AP, 2.4 + 5 GHz, `LEDCOM` only; router `ether3`, 1 Gbps + PoE |
 | switch-livingroom | `192.168.10.5` | L2 switch, living room, 5×GE: TV on `ether2`. **On the TV's switched power strip: only up while the TV is on, so "unreachable" is its normal state.** Uplink at 1G since the cables were replaced (2026-10-20) |
@@ -127,6 +127,13 @@ planned. Its port must be an `iot` access port, and the wired MAC needs its own 
 drops in `iot2internet` have stopped. MotionEye (Pi Zero 2 W, `.30.20`) was retired the same
 day: removed from the router, HA, Pi-hole, Infomaniak and Gmail (app password revoked). Left:
 wipe the Pi.
+
+**signaire Raspberry Pi** (`.20.70`, switch-main `ether3`, 2026-12-08, temporary, see
+`changelog.md`). Signaire behind Caddy at `https://signaire.ledcom.fr:8443` (Let's Encrypt over
+WAN 80, HTTP-01), reachable from `users` and the internet, not in HA's path. **Open:**
+Signaire's HSTS header (proposed: strip it in Caddy); checks from a `users` client outside
+`mgmt` and from mobile data on 8443; a login redirect keeping `:8443`; the Pi's NTP output.
+Then `firewall.md` (rules not added there yet, nor the Mealie one).
 
 **switch-office is on the office's power for now** (Guillaume, 2026-10-28): it goes off when
 the office does, which is expected. The separate power strip decided 2026-10-20 is not in
@@ -512,6 +519,12 @@ one accept each in `users2services`/`iot2services`. IPv6 has no such chains yet.
   harms nothing: the connection had already ended. Findings 28 and 33 stayed open for weeks
   on this shape. Closed 2026-10-28, with a clear example: OctoPrint's replies to the desktop
   that had just gone to sleep (`changelog.md`).
+- **A `dst-nat` add must carry its target and protocol in the same command.** The
+  add-disabled-then-`set` pattern used for filter rules fails on NAT: `action=dst-nat` with no
+  `to-addresses`/`to-ports` is refused (`to-addresses or to-ports must be specified`), and
+  `to-ports` without `protocol=` too (`to-ports valid only for tcp/udp/sctp/dccp`). The `set`
+  lines after a failed add then match nothing, silently. Put `protocol`, `to-addresses` and
+  `to-ports` in the `add` (2026-12-08, signaire).
 - **The router cannot run `/tool/sniffer`: its `device-mode` is `home`.** It answers `failure:
   not allowed by device-mode` (2026-10-30). Changing device-mode needs a physical confirmation
   at the router. Per MikroTik's docs, `home` also turns off the **scheduler** and fetch, so

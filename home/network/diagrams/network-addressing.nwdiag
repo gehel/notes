@@ -54,6 +54,7 @@ nwdiag {
 
       pihole [address = ".40", label = "Pi-hole\nDNS for the LAN"];
       hass   [address = ".60", label = "Home Assistant\nuser homeassistant"];
+      signaire [address = ".70", label = "signaire\nRaspberry Pi, temporary"];
     }
   }
 

@@ -5552,3 +5552,27 @@ Then from the desktop: `curl -sI http://signaire.ledcom.fr/` -> `302`,
 `Location: https://signaire.ledcom.fr:8443/`; `curl -sI https://signaire.ledcom.fr:8443/`
 -> `200` with no `alt-svc`; and a page that needs a login redirects to
 `https://signaire.ledcom.fr:8443/...`.
+
+**Caddy fix applied and verified** (Guillaume, 2026-12-08 ~17:25).
+- Caddy log: `certificate obtained successfully` for `signaire.ledcom.fr` at 17:20:38 (the
+  earlier grep was too early). `stapling OCSP ... no OCSP server specified in certificate`:
+  Let's Encrypt certificates no longer carry an OCSP URL; harmless.
+- Config valid; reload logged `srv0` on port 80 only (the explicit `http://` site) and `srv1`
+  on 8443.
+- `signaire.service` active since 17:21:40. `ss`: `java` on `[::ffff:127.0.0.1]:8080` (loopback
+  only), `caddy` on `*:80` and `*:8443`. So the earlier missing `java` was the start-up delay.
+- From the desktop: `curl -sI http://signaire.ledcom.fr/` -> `302 Found`,
+  `Location: https://signaire.ledcom.fr:8443/`. `curl -sI https://signaire.ledcom.fr:8443/` ->
+  `HTTP/2 200`, no `alt-svc` (HTTP/3 off).
+- **New:** the response now carries `strict-transport-security: max-age=31536000 ;
+  includeSubDomains`, sent by Signaire (Spring Security adds it on secure requests; with
+  `forward-headers-strategy=framework` it now sees the request as HTTPS, which also shows the
+  forwarded headers work). HSTS is per host, not per port: after one visit, a browser rewrites
+  `http://signaire.ledcom.fr/` to `https://signaire.ledcom.fr/` (port 443, so HA, with a
+  certificate for another name) instead of following the 302, and HSTS forbids clicking through
+  the error. Only the full `https://signaire.ledcom.fr:8443` URL keeps working. Proposed: strip
+  the header in Caddy (`header_down -Strict-Transport-Security` in `reverse_proxy`).
+
+Docs: `vlan.md` (services inventory, switch-main port plan, target design), `README.md`
+(switch-main row, open item, the NAT lesson) and both diagrams updated. `firewall.md` waits for
+the checks from a non-`mgmt` `users` client and from the internet on 8443.

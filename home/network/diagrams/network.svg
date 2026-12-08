@@ -11,191 +11,207 @@
 <polygon fill="white" stroke="transparent" points="-4,4 -4,-837.43 2174,-837.43 2174,4 -4,4"/>
 <g id="clust1" class="cluster">
 <title>cluster_wifi</title>
-<path fill="white" stroke="#a8a29e" stroke-dasharray="5,2" d="M336.5,-102C336.5,-102 945.5,-102 945.5,-102 951.5,-102 957.5,-108 957.5,-114 957.5,-114 957.5,-188 957.5,-188 957.5,-194 951.5,-200 945.5,-200 945.5,-200 336.5,-200 336.5,-200 330.5,-200 324.5,-194 324.5,-188 324.5,-188 324.5,-114 324.5,-114 324.5,-108 330.5,-102 336.5,-102"/>
-<text text-anchor="middle" x="641" y="-188" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#57534e">Wireless — WPA2&#45;PSK</text>
-<text text-anchor="middle" x="641" y="-177" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#57534e">LEDCOM &#45;&gt; vlan&#45;users (10), LEDCOM&#45;IoT &#45;&gt; vlan&#45;iot (30)</text>
+<path fill="white" stroke="#a8a29e" stroke-dasharray="5,2" d="M329.5,-102C329.5,-102 938.5,-102 938.5,-102 944.5,-102 950.5,-108 950.5,-114 950.5,-114 950.5,-188 950.5,-188 950.5,-194 944.5,-200 938.5,-200 938.5,-200 329.5,-200 329.5,-200 323.5,-200 317.5,-194 317.5,-188 317.5,-188 317.5,-114 317.5,-114 317.5,-108 323.5,-102 329.5,-102"/>
+<text text-anchor="middle" x="634" y="-188" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#57534e">Wireless — WPA2&#45;PSK</text>
+<text text-anchor="middle" x="634" y="-177" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#57534e">LEDCOM &#45;&gt; vlan&#45;users (10), LEDCOM&#45;IoT &#45;&gt; vlan&#45;iot (30)</text>
 </g>
 <!-- internet -->
 <g id="node1" class="node">
 <title>internet</title>
-<ellipse fill="#e7e5e4" stroke="#44403c" stroke-width="1.2" cx="778.5" cy="-812.21" rx="120.42" ry="21.43"/>
-<text text-anchor="middle" x="778.5" y="-815.21" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">Internet</text>
-<text text-anchor="middle" x="778.5" y="-804.21" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">Swisscom 10 Gbps subscription</text>
+<ellipse fill="#e7e5e4" stroke="#44403c" stroke-width="1.2" cx="787.5" cy="-812.21" rx="120.42" ry="21.43"/>
+<text text-anchor="middle" x="787.5" y="-815.21" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">Internet</text>
+<text text-anchor="middle" x="787.5" y="-804.21" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">Swisscom 10 Gbps subscription</text>
 </g>
 <!-- box -->
 <g id="node2" class="node">
 <title>box</title>
-<path fill="#e7e5e4" stroke="#44403c" stroke-width="1.2" d="M862,-733C862,-733 695,-733 695,-733 689,-733 683,-727 683,-721 683,-721 683,-693 683,-693 683,-687 689,-681 695,-681 695,-681 862,-681 862,-681 868,-681 874,-687 874,-693 874,-693 874,-721 874,-721 874,-727 868,-733 862,-733"/>
-<text text-anchor="middle" x="778.5" y="-721" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">Swisscom Internet&#45;Box</text>
-<text text-anchor="middle" x="778.5" y="-710" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">192.168.1.1 &#160;· &#160;no bridge mode</text>
-<text text-anchor="middle" x="778.5" y="-699" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">DMZ host &#45;&gt; router (192.168.1.103)</text>
-<text text-anchor="middle" x="778.5" y="-688" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">NAT44 here too (double NAT)</text>
+<path fill="#e7e5e4" stroke="#44403c" stroke-width="1.2" d="M871,-733C871,-733 704,-733 704,-733 698,-733 692,-727 692,-721 692,-721 692,-693 692,-693 692,-687 698,-681 704,-681 704,-681 871,-681 871,-681 877,-681 883,-687 883,-693 883,-693 883,-721 883,-721 883,-727 877,-733 871,-733"/>
+<text text-anchor="middle" x="787.5" y="-721" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">Swisscom Internet&#45;Box</text>
+<text text-anchor="middle" x="787.5" y="-710" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">192.168.1.1 &#160;· &#160;no bridge mode</text>
+<text text-anchor="middle" x="787.5" y="-699" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">DMZ host &#45;&gt; router (192.168.1.103)</text>
+<text text-anchor="middle" x="787.5" y="-688" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">NAT44 here too (double NAT)</text>
 </g>
 <!-- internet&#45;&gt;box -->
 <g id="edge1" class="edge">
 <title>internet&#45;&gt;box</title>
-<path fill="none" stroke="#57534e" d="M778.5,-790.82C778.5,-777.23 778.5,-759.01 778.5,-743.13"/>
-<polygon fill="#57534e" stroke="#57534e" points="782,-743.09 778.5,-733.09 775,-743.09 782,-743.09"/>
-<text text-anchor="middle" x="841" y="-764.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#57534e"> &#160;10 Gbps sold</text>
-<text text-anchor="middle" x="841" y="-755.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#57534e"> &#160;865 down / 858 up measured</text>
+<path fill="none" stroke="#57534e" d="M787.5,-790.82C787.5,-777.23 787.5,-759.01 787.5,-743.13"/>
+<polygon fill="#57534e" stroke="#57534e" points="791,-743.09 787.5,-733.09 784,-743.09 791,-743.09"/>
+<text text-anchor="middle" x="850" y="-764.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#57534e"> &#160;10 Gbps sold</text>
+<text text-anchor="middle" x="850" y="-755.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#57534e"> &#160;865 down / 858 up measured</text>
 </g>
 <!-- router -->
 <g id="node3" class="node">
 <title>router</title>
-<path fill="#dbeafe" stroke="#44403c" stroke-width="1.2" d="M753.5,-623C753.5,-623 539.5,-623 539.5,-623 533.5,-623 527.5,-617 527.5,-611 527.5,-611 527.5,-561 527.5,-561 527.5,-555 533.5,-549 539.5,-549 539.5,-549 753.5,-549 753.5,-549 759.5,-549 765.5,-555 765.5,-561 765.5,-561 765.5,-611 765.5,-611 765.5,-617 759.5,-623 753.5,-623"/>
-<text text-anchor="middle" x="646.5" y="-611" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">router — RB5009UPr+S+IN</text>
-<text text-anchor="middle" x="646.5" y="-600" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">192.168.10.1 &#160;· &#160;edge router since 2026&#45;10&#45;20</text>
-<text text-anchor="middle" x="646.5" y="-589" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">WAN ether1 192.168.1.103 (DHCP, reserved)</text>
-<text text-anchor="middle" x="646.5" y="-578" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">NAT44 + NAT66, firewall, DHCP, NTP</text>
-<text text-anchor="middle" x="646.5" y="-567" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">CAPsMAN manager (legacy /caps&#45;man)</text>
-<text text-anchor="middle" x="646.5" y="-556" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">WireGuard 192.168.50.1</text>
+<path fill="#dbeafe" stroke="#44403c" stroke-width="1.2" d="M762.5,-623C762.5,-623 548.5,-623 548.5,-623 542.5,-623 536.5,-617 536.5,-611 536.5,-611 536.5,-561 536.5,-561 536.5,-555 542.5,-549 548.5,-549 548.5,-549 762.5,-549 762.5,-549 768.5,-549 774.5,-555 774.5,-561 774.5,-561 774.5,-611 774.5,-611 774.5,-617 768.5,-623 762.5,-623"/>
+<text text-anchor="middle" x="655.5" y="-611" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">router — RB5009UPr+S+IN</text>
+<text text-anchor="middle" x="655.5" y="-600" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">192.168.10.1 &#160;· &#160;edge router since 2026&#45;10&#45;20</text>
+<text text-anchor="middle" x="655.5" y="-589" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">WAN ether1 192.168.1.103 (DHCP, reserved)</text>
+<text text-anchor="middle" x="655.5" y="-578" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">NAT44 + NAT66, firewall, DHCP, NTP</text>
+<text text-anchor="middle" x="655.5" y="-567" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">CAPsMAN manager (legacy /caps&#45;man)</text>
+<text text-anchor="middle" x="655.5" y="-556" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">WireGuard 192.168.50.1</text>
 </g>
 <!-- box&#45;&gt;router -->
 <g id="edge2" class="edge">
 <title>box&#45;&gt;router</title>
-<path fill="none" stroke="#57534e" d="M750.51,-680.76C734.14,-666.01 713.05,-647 694.15,-629.95"/>
-<polygon fill="#57534e" stroke="#57534e" points="696.24,-627.13 686.47,-623.04 691.56,-632.33 696.24,-627.13"/>
-<text text-anchor="middle" x="770.5" y="-654.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#57534e"> &#160;router ether1 (2.5G)</text>
-<text text-anchor="middle" x="770.5" y="-645.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#57534e"> &#160;192.168.1.0/24</text>
+<path fill="none" stroke="#57534e" d="M759.51,-680.76C743.14,-666.01 722.05,-647 703.15,-629.95"/>
+<polygon fill="#57534e" stroke="#57534e" points="705.24,-627.13 695.47,-623.04 700.56,-632.33 705.24,-627.13"/>
+<text text-anchor="middle" x="779.5" y="-654.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#57534e"> &#160;router ether1 (2.5G)</text>
+<text text-anchor="middle" x="779.5" y="-645.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#57534e"> &#160;192.168.1.0/24</text>
 </g>
 <!-- rb2011 -->
 <g id="node7" class="node">
 <title>rb2011</title>
-<path fill="#f5f5f4" stroke="#44403c" stroke-width="1.2" stroke-dasharray="5,2" d="M1011.5,-612C1011.5,-612 809.5,-612 809.5,-612 803.5,-612 797.5,-606 797.5,-600 797.5,-600 797.5,-572 797.5,-572 797.5,-566 803.5,-560 809.5,-560 809.5,-560 1011.5,-560 1011.5,-560 1017.5,-560 1023.5,-566 1023.5,-572 1023.5,-572 1023.5,-600 1023.5,-600 1023.5,-606 1017.5,-612 1011.5,-612"/>
-<text text-anchor="middle" x="910.5" y="-600" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">RB2011UiAS&#45;2HnD (old mikrotik1)</text>
-<text text-anchor="middle" x="910.5" y="-589" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">off the LAN since 2026&#45;10&#45;20</text>
-<text text-anchor="middle" x="910.5" y="-578" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">still on the box, rollback until ~2026&#45;10&#45;27</text>
-<text text-anchor="middle" x="910.5" y="-567" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">then wiped and redeployed</text>
+<path fill="#f5f5f4" stroke="#44403c" stroke-width="1.2" stroke-dasharray="5,2" d="M1020.5,-612C1020.5,-612 818.5,-612 818.5,-612 812.5,-612 806.5,-606 806.5,-600 806.5,-600 806.5,-572 806.5,-572 806.5,-566 812.5,-560 818.5,-560 818.5,-560 1020.5,-560 1020.5,-560 1026.5,-560 1032.5,-566 1032.5,-572 1032.5,-572 1032.5,-600 1032.5,-600 1032.5,-606 1026.5,-612 1020.5,-612"/>
+<text text-anchor="middle" x="919.5" y="-600" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">RB2011UiAS&#45;2HnD (old mikrotik1)</text>
+<text text-anchor="middle" x="919.5" y="-589" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">off the LAN since 2026&#45;10&#45;20</text>
+<text text-anchor="middle" x="919.5" y="-578" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">still on the box, rollback until ~2026&#45;10&#45;27</text>
+<text text-anchor="middle" x="919.5" y="-567" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">then wiped and redeployed</text>
 </g>
 <!-- box&#45;&gt;rb2011 -->
 <g id="edge3" class="edge">
 <title>box&#45;&gt;rb2011</title>
-<path fill="none" stroke="#57534e" stroke-dasharray="1,5" d="M806.49,-680.76C826.44,-662.78 853.42,-638.46 874.9,-619.09"/>
-<polygon fill="#57534e" stroke="#57534e" points="877.46,-621.5 882.55,-612.2 872.78,-616.3 877.46,-621.5"/>
-<text text-anchor="middle" x="888.5" y="-650.1" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#57534e"> &#160;ether1, fallback only</text>
+<path fill="none" stroke="#57534e" stroke-dasharray="1,5" d="M815.49,-680.76C835.44,-662.78 862.42,-638.46 883.9,-619.09"/>
+<polygon fill="#57534e" stroke="#57534e" points="886.46,-621.5 891.55,-612.2 881.78,-616.3 886.46,-621.5"/>
+<text text-anchor="middle" x="897.5" y="-650.1" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#57534e"> &#160;ether1, fallback only</text>
 </g>
 <!-- swmain -->
 <g id="node4" class="node">
 <title>swmain</title>
-<path fill="#dbeafe" stroke="#44403c" stroke-width="1.2" d="M1159.5,-482C1159.5,-482 977.5,-482 977.5,-482 971.5,-482 965.5,-476 965.5,-470 965.5,-470 965.5,-442 965.5,-442 965.5,-436 971.5,-430 977.5,-430 977.5,-430 1159.5,-430 1159.5,-430 1165.5,-430 1171.5,-436 1171.5,-442 1171.5,-442 1171.5,-470 1171.5,-470 1171.5,-476 1165.5,-482 1159.5,-482"/>
-<text text-anchor="middle" x="1068.5" y="-470" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">switch&#45;main — CRS125&#45;24G&#45;1S&#45;2HnD</text>
-<text text-anchor="middle" x="1068.5" y="-459" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">192.168.10.2 &#160;· &#160;L2 bridge, VLAN trunks</text>
-<text text-anchor="middle" x="1068.5" y="-448" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">CAPsMAN CAP (wlan1)</text>
-<text text-anchor="middle" x="1068.5" y="-437" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">24×GE + SFP</text>
+<path fill="#dbeafe" stroke="#44403c" stroke-width="1.2" d="M1216.5,-482C1216.5,-482 1034.5,-482 1034.5,-482 1028.5,-482 1022.5,-476 1022.5,-470 1022.5,-470 1022.5,-442 1022.5,-442 1022.5,-436 1028.5,-430 1034.5,-430 1034.5,-430 1216.5,-430 1216.5,-430 1222.5,-430 1228.5,-436 1228.5,-442 1228.5,-442 1228.5,-470 1228.5,-470 1228.5,-476 1222.5,-482 1216.5,-482"/>
+<text text-anchor="middle" x="1125.5" y="-470" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">switch&#45;main — CRS125&#45;24G&#45;1S&#45;2HnD</text>
+<text text-anchor="middle" x="1125.5" y="-459" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">192.168.10.2 &#160;· &#160;L2 bridge, VLAN trunks</text>
+<text text-anchor="middle" x="1125.5" y="-448" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">CAPsMAN CAP (wlan1)</text>
+<text text-anchor="middle" x="1125.5" y="-437" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">24×GE + SFP</text>
 </g>
 <!-- router&#45;&gt;swmain -->
 <g id="edge4" class="edge">
 <title>router&#45;&gt;swmain</title>
-<path fill="none" stroke="#57534e" d="M765.45,-548.92C832.21,-528.67 914.25,-503.79 976.13,-485.02"/>
-<polygon fill="#57534e" stroke="#57534e" points="977.32,-488.31 985.88,-482.06 975.29,-481.61 977.32,-488.31"/>
-<text text-anchor="middle" x="978.5" y="-522.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#57534e"> &#160;ether2 &#45;&gt; ether1, trunk</text>
-<text text-anchor="middle" x="978.5" y="-513.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#57534e"> &#160;untagged 10, tagged 20/30</text>
-<text text-anchor="middle" x="978.5" y="-504.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#57534e"> &#160;verified</text>
+<path fill="none" stroke="#57534e" d="M774.71,-552.53C851.62,-531.59 950.59,-504.64 1023.79,-484.7"/>
+<polygon fill="#57534e" stroke="#57534e" points="1024.76,-488.06 1033.48,-482.06 1022.92,-481.31 1024.76,-488.06"/>
+<text text-anchor="middle" x="1018.5" y="-522.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#57534e"> &#160;ether2 &#45;&gt; ether1, trunk</text>
+<text text-anchor="middle" x="1018.5" y="-513.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#57534e"> &#160;untagged 10, tagged 20/30</text>
+<text text-anchor="middle" x="1018.5" y="-504.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#57534e"> &#160;verified</text>
 </g>
 <!-- capmain -->
 <g id="node8" class="node">
 <title>capmain</title>
-<path fill="#dcfce7" stroke="#44403c" stroke-width="1.2" d="M735,-156.5C735,-156.5 592,-156.5 592,-156.5 586,-156.5 580,-150.5 580,-144.5 580,-144.5 580,-127.5 580,-127.5 580,-121.5 586,-115.5 592,-115.5 592,-115.5 735,-115.5 735,-115.5 741,-115.5 747,-121.5 747,-127.5 747,-127.5 747,-144.5 747,-144.5 747,-150.5 741,-156.5 735,-156.5"/>
-<text text-anchor="middle" x="663.5" y="-144.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">switch&#45;main wlan1 (CAPsMAN)</text>
-<text text-anchor="middle" x="663.5" y="-133.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">2.4 GHz &#160;ch 11 (2462/20)</text>
-<text text-anchor="middle" x="663.5" y="-122.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">LEDCOM + LEDCOM&#45;IoT</text>
+<path fill="#dcfce7" stroke="#44403c" stroke-width="1.2" d="M728,-156.5C728,-156.5 585,-156.5 585,-156.5 579,-156.5 573,-150.5 573,-144.5 573,-144.5 573,-127.5 573,-127.5 573,-121.5 579,-115.5 585,-115.5 585,-115.5 728,-115.5 728,-115.5 734,-115.5 740,-121.5 740,-127.5 740,-127.5 740,-144.5 740,-144.5 740,-150.5 734,-156.5 728,-156.5"/>
+<text text-anchor="middle" x="656.5" y="-144.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">switch&#45;main wlan1 (CAPsMAN)</text>
+<text text-anchor="middle" x="656.5" y="-133.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">2.4 GHz &#160;ch 11 (2462/20)</text>
+<text text-anchor="middle" x="656.5" y="-122.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">LEDCOM + LEDCOM&#45;IoT</text>
 </g>
 <!-- router&#45;&gt;capmain -->
 <g id="edge8" class="edge">
 <title>router&#45;&gt;capmain</title>
-<path fill="none" stroke="#16a34a" stroke-width="2" d="M646.5,-548.66C646.5,-510.82 646.5,-457 646.5,-457 646.5,-457 646.5,-457 646.5,-254 646.5,-254 654.15,-201.35 659.19,-166.68"/>
-<polygon fill="#16a34a" stroke="#16a34a" stroke-width="2" points="662.68,-166.98 660.65,-156.58 655.75,-165.98 662.68,-166.98"/>
-<text text-anchor="middle" x="668" y="-349.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#57534e"> &#160;CAPsMAN</text>
+<path fill="none" stroke="#16a34a" stroke-width="2" d="M655.5,-548.66C655.5,-510.82 655.5,-457 655.5,-457 655.5,-457 655.5,-457 655.5,-254 655.5,-254 655.95,-201.35 656.25,-166.68"/>
+<polygon fill="#16a34a" stroke="#16a34a" stroke-width="2" points="659.75,-166.61 656.33,-156.58 652.75,-166.55 659.75,-166.61"/>
+<text text-anchor="middle" x="677" y="-349.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#57534e"> &#160;CAPsMAN</text>
 </g>
 <!-- apmain -->
 <g id="node9" class="node">
 <title>apmain</title>
-<path fill="#dcfce7" stroke="#44403c" stroke-width="1.2" d="M536,-162C536,-162 345,-162 345,-162 339,-162 333,-156 333,-150 333,-150 333,-122 333,-122 333,-116 339,-110 345,-110 345,-110 536,-110 536,-110 542,-110 548,-116 548,-122 548,-122 548,-150 548,-150 548,-156 542,-162 536,-162"/>
-<text text-anchor="middle" x="440.5" y="-150" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">ap&#45;main — cAP XL ac</text>
-<text text-anchor="middle" x="440.5" y="-139" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">192.168.10.4 &#160;· &#160;standalone wifi&#45;qcom&#45;ac</text>
-<text text-anchor="middle" x="440.5" y="-128" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">2.4 + 5 GHz, LEDCOM only</text>
-<text text-anchor="middle" x="440.5" y="-117" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">(no VLAN multi&#45;SSID on this driver)</text>
+<path fill="#dcfce7" stroke="#44403c" stroke-width="1.2" d="M529,-162C529,-162 338,-162 338,-162 332,-162 326,-156 326,-150 326,-150 326,-122 326,-122 326,-116 332,-110 338,-110 338,-110 529,-110 529,-110 535,-110 541,-116 541,-122 541,-122 541,-150 541,-150 541,-156 535,-162 529,-162"/>
+<text text-anchor="middle" x="433.5" y="-150" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">ap&#45;main — cAP XL ac</text>
+<text text-anchor="middle" x="433.5" y="-139" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">192.168.10.4 &#160;· &#160;standalone wifi&#45;qcom&#45;ac</text>
+<text text-anchor="middle" x="433.5" y="-128" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">2.4 + 5 GHz, LEDCOM only</text>
+<text text-anchor="middle" x="433.5" y="-117" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">(no VLAN multi&#45;SSID on this driver)</text>
 </g>
 <!-- router&#45;&gt;apmain -->
 <g id="edge5" class="edge">
 <title>router&#45;&gt;apmain</title>
-<path fill="none" stroke="#57534e" d="M593.1,-548.83C537.21,-510.98 457.5,-457 457.5,-457 457.5,-457 457.5,-457 457.5,-254 457.5,-254 450.64,-206.76 445.63,-172.31"/>
-<polygon fill="#57534e" stroke="#57534e" points="449.05,-171.49 444.15,-162.1 442.12,-172.5 449.05,-171.49"/>
-<text text-anchor="middle" x="503" y="-358.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#57534e"> &#160;ether3 &#45;&gt; ether1</text>
-<text text-anchor="middle" x="503" y="-349.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#57534e"> &#160;1 Gbps, PoE, VLAN 10</text>
-<text text-anchor="middle" x="503" y="-340.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#57534e"> &#160;verified</text>
+<path fill="none" stroke="#57534e" d="M602.38,-548.83C546.79,-510.98 467.5,-457 467.5,-457 467.5,-457 467.5,-457 467.5,-254 467.5,-254 453.65,-206.35 443.63,-171.87"/>
+<polygon fill="#57534e" stroke="#57534e" points="446.95,-170.73 440.79,-162.1 440.22,-172.68 446.95,-170.73"/>
+<text text-anchor="middle" x="513" y="-358.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#57534e"> &#160;ether3 &#45;&gt; ether1</text>
+<text text-anchor="middle" x="513" y="-349.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#57534e"> &#160;1 Gbps, PoE, VLAN 10</text>
+<text text-anchor="middle" x="513" y="-340.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#57534e"> &#160;verified</text>
 </g>
 <!-- swoffice -->
 <g id="node5" class="node">
 <title>swoffice</title>
-<path fill="#dbeafe" stroke="#44403c" stroke-width="1.2" d="M1829,-372C1829,-372 1680,-372 1680,-372 1674,-372 1668,-366 1668,-360 1668,-360 1668,-343 1668,-343 1668,-337 1674,-331 1680,-331 1680,-331 1829,-331 1829,-331 1835,-331 1841,-337 1841,-343 1841,-343 1841,-360 1841,-360 1841,-366 1835,-372 1829,-372"/>
-<text text-anchor="middle" x="1754.5" y="-360" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">switch&#45;office — RB750Gr3 (hEX)</text>
-<text text-anchor="middle" x="1754.5" y="-349" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">192.168.10.3 &#160;· &#160;L2 bridge, office</text>
-<text text-anchor="middle" x="1754.5" y="-338" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">5×GE, no PoE&#45;out</text>
+<path fill="#dbeafe" stroke="#44403c" stroke-width="1.2" d="M1407,-372C1407,-372 1258,-372 1258,-372 1252,-372 1246,-366 1246,-360 1246,-360 1246,-343 1246,-343 1246,-337 1252,-331 1258,-331 1258,-331 1407,-331 1407,-331 1413,-331 1419,-337 1419,-343 1419,-343 1419,-360 1419,-360 1419,-366 1413,-372 1407,-372"/>
+<text text-anchor="middle" x="1332.5" y="-360" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">switch&#45;office — RB750Gr3 (hEX)</text>
+<text text-anchor="middle" x="1332.5" y="-349" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">192.168.10.3 &#160;· &#160;L2 bridge, office</text>
+<text text-anchor="middle" x="1332.5" y="-338" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">5×GE, no PoE&#45;out</text>
 </g>
 <!-- swmain&#45;&gt;swoffice -->
 <g id="edge6" class="edge">
 <title>swmain&#45;&gt;swoffice</title>
-<path fill="none" stroke="#57534e" d="M1171.57,-439.6C1303.13,-419.94 1529.03,-386.19 1657.57,-366.98"/>
-<polygon fill="#57534e" stroke="#57534e" points="1658.42,-370.39 1667.8,-365.46 1657.39,-363.47 1658.42,-370.39"/>
-<text text-anchor="middle" x="1524.5" y="-403.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#57534e"> &#160;ether16 &#45;&gt; ether1, trunk</text>
-<text text-anchor="middle" x="1524.5" y="-394.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#57534e"> &#160;verified</text>
+<path fill="none" stroke="#57534e" d="M1176.14,-429.93C1208.93,-413.69 1251.4,-392.66 1283.8,-376.62"/>
+<polygon fill="#57534e" stroke="#57534e" points="1285.67,-379.6 1293.08,-372.02 1282.56,-373.32 1285.67,-379.6"/>
+<text text-anchor="middle" x="1299.5" y="-403.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#57534e"> &#160;ether16 &#45;&gt; ether1, trunk</text>
+<text text-anchor="middle" x="1299.5" y="-394.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#57534e"> &#160;verified</text>
 </g>
 <!-- swliving -->
 <g id="node6" class="node">
 <title>swliving</title>
-<path fill="#dbeafe" stroke="#44403c" stroke-width="1.2" d="M1491,-156.5C1491,-156.5 1314,-156.5 1314,-156.5 1308,-156.5 1302,-150.5 1302,-144.5 1302,-144.5 1302,-127.5 1302,-127.5 1302,-121.5 1308,-115.5 1314,-115.5 1314,-115.5 1491,-115.5 1491,-115.5 1497,-115.5 1503,-121.5 1503,-127.5 1503,-127.5 1503,-144.5 1503,-144.5 1503,-150.5 1497,-156.5 1491,-156.5"/>
-<text text-anchor="middle" x="1402.5" y="-144.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">switch&#45;livingroom — RB750Gr3 (hEX)</text>
-<text text-anchor="middle" x="1402.5" y="-133.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">192.168.10.5 &#160;· &#160;L2 bridge, living room</text>
-<text text-anchor="middle" x="1402.5" y="-122.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">5×GE</text>
+<path fill="#dbeafe" stroke="#44403c" stroke-width="1.2" d="M1434,-156.5C1434,-156.5 1257,-156.5 1257,-156.5 1251,-156.5 1245,-150.5 1245,-144.5 1245,-144.5 1245,-127.5 1245,-127.5 1245,-121.5 1251,-115.5 1257,-115.5 1257,-115.5 1434,-115.5 1434,-115.5 1440,-115.5 1446,-121.5 1446,-127.5 1446,-127.5 1446,-144.5 1446,-144.5 1446,-150.5 1440,-156.5 1434,-156.5"/>
+<text text-anchor="middle" x="1345.5" y="-144.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">switch&#45;livingroom — RB750Gr3 (hEX)</text>
+<text text-anchor="middle" x="1345.5" y="-133.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">192.168.10.5 &#160;· &#160;L2 bridge, living room</text>
+<text text-anchor="middle" x="1345.5" y="-122.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">5×GE</text>
 </g>
 <!-- swmain&#45;&gt;swliving -->
 <g id="edge7" class="edge">
 <title>swmain&#45;&gt;swliving</title>
-<path fill="none" stroke="#57534e" d="M1127.39,-430C1151.79,-419.64 1174.5,-410 1174.5,-410 1174.5,-410 1339.5,-208 1339.5,-208 1339.5,-208 1360.39,-184.45 1378.12,-164.48"/>
-<polygon fill="#57534e" stroke="#57534e" points="1380.93,-166.58 1384.95,-156.78 1375.7,-161.93 1380.93,-166.58"/>
-<text text-anchor="middle" x="1319.5" y="-304.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#57534e"> &#160;ether12 &#45;&gt; ether1, trunk</text>
-<text text-anchor="middle" x="1319.5" y="-295.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#57534e"> &#160;verified</text>
+<path fill="none" stroke="#57534e" d="M1134.02,-429.96C1155.37,-367.16 1209.5,-208 1209.5,-208 1209.5,-208 1259.4,-181.95 1298.75,-161.41"/>
+<polygon fill="#57534e" stroke="#57534e" points="1300.73,-164.32 1307.98,-156.59 1297.49,-158.11 1300.73,-164.32"/>
+<text text-anchor="middle" x="1231.5" y="-304.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#57534e"> &#160;ether12 &#45;&gt; ether1, trunk</text>
+<text text-anchor="middle" x="1231.5" y="-295.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#57534e"> &#160;verified</text>
 </g>
 <!-- swmain&#45;&gt;capmain -->
 <g id="edge9" class="edge">
 <title>swmain&#45;&gt;capmain</title>
-<path fill="none" stroke="#57534e" d="M1061.82,-429.91C1052.18,-393.67 1035.5,-331 1035.5,-331 1035.5,-331 763.5,-200 763.5,-200 763.5,-200 723.95,-175.08 694.59,-156.59"/>
+<path fill="none" stroke="#57534e" d="M1022.46,-430.21C920.8,-405.75 780.5,-372 780.5,-372 780.5,-372 696.66,-213.11 666.86,-156.63"/>
 </g>
 <!-- pihole -->
 <g id="node18" class="node">
 <title>pihole</title>
-<path fill="#ede9fe" stroke="#44403c" stroke-width="1.2" d="M837.5,-372C837.5,-372 733.5,-372 733.5,-372 727.5,-372 721.5,-366 721.5,-360 721.5,-360 721.5,-343 721.5,-343 721.5,-337 727.5,-331 733.5,-331 733.5,-331 837.5,-331 837.5,-331 843.5,-331 849.5,-337 849.5,-343 849.5,-343 849.5,-360 849.5,-360 849.5,-366 843.5,-372 837.5,-372"/>
-<text text-anchor="middle" x="785.5" y="-360" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">Pi&#45;hole</text>
-<text text-anchor="middle" x="785.5" y="-349" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">192.168.20.40 &#160;· &#160;wired</text>
-<text text-anchor="middle" x="785.5" y="-338" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">DNS for the whole LAN</text>
+<path fill="#ede9fe" stroke="#44403c" stroke-width="1.2" d="M1567.5,-372C1567.5,-372 1463.5,-372 1463.5,-372 1457.5,-372 1451.5,-366 1451.5,-360 1451.5,-360 1451.5,-343 1451.5,-343 1451.5,-337 1457.5,-331 1463.5,-331 1463.5,-331 1567.5,-331 1567.5,-331 1573.5,-331 1579.5,-337 1579.5,-343 1579.5,-343 1579.5,-360 1579.5,-360 1579.5,-366 1573.5,-372 1567.5,-372"/>
+<text text-anchor="middle" x="1515.5" y="-360" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">Pi&#45;hole</text>
+<text text-anchor="middle" x="1515.5" y="-349" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">192.168.20.40 &#160;· &#160;wired</text>
+<text text-anchor="middle" x="1515.5" y="-338" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">DNS for the whole LAN</text>
 </g>
 <!-- swmain&#45;&gt;pihole -->
 <g id="edge17" class="edge">
 <title>swmain&#45;&gt;pihole</title>
-<path fill="none" stroke="#57534e" d="M965.45,-430.72C920.35,-420.09 877.5,-410 877.5,-410 877.5,-410 850.34,-393.02 825.53,-377.52"/>
-<polygon fill="#57534e" stroke="#57534e" points="827.24,-374.46 816.9,-372.13 823.53,-380.4 827.24,-374.46"/>
-<text text-anchor="middle" x="915.5" y="-403.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#57534e"> &#160;ether23, VLAN 20</text>
-<text text-anchor="middle" x="915.5" y="-394.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#57534e"> &#160;verified</text>
+<path fill="none" stroke="#57534e" d="M1228.82,-435.13C1291.5,-423.08 1359.5,-410 1359.5,-410 1359.5,-410 1409.46,-391.59 1452.83,-375.6"/>
+<polygon fill="#57534e" stroke="#57534e" points="1454.08,-378.87 1462.25,-372.13 1451.66,-372.3 1454.08,-378.87"/>
+<text text-anchor="middle" x="1443.5" y="-403.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#57534e"> &#160;ether23, VLAN 20</text>
+<text text-anchor="middle" x="1443.5" y="-394.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#57534e"> &#160;verified</text>
 </g>
 <!-- ha -->
 <g id="node19" class="node">
 <title>ha</title>
-<path fill="#ede9fe" stroke="#44403c" stroke-width="1.2" d="M1007,-372C1007,-372 894,-372 894,-372 888,-372 882,-366 882,-360 882,-360 882,-343 882,-343 882,-337 888,-331 894,-331 894,-331 1007,-331 1007,-331 1013,-331 1019,-337 1019,-343 1019,-343 1019,-360 1019,-360 1019,-366 1013,-372 1007,-372"/>
-<text text-anchor="middle" x="950.5" y="-360" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">Home Assistant</text>
-<text text-anchor="middle" x="950.5" y="-349" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">192.168.20.60 &#160;· &#160;wired</text>
-<text text-anchor="middle" x="950.5" y="-338" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">API user &#39;homeassistant&#39;</text>
+<path fill="#ede9fe" stroke="#44403c" stroke-width="1.2" d="M1737,-372C1737,-372 1624,-372 1624,-372 1618,-372 1612,-366 1612,-360 1612,-360 1612,-343 1612,-343 1612,-337 1618,-331 1624,-331 1624,-331 1737,-331 1737,-331 1743,-331 1749,-337 1749,-343 1749,-343 1749,-360 1749,-360 1749,-366 1743,-372 1737,-372"/>
+<text text-anchor="middle" x="1680.5" y="-360" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">Home Assistant</text>
+<text text-anchor="middle" x="1680.5" y="-349" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">192.168.20.60 &#160;· &#160;wired</text>
+<text text-anchor="middle" x="1680.5" y="-338" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">API user &#39;homeassistant&#39;</text>
 </g>
 <!-- swmain&#45;&gt;ha -->
 <g id="edge18" class="edge">
 <title>swmain&#45;&gt;ha</title>
-<path fill="none" stroke="#57534e" d="M1012.39,-430C989.14,-419.64 967.5,-410 967.5,-410 967.5,-410 963.39,-396.08 959.21,-381.94"/>
-<polygon fill="#57534e" stroke="#57534e" points="962.54,-380.89 956.35,-372.29 955.83,-382.87 962.54,-380.89"/>
-<text text-anchor="middle" x="1005.5" y="-403.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#57534e"> &#160;ether21, VLAN 20</text>
-<text text-anchor="middle" x="1005.5" y="-394.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#57534e"> &#160;verified</text>
+<path fill="none" stroke="#57534e" d="M1228.83,-442.23C1336.45,-428.92 1489.5,-410 1489.5,-410 1489.5,-410 1552.16,-391.14 1605.7,-375.02"/>
+<polygon fill="#57534e" stroke="#57534e" points="1607,-378.28 1615.57,-372.05 1604.99,-371.58 1607,-378.28"/>
+<text text-anchor="middle" x="1583.5" y="-403.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#57534e"> &#160;ether21, VLAN 20</text>
+<text text-anchor="middle" x="1583.5" y="-394.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#57534e"> &#160;verified</text>
+</g>
+<!-- signaire -->
+<g id="node20" class="node">
+<title>signaire</title>
+<path fill="#ede9fe" stroke="#44403c" stroke-width="1.2" d="M1002.5,-372C1002.5,-372 808.5,-372 808.5,-372 802.5,-372 796.5,-366 796.5,-360 796.5,-360 796.5,-343 796.5,-343 796.5,-337 802.5,-331 808.5,-331 808.5,-331 1002.5,-331 1002.5,-331 1008.5,-331 1014.5,-337 1014.5,-343 1014.5,-343 1014.5,-360 1014.5,-360 1014.5,-366 1008.5,-372 1002.5,-372"/>
+<text text-anchor="middle" x="905.5" y="-360" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">signaire (Raspberry Pi)</text>
+<text text-anchor="middle" x="905.5" y="-349" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">192.168.20.70 &#160;· &#160;wired, temporary</text>
+<text text-anchor="middle" x="905.5" y="-338" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">Caddy :8443 &#45;&gt; Signaire, WAN 8443 + 80</text>
+</g>
+<!-- swmain&#45;&gt;signaire -->
+<g id="edge19" class="edge">
+<title>swmain&#45;&gt;signaire</title>
+<path fill="none" stroke="#57534e" d="M1038.28,-430C1002.14,-419.64 968.5,-410 968.5,-410 968.5,-410 951.13,-394.15 934.63,-379.09"/>
+<polygon fill="#57534e" stroke="#57534e" points="936.93,-376.44 927.18,-372.29 932.21,-381.61 936.93,-376.44"/>
+<text text-anchor="middle" x="1003.5" y="-403.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#57534e"> &#160;ether3, VLAN 20</text>
+<text text-anchor="middle" x="1003.5" y="-394.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#57534e"> &#160;verified</text>
 </g>
 <!-- octoprint -->
-<g id="node20" class="node">
+<g id="node21" class="node">
 <title>octoprint</title>
 <path fill="#fed7aa" stroke="#44403c" stroke-width="1.2" d="M1119.5,-46.5C1119.5,-46.5 951.5,-46.5 951.5,-46.5 945.5,-46.5 939.5,-40.5 939.5,-34.5 939.5,-34.5 939.5,-17.5 939.5,-17.5 939.5,-11.5 945.5,-5.5 951.5,-5.5 951.5,-5.5 1119.5,-5.5 1119.5,-5.5 1125.5,-5.5 1131.5,-11.5 1131.5,-17.5 1131.5,-17.5 1131.5,-34.5 1131.5,-34.5 1131.5,-40.5 1125.5,-46.5 1119.5,-46.5"/>
 <text text-anchor="middle" x="1035.5" y="-34.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">OctoPrint</text>
@@ -203,197 +219,197 @@
 <text text-anchor="middle" x="1035.5" y="-12.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">named internet exception (updates)</text>
 </g>
 <!-- swmain&#45;&gt;octoprint -->
-<g id="edge19" class="edge">
+<g id="edge20" class="edge">
 <title>swmain&#45;&gt;octoprint</title>
-<path fill="none" stroke="#57534e" d="M1088.31,-429.93C1112.29,-399.58 1149.5,-352.5 1149.5,-352.5 1149.5,-352.5 1149.5,-352.5 1149.5,-135 1149.5,-135 1097.21,-85.46 1063.45,-53.48"/>
-<polygon fill="#57534e" stroke="#57534e" points="1065.81,-50.89 1056.14,-46.56 1061,-55.98 1065.81,-50.89"/>
-<text text-anchor="middle" x="1187.5" y="-257.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#57534e"> &#160;ether24, VLAN 30</text>
-<text text-anchor="middle" x="1187.5" y="-248.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#57534e"> &#160;verified</text>
+<path fill="none" stroke="#57534e" d="M1110.33,-429.93C1091.98,-399.58 1063.5,-352.5 1063.5,-352.5 1063.5,-352.5 1063.5,-352.5 1063.5,-135 1063.5,-135 1051.4,-88.33 1043.11,-56.35"/>
+<polygon fill="#57534e" stroke="#57534e" points="1046.47,-55.36 1040.57,-46.56 1039.69,-57.12 1046.47,-55.36"/>
+<text text-anchor="middle" x="1101.5" y="-257.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#57534e"> &#160;ether24, VLAN 30</text>
+<text text-anchor="middle" x="1101.5" y="-248.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#57534e"> &#160;verified</text>
 </g>
 <!-- inj -->
 <g id="node11" class="node">
 <title>inj</title>
-<polygon fill="#fef3c7" stroke="#44403c" stroke-width="1.2" stroke-dasharray="5,2" points="1749.5,-273 1547.5,-273 1547.5,-237 1755.5,-237 1755.5,-267 1749.5,-273"/>
-<polyline fill="none" stroke="#44403c" stroke-width="1.2" stroke-dasharray="5,2" points="1749.5,-273 1749.5,-267 "/>
-<polyline fill="none" stroke="#44403c" stroke-width="1.2" stroke-dasharray="5,2" points="1755.5,-267 1749.5,-267 "/>
-<text text-anchor="middle" x="1651.5" y="-258" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">PoE injector</text>
-<text text-anchor="middle" x="1651.5" y="-247" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">passive — switch&#45;office has no PoE&#45;out</text>
+<polygon fill="#fef3c7" stroke="#44403c" stroke-width="1.2" stroke-dasharray="5,2" points="1439.5,-273 1237.5,-273 1237.5,-237 1445.5,-237 1445.5,-267 1439.5,-273"/>
+<polyline fill="none" stroke="#44403c" stroke-width="1.2" stroke-dasharray="5,2" points="1439.5,-273 1439.5,-267 "/>
+<polyline fill="none" stroke="#44403c" stroke-width="1.2" stroke-dasharray="5,2" points="1445.5,-267 1439.5,-267 "/>
+<text text-anchor="middle" x="1341.5" y="-258" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">PoE injector</text>
+<text text-anchor="middle" x="1341.5" y="-247" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">passive — switch&#45;office has no PoE&#45;out</text>
 </g>
 <!-- swoffice&#45;&gt;inj -->
 <g id="edge12" class="edge">
 <title>swoffice&#45;&gt;inj</title>
-<path fill="none" stroke="#57534e" stroke-dasharray="1,5" d="M1733.16,-330.92C1717.01,-316.1 1694.76,-295.69 1677.56,-279.91"/>
-<polygon fill="#57534e" stroke="#57534e" points="1679.79,-277.2 1670.05,-273.02 1675.05,-282.36 1679.79,-277.2"/>
+<path fill="none" stroke="#57534e" stroke-dasharray="1,5" d="M1334.36,-330.92C1335.67,-317.17 1337.44,-298.6 1338.89,-283.39"/>
+<polygon fill="#57534e" stroke="#57534e" points="1342.42,-283.31 1339.88,-273.02 1335.45,-282.64 1342.42,-283.31"/>
 </g>
 <!-- desktop -->
 <g id="node12" class="node">
 <title>desktop</title>
-<path fill="#dcfce7" stroke="#44403c" stroke-width="1.2" d="M2158,-44C2158,-44 2001,-44 2001,-44 1995,-44 1989,-38 1989,-32 1989,-32 1989,-20 1989,-20 1989,-14 1995,-8 2001,-8 2001,-8 2158,-8 2158,-8 2164,-8 2170,-14 2170,-20 2170,-20 2170,-32 2170,-32 2170,-38 2164,-44 2158,-44"/>
-<text text-anchor="middle" x="2079.5" y="-29" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">desktop &quot;during&quot;</text>
-<text text-anchor="middle" x="2079.5" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">192.168.10.90 &#160;· &#160;wired, mgmt list</text>
+<path fill="#dcfce7" stroke="#44403c" stroke-width="1.2" d="M1927,-44C1927,-44 1770,-44 1770,-44 1764,-44 1758,-38 1758,-32 1758,-32 1758,-20 1758,-20 1758,-14 1764,-8 1770,-8 1770,-8 1927,-8 1927,-8 1933,-8 1939,-14 1939,-20 1939,-20 1939,-32 1939,-32 1939,-38 1933,-44 1927,-44"/>
+<text text-anchor="middle" x="1848.5" y="-29" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">desktop &quot;during&quot;</text>
+<text text-anchor="middle" x="1848.5" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">192.168.10.90 &#160;· &#160;wired, mgmt list</text>
 </g>
 <!-- swoffice&#45;&gt;desktop -->
 <g id="edge10" class="edge">
 <title>swoffice&#45;&gt;desktop</title>
-<path fill="none" stroke="#57534e" stroke-dasharray="5,2" d="M1774.5,-330.75C1784.5,-320.88 1794.5,-311 1794.5,-311 1794.5,-311 1985.24,-120.93 2054.64,-51.78"/>
-<polygon fill="#57534e" stroke="#57534e" points="2057.49,-53.88 2062.1,-44.34 2052.55,-48.92 2057.49,-53.88"/>
-<text text-anchor="middle" x="1910.5" y="-210.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#57534e"> &#160;ether3</text>
+<path fill="none" stroke="#57534e" stroke-dasharray="5,2" d="M1365.05,-330.94C1403.27,-307.98 1461.5,-273 1461.5,-273 1461.5,-273 1717.59,-110.21 1813.13,-49.48"/>
+<polygon fill="#57534e" stroke="#57534e" points="1815.03,-52.42 1821.59,-44.1 1811.28,-46.51 1815.03,-52.42"/>
+<text text-anchor="middle" x="1576.5" y="-210.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#57534e"> &#160;ether3</text>
 </g>
 <!-- printer -->
 <g id="node13" class="node">
 <title>printer</title>
-<path fill="#dcfce7" stroke="#44403c" stroke-width="1.2" d="M1945,-52C1945,-52 1770,-52 1770,-52 1764,-52 1758,-46 1758,-40 1758,-40 1758,-12 1758,-12 1758,-6 1764,0 1770,0 1770,0 1945,0 1945,0 1951,0 1957,-6 1957,-12 1957,-12 1957,-40 1957,-40 1957,-46 1951,-52 1945,-52"/>
-<text text-anchor="middle" x="1857.5" y="-40" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">Printer NPI52346B</text>
-<text text-anchor="middle" x="1857.5" y="-29" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">192.168.10.110 &#160;· &#160;wired</text>
-<text text-anchor="middle" x="1857.5" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">users, reverted from services</text>
-<text text-anchor="middle" x="1857.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">(mDNS repeater defect, see vlan.md)</text>
+<path fill="#dcfce7" stroke="#44403c" stroke-width="1.2" d="M2158,-52C2158,-52 1983,-52 1983,-52 1977,-52 1971,-46 1971,-40 1971,-40 1971,-12 1971,-12 1971,-6 1977,0 1983,0 1983,0 2158,0 2158,0 2164,0 2170,-6 2170,-12 2170,-12 2170,-40 2170,-40 2170,-46 2164,-52 2158,-52"/>
+<text text-anchor="middle" x="2070.5" y="-40" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">Printer NPI52346B</text>
+<text text-anchor="middle" x="2070.5" y="-29" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">192.168.10.110 &#160;· &#160;wired</text>
+<text text-anchor="middle" x="2070.5" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">users, reverted from services</text>
+<text text-anchor="middle" x="2070.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">(mDNS repeater defect, see vlan.md)</text>
 </g>
 <!-- swoffice&#45;&gt;printer -->
 <g id="edge11" class="edge">
 <title>swoffice&#45;&gt;printer</title>
-<path fill="none" stroke="#57534e" d="M1760.79,-330.75C1777.78,-277.38 1824.78,-129.75 1846.38,-61.91"/>
-<polygon fill="#57534e" stroke="#57534e" points="1849.8,-62.71 1849.5,-52.12 1843.13,-60.59 1849.8,-62.71"/>
-<text text-anchor="middle" x="1814.5" y="-210.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#57534e"> &#160;ether2</text>
+<path fill="none" stroke="#57534e" d="M1384.38,-330.98C1410.84,-321.03 1437.5,-311 1437.5,-311 1437.5,-311 1843.57,-128.81 2005.24,-56.28"/>
+<polygon fill="#57534e" stroke="#57534e" points="2006.91,-59.37 2014.6,-52.08 2004.05,-52.98 2006.91,-59.37"/>
+<text text-anchor="middle" x="1675.5" y="-210.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#57534e"> &#160;ether2</text>
 </g>
 <!-- tv -->
 <g id="node14" class="node">
 <title>tv</title>
-<path fill="#dcfce7" stroke="#44403c" stroke-width="1.2" d="M1713.5,-44C1713.5,-44 1571.5,-44 1571.5,-44 1565.5,-44 1559.5,-38 1559.5,-32 1559.5,-32 1559.5,-20 1559.5,-20 1559.5,-14 1565.5,-8 1571.5,-8 1571.5,-8 1713.5,-8 1713.5,-8 1719.5,-8 1725.5,-14 1725.5,-20 1725.5,-20 1725.5,-32 1725.5,-32 1725.5,-38 1719.5,-44 1713.5,-44"/>
-<text text-anchor="middle" x="1642.5" y="-29" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">Samsung TV</text>
-<text text-anchor="middle" x="1642.5" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">192.168.10.50 wired &#160;· &#160;.51 wifi</text>
+<path fill="#dcfce7" stroke="#44403c" stroke-width="1.2" d="M1317.5,-44C1317.5,-44 1175.5,-44 1175.5,-44 1169.5,-44 1163.5,-38 1163.5,-32 1163.5,-32 1163.5,-20 1163.5,-20 1163.5,-14 1169.5,-8 1175.5,-8 1175.5,-8 1317.5,-8 1317.5,-8 1323.5,-8 1329.5,-14 1329.5,-20 1329.5,-20 1329.5,-32 1329.5,-32 1329.5,-38 1323.5,-44 1317.5,-44"/>
+<text text-anchor="middle" x="1246.5" y="-29" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">Samsung TV</text>
+<text text-anchor="middle" x="1246.5" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">192.168.10.50 wired &#160;· &#160;.51 wifi</text>
 </g>
 <!-- swliving&#45;&gt;tv -->
 <g id="edge14" class="edge">
 <title>swliving&#45;&gt;tv</title>
-<path fill="none" stroke="#57534e" d="M1445.96,-115.44C1488.12,-96.47 1551.91,-67.77 1595.3,-48.24"/>
-<polygon fill="#57534e" stroke="#57534e" points="1596.82,-51.4 1604.5,-44.1 1593.94,-45.01 1596.82,-51.4"/>
-<text text-anchor="middle" x="1566" y="-79.1" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#57534e"> &#160;ether2, 100M</text>
+<path fill="none" stroke="#57534e" d="M1327.57,-115.44C1311.21,-97.6 1286.96,-71.14 1269.25,-51.82"/>
+<polygon fill="#57534e" stroke="#57534e" points="1271.67,-49.28 1262.33,-44.27 1266.51,-54.01 1271.67,-49.28"/>
+<text text-anchor="middle" x="1331" y="-79.1" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#57534e"> &#160;ether2, 100M</text>
 </g>
 <!-- amp -->
 <g id="node15" class="node">
 <title>amp</title>
-<path fill="#dcfce7" stroke="#44403c" stroke-width="1.2" d="M1317.5,-44C1317.5,-44 1175.5,-44 1175.5,-44 1169.5,-44 1163.5,-38 1163.5,-32 1163.5,-32 1163.5,-20 1163.5,-20 1163.5,-14 1169.5,-8 1175.5,-8 1175.5,-8 1317.5,-8 1317.5,-8 1323.5,-8 1329.5,-14 1329.5,-20 1329.5,-20 1329.5,-32 1329.5,-32 1329.5,-38 1323.5,-44 1317.5,-44"/>
-<text text-anchor="middle" x="1246.5" y="-29" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">Onkyo amp</text>
-<text text-anchor="middle" x="1246.5" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">192.168.10.52 wired &#160;· &#160;.53 wifi</text>
+<path fill="#dcfce7" stroke="#44403c" stroke-width="1.2" d="M1515.5,-44C1515.5,-44 1373.5,-44 1373.5,-44 1367.5,-44 1361.5,-38 1361.5,-32 1361.5,-32 1361.5,-20 1361.5,-20 1361.5,-14 1367.5,-8 1373.5,-8 1373.5,-8 1515.5,-8 1515.5,-8 1521.5,-8 1527.5,-14 1527.5,-20 1527.5,-20 1527.5,-32 1527.5,-32 1527.5,-38 1521.5,-44 1515.5,-44"/>
+<text text-anchor="middle" x="1444.5" y="-29" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">Onkyo amp</text>
+<text text-anchor="middle" x="1444.5" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">192.168.10.52 wired &#160;· &#160;.53 wifi</text>
 </g>
 <!-- swliving&#45;&gt;amp -->
 <g id="edge16" class="edge">
 <title>swliving&#45;&gt;amp</title>
-<path fill="none" stroke="#57534e" d="M1374.25,-115.44C1347.59,-96.99 1307.63,-69.32 1279.52,-49.86"/>
-<polygon fill="#57534e" stroke="#57534e" points="1281.41,-46.91 1271.2,-44.1 1277.43,-52.67 1281.41,-46.91"/>
-<text text-anchor="middle" x="1363" y="-79.1" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#57534e"> &#160;ether4, 100M</text>
+<path fill="none" stroke="#57534e" d="M1363.43,-115.44C1379.79,-97.6 1404.04,-71.14 1421.75,-51.82"/>
+<polygon fill="#57534e" stroke="#57534e" points="1424.49,-54.01 1428.67,-44.27 1419.33,-49.28 1424.49,-54.01"/>
+<text text-anchor="middle" x="1430" y="-79.1" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#57534e"> &#160;ether4, 100M</text>
 </g>
 <!-- nintendo -->
 <g id="node16" class="node">
 <title>nintendo</title>
-<path fill="#dcfce7" stroke="#44403c" stroke-width="1.2" d="M1515.5,-44C1515.5,-44 1373.5,-44 1373.5,-44 1367.5,-44 1361.5,-38 1361.5,-32 1361.5,-32 1361.5,-20 1361.5,-20 1361.5,-14 1367.5,-8 1373.5,-8 1373.5,-8 1515.5,-8 1515.5,-8 1521.5,-8 1527.5,-14 1527.5,-20 1527.5,-20 1527.5,-32 1527.5,-32 1527.5,-38 1521.5,-44 1515.5,-44"/>
-<text text-anchor="middle" x="1444.5" y="-29" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">Nintendo Switch</text>
-<text text-anchor="middle" x="1444.5" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">192.168.10.54 wired &#160;· &#160;.55 wifi</text>
+<path fill="#dcfce7" stroke="#44403c" stroke-width="1.2" d="M1713.5,-44C1713.5,-44 1571.5,-44 1571.5,-44 1565.5,-44 1559.5,-38 1559.5,-32 1559.5,-32 1559.5,-20 1559.5,-20 1559.5,-14 1565.5,-8 1571.5,-8 1571.5,-8 1713.5,-8 1713.5,-8 1719.5,-8 1725.5,-14 1725.5,-20 1725.5,-20 1725.5,-32 1725.5,-32 1725.5,-38 1719.5,-44 1713.5,-44"/>
+<text text-anchor="middle" x="1642.5" y="-29" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">Nintendo Switch</text>
+<text text-anchor="middle" x="1642.5" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">192.168.10.54 wired &#160;· &#160;.55 wifi</text>
 </g>
 <!-- swliving&#45;&gt;nintendo -->
 <g id="edge15" class="edge">
 <title>swliving&#45;&gt;nintendo</title>
-<path fill="none" stroke="#57534e" d="M1410.11,-115.44C1416.83,-98.15 1426.7,-72.78 1434.14,-53.64"/>
-<polygon fill="#57534e" stroke="#57534e" points="1437.42,-54.86 1437.78,-44.27 1430.9,-52.33 1437.42,-54.86"/>
-<text text-anchor="middle" x="1441.5" y="-79.1" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#57534e"> &#160;ether3</text>
+<path fill="none" stroke="#57534e" d="M1399.28,-115.44C1452,-96.27 1532.05,-67.16 1585.76,-47.63"/>
+<polygon fill="#57534e" stroke="#57534e" points="1587.27,-50.81 1595.47,-44.1 1584.88,-44.23 1587.27,-50.81"/>
+<text text-anchor="middle" x="1527.5" y="-79.1" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#57534e"> &#160;ether3</text>
 </g>
 <!-- users_wifi -->
 <g id="node17" class="node">
 <title>users_wifi</title>
-<path fill="#dcfce7" stroke="#44403c" stroke-width="1.2" stroke-dasharray="5,2" d="M163,-46.5C163,-46.5 12,-46.5 12,-46.5 6,-46.5 0,-40.5 0,-34.5 0,-34.5 0,-17.5 0,-17.5 0,-11.5 6,-5.5 12,-5.5 12,-5.5 163,-5.5 163,-5.5 169,-5.5 175,-11.5 175,-17.5 175,-17.5 175,-34.5 175,-34.5 175,-40.5 169,-46.5 163,-46.5"/>
-<text text-anchor="middle" x="87.5" y="-34.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">users wireless clients</text>
-<text text-anchor="middle" x="87.5" y="-23.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">laptop &quot;x1&quot; (.92), phones, others</text>
-<text text-anchor="middle" x="87.5" y="-12.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">(DHCP lease review pending)</text>
+<path fill="#dcfce7" stroke="#44403c" stroke-width="1.2" stroke-dasharray="5,2" d="M509,-46.5C509,-46.5 358,-46.5 358,-46.5 352,-46.5 346,-40.5 346,-34.5 346,-34.5 346,-17.5 346,-17.5 346,-11.5 352,-5.5 358,-5.5 358,-5.5 509,-5.5 509,-5.5 515,-5.5 521,-11.5 521,-17.5 521,-17.5 521,-34.5 521,-34.5 521,-40.5 515,-46.5 509,-46.5"/>
+<text text-anchor="middle" x="433.5" y="-34.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">users wireless clients</text>
+<text text-anchor="middle" x="433.5" y="-23.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">laptop &quot;x1&quot; (.92), phones, others</text>
+<text text-anchor="middle" x="433.5" y="-12.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">(DHCP lease review pending)</text>
 </g>
 <!-- capmain&#45;&gt;users_wifi -->
-<g id="edge20" class="edge">
+<g id="edge21" class="edge">
 <title>capmain&#45;&gt;users_wifi</title>
-<path fill="none" stroke="#57534e" stroke-dasharray="5,2" d="M604.77,-115.42C583.45,-108.32 564.5,-102 564.5,-102 564.5,-102 429.5,-90 429.5,-90 429.5,-90 190.5,-52 190.5,-52 190.5,-52 185.52,-50.79 177.74,-48.9"/>
-<polygon fill="#57534e" stroke="#57534e" points="178.44,-45.47 167.9,-46.51 176.79,-52.27 178.44,-45.47"/>
+<path fill="none" stroke="#57534e" stroke-dasharray="5,2" d="M616.12,-115.44C578.74,-97.34 523.06,-70.37 483.02,-50.98"/>
+<polygon fill="#57534e" stroke="#57534e" points="484.49,-47.8 473.96,-46.59 481.43,-54.1 484.49,-47.8"/>
 </g>
 <!-- capmain&#45;&gt;octoprint -->
-<g id="edge22" class="edge">
+<g id="edge23" class="edge">
 <title>capmain&#45;&gt;octoprint</title>
-<path fill="none" stroke="#57534e" stroke-dasharray="5,2" d="M722.83,-115.42C744.36,-108.32 763.5,-102 763.5,-102 763.5,-102 874.46,-71.4 954.64,-49.3"/>
-<polygon fill="#57534e" stroke="#57534e" points="956.04,-52.54 964.75,-46.51 954.17,-45.79 956.04,-52.54"/>
-<text text-anchor="middle" x="894" y="-79.1" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#57534e"> &#160;LEDCOM&#45;IoT</text>
+<path fill="none" stroke="#57534e" stroke-dasharray="5,2" d="M715.83,-115.42C737.36,-108.32 756.5,-102 756.5,-102 756.5,-102 885.5,-90 885.5,-90 885.5,-90 936.99,-68.37 979.64,-50.46"/>
+<polygon fill="#57534e" stroke="#57534e" points="981,-53.69 988.86,-46.59 978.29,-47.23 981,-53.69"/>
+<text text-anchor="middle" x="953" y="-79.1" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#57534e"> &#160;LEDCOM&#45;IoT</text>
 </g>
 <!-- iotawatt -->
-<g id="node21" class="node">
+<g id="node22" class="node">
 <title>iotawatt</title>
-<path fill="#fed7aa" stroke="#44403c" stroke-width="1.2" d="M336,-44C336,-44 219,-44 219,-44 213,-44 207,-38 207,-32 207,-32 207,-20 207,-20 207,-14 213,-8 219,-8 219,-8 336,-8 336,-8 342,-8 348,-14 348,-20 348,-20 348,-32 348,-32 348,-38 342,-44 336,-44"/>
-<text text-anchor="middle" x="277.5" y="-29" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">IotaWatt</text>
-<text text-anchor="middle" x="277.5" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">192.168.30.50 &#160;· &#160;wireless</text>
+<path fill="#fed7aa" stroke="#44403c" stroke-width="1.2" d="M682,-44C682,-44 565,-44 565,-44 559,-44 553,-38 553,-32 553,-32 553,-20 553,-20 553,-14 559,-8 565,-8 565,-8 682,-8 682,-8 688,-8 694,-14 694,-20 694,-20 694,-32 694,-32 694,-38 688,-44 682,-44"/>
+<text text-anchor="middle" x="623.5" y="-29" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">IotaWatt</text>
+<text text-anchor="middle" x="623.5" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">192.168.30.50 &#160;· &#160;wireless</text>
 </g>
 <!-- capmain&#45;&gt;iotawatt -->
-<g id="edge23" class="edge">
+<g id="edge24" class="edge">
 <title>capmain&#45;&gt;iotawatt</title>
-<path fill="none" stroke="#57534e" stroke-dasharray="5,2" d="M604.77,-115.42C583.45,-108.32 564.5,-102 564.5,-102 564.5,-102 501.5,-90 501.5,-90 501.5,-90 363.5,-52 363.5,-52 363.5,-52 356.27,-49.9 345.99,-46.91"/>
-<polygon fill="#57534e" stroke="#57534e" points="346.87,-43.52 336.29,-44.09 344.91,-50.24 346.87,-43.52"/>
+<path fill="none" stroke="#57534e" stroke-dasharray="5,2" d="M650.52,-115.44C645.27,-98.23 637.56,-73.01 631.72,-53.9"/>
+<polygon fill="#57534e" stroke="#57534e" points="635.05,-52.82 628.78,-44.27 628.35,-54.86 635.05,-52.82"/>
 </g>
 <!-- cameragarage -->
-<g id="node22" class="node">
+<g id="node23" class="node">
 <title>cameragarage</title>
-<path fill="#fed7aa" stroke="#44403c" stroke-width="1.2" d="M549,-46.5C549,-46.5 392,-46.5 392,-46.5 386,-46.5 380,-40.5 380,-34.5 380,-34.5 380,-17.5 380,-17.5 380,-11.5 386,-5.5 392,-5.5 392,-5.5 549,-5.5 549,-5.5 555,-5.5 561,-11.5 561,-17.5 561,-17.5 561,-34.5 561,-34.5 561,-40.5 555,-46.5 549,-46.5"/>
-<text text-anchor="middle" x="470.5" y="-34.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">camera&#45;garage (Reolink W320)</text>
-<text text-anchor="middle" x="470.5" y="-23.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">192.168.30.21 &#160;· &#160;wireless for now</text>
-<text text-anchor="middle" x="470.5" y="-12.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">local only, no internet</text>
+<path fill="#fed7aa" stroke="#44403c" stroke-width="1.2" d="M895,-46.5C895,-46.5 738,-46.5 738,-46.5 732,-46.5 726,-40.5 726,-34.5 726,-34.5 726,-17.5 726,-17.5 726,-11.5 732,-5.5 738,-5.5 738,-5.5 895,-5.5 895,-5.5 901,-5.5 907,-11.5 907,-17.5 907,-17.5 907,-34.5 907,-34.5 907,-40.5 901,-46.5 895,-46.5"/>
+<text text-anchor="middle" x="816.5" y="-34.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">camera&#45;garage (Reolink W320)</text>
+<text text-anchor="middle" x="816.5" y="-23.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">192.168.30.21 &#160;· &#160;wireless for now</text>
+<text text-anchor="middle" x="816.5" y="-12.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">local only, no internet</text>
 </g>
 <!-- capmain&#45;&gt;cameragarage -->
-<g id="edge24" class="edge">
+<g id="edge25" class="edge">
 <title>capmain&#45;&gt;cameragarage</title>
-<path fill="none" stroke="#57534e" stroke-dasharray="1,5" d="M604.77,-115.42C583.45,-108.32 564.5,-102 564.5,-102 564.5,-102 523.5,-90 523.5,-90 523.5,-90 508.02,-71.6 493.79,-54.68"/>
-<polygon fill="#57534e" stroke="#57534e" points="496.09,-51.99 486.98,-46.59 490.74,-56.49 496.09,-51.99"/>
-<text text-anchor="middle" x="589.5" y="-83.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#57534e"> &#160;LEDCOM&#45;IoT: no signal</text>
-<text text-anchor="middle" x="589.5" y="-74.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#57534e"> &#160;from garage; ethernet planned</text>
+<path fill="none" stroke="#57534e" stroke-dasharray="1,5" d="M685.47,-115.44C711.67,-97.76 750.4,-71.62 778.96,-52.34"/>
+<polygon fill="#57534e" stroke="#57534e" points="781.14,-55.09 787.47,-46.59 777.22,-49.29 781.14,-55.09"/>
+<text text-anchor="middle" x="811.5" y="-83.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#57534e"> &#160;LEDCOM&#45;IoT: no signal</text>
+<text text-anchor="middle" x="811.5" y="-74.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#57534e"> &#160;from garage; ethernet planned</text>
 </g>
 <!-- kidslight -->
-<g id="node23" class="node">
+<g id="node24" class="node">
 <title>kidslight</title>
-<path fill="#fed7aa" stroke="#44403c" stroke-width="1.2" d="M722,-44C722,-44 605,-44 605,-44 599,-44 593,-38 593,-32 593,-32 593,-20 593,-20 593,-14 599,-8 605,-8 605,-8 722,-8 722,-8 728,-8 734,-14 734,-20 734,-20 734,-32 734,-32 734,-38 728,-44 722,-44"/>
-<text text-anchor="middle" x="663.5" y="-29" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">Kids light (Tasmota)</text>
-<text text-anchor="middle" x="663.5" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">192.168.30.61 &#160;· &#160;wireless</text>
+<path fill="#fed7aa" stroke="#44403c" stroke-width="1.2" d="M129,-44C129,-44 12,-44 12,-44 6,-44 0,-38 0,-32 0,-32 0,-20 0,-20 0,-14 6,-8 12,-8 12,-8 129,-8 129,-8 135,-8 141,-14 141,-20 141,-20 141,-32 141,-32 141,-38 135,-44 129,-44"/>
+<text text-anchor="middle" x="70.5" y="-29" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">Kids light (Tasmota)</text>
+<text text-anchor="middle" x="70.5" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">192.168.30.61 &#160;· &#160;wireless</text>
 </g>
 <!-- capmain&#45;&gt;kidslight -->
-<g id="edge25" class="edge">
+<g id="edge26" class="edge">
 <title>capmain&#45;&gt;kidslight</title>
-<path fill="none" stroke="#57534e" stroke-dasharray="5,2" d="M663.5,-115.44C663.5,-98.39 663.5,-73.48 663.5,-54.43"/>
-<polygon fill="#57534e" stroke="#57534e" points="667,-54.27 663.5,-44.27 660,-54.27 667,-54.27"/>
+<path fill="none" stroke="#57534e" stroke-dasharray="5,2" d="M597.77,-115.42C576.45,-108.32 557.5,-102 557.5,-102 557.5,-102 415.5,-90 415.5,-90 415.5,-90 156.5,-52 156.5,-52 156.5,-52 149.27,-49.9 138.99,-46.91"/>
+<polygon fill="#57534e" stroke="#57534e" points="139.87,-43.52 129.29,-44.09 137.91,-50.24 139.87,-43.52"/>
 </g>
 <!-- fan -->
-<g id="node24" class="node">
+<g id="node25" class="node">
 <title>fan</title>
-<path fill="#fed7aa" stroke="#44403c" stroke-width="1.2" d="M895,-46.5C895,-46.5 778,-46.5 778,-46.5 772,-46.5 766,-40.5 766,-34.5 766,-34.5 766,-17.5 766,-17.5 766,-11.5 772,-5.5 778,-5.5 778,-5.5 895,-5.5 895,-5.5 901,-5.5 907,-11.5 907,-17.5 907,-17.5 907,-34.5 907,-34.5 907,-40.5 901,-46.5 895,-46.5"/>
-<text text-anchor="middle" x="836.5" y="-34.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">Hombli ceiling fan</text>
-<text text-anchor="middle" x="836.5" y="-23.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">192.168.30.63 &#160;· &#160;wireless</text>
-<text text-anchor="middle" x="836.5" y="-12.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">DNS dropped by design</text>
+<path fill="#fed7aa" stroke="#44403c" stroke-width="1.2" d="M302,-46.5C302,-46.5 185,-46.5 185,-46.5 179,-46.5 173,-40.5 173,-34.5 173,-34.5 173,-17.5 173,-17.5 173,-11.5 179,-5.5 185,-5.5 185,-5.5 302,-5.5 302,-5.5 308,-5.5 314,-11.5 314,-17.5 314,-17.5 314,-34.5 314,-34.5 314,-40.5 308,-46.5 302,-46.5"/>
+<text text-anchor="middle" x="243.5" y="-34.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">Hombli ceiling fan</text>
+<text text-anchor="middle" x="243.5" y="-23.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">192.168.30.63 &#160;· &#160;wireless</text>
+<text text-anchor="middle" x="243.5" y="-12.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">DNS dropped by design</text>
 </g>
 <!-- capmain&#45;&gt;fan -->
-<g id="edge26" class="edge">
+<g id="edge27" class="edge">
 <title>capmain&#45;&gt;fan</title>
-<path fill="none" stroke="#57534e" stroke-dasharray="5,2" d="M694.83,-115.44C723.28,-97.68 765.39,-71.39 796.31,-52.09"/>
-<polygon fill="#57534e" stroke="#57534e" points="798.48,-54.86 805.11,-46.59 794.78,-48.92 798.48,-54.86"/>
+<path fill="none" stroke="#57534e" stroke-dasharray="5,2" d="M597.77,-115.42C576.45,-108.32 557.5,-102 557.5,-102 557.5,-102 329.5,-52 329.5,-52 329.5,-52 326.15,-51.03 320.77,-49.46"/>
+<polygon fill="#57534e" stroke="#57534e" points="321.42,-46.01 310.84,-46.58 319.46,-52.73 321.42,-46.01"/>
 </g>
 <!-- apmain&#45;&gt;users_wifi -->
-<g id="edge21" class="edge">
+<g id="edge22" class="edge">
 <title>apmain&#45;&gt;users_wifi</title>
-<path fill="none" stroke="#57534e" stroke-dasharray="5,2" d="M332.73,-115.98C263.13,-103.7 185.5,-90 185.5,-90 185.5,-90 153.94,-69.71 126.64,-52.16"/>
-<polygon fill="#57534e" stroke="#57534e" points="128.28,-49.05 117.97,-46.59 124.49,-54.94 128.28,-49.05"/>
+<path fill="none" stroke="#57534e" stroke-dasharray="5,2" d="M433.5,-109.95C433.5,-94.11 433.5,-73.54 433.5,-56.85"/>
+<polygon fill="#57534e" stroke="#57534e" points="437,-56.53 433.5,-46.53 430,-56.53 437,-56.53"/>
 </g>
 <!-- sxt -->
 <g id="node10" class="node">
 <title>sxt</title>
-<path fill="#f5f5f4" stroke="#44403c" stroke-width="1.2" stroke-dasharray="5,2" d="M937.5,-156.5C937.5,-156.5 791.5,-156.5 791.5,-156.5 785.5,-156.5 779.5,-150.5 779.5,-144.5 779.5,-144.5 779.5,-127.5 779.5,-127.5 779.5,-121.5 785.5,-115.5 791.5,-115.5 791.5,-115.5 937.5,-115.5 937.5,-115.5 943.5,-115.5 949.5,-121.5 949.5,-127.5 949.5,-127.5 949.5,-144.5 949.5,-144.5 949.5,-150.5 943.5,-156.5 937.5,-156.5"/>
-<text text-anchor="middle" x="864.5" y="-144.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">SXTsq Lite2 (garden AP)</text>
-<text text-anchor="middle" x="864.5" y="-133.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">planned, not built, no name yet</text>
-<text text-anchor="middle" x="864.5" y="-122.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">2.4 GHz, directional</text>
+<path fill="#f5f5f4" stroke="#44403c" stroke-width="1.2" stroke-dasharray="5,2" d="M930.5,-156.5C930.5,-156.5 784.5,-156.5 784.5,-156.5 778.5,-156.5 772.5,-150.5 772.5,-144.5 772.5,-144.5 772.5,-127.5 772.5,-127.5 772.5,-121.5 778.5,-115.5 784.5,-115.5 784.5,-115.5 930.5,-115.5 930.5,-115.5 936.5,-115.5 942.5,-121.5 942.5,-127.5 942.5,-127.5 942.5,-144.5 942.5,-144.5 942.5,-150.5 936.5,-156.5 930.5,-156.5"/>
+<text text-anchor="middle" x="857.5" y="-144.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">SXTsq Lite2 (garden AP)</text>
+<text text-anchor="middle" x="857.5" y="-133.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">planned, not built, no name yet</text>
+<text text-anchor="middle" x="857.5" y="-122.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#1c1917">2.4 GHz, directional</text>
 </g>
 <!-- inj&#45;&gt;sxt -->
 <g id="edge13" class="edge">
 <title>inj&#45;&gt;sxt</title>
-<path fill="none" stroke="#57534e" stroke-dasharray="1,5" d="M1547.39,-238.6C1439.51,-222.64 1286.5,-200 1286.5,-200 1286.5,-200 1084.03,-169.77 959.58,-151.19"/>
-<polygon fill="#57534e" stroke="#57534e" points="960.05,-147.73 949.64,-149.71 959.02,-154.65 960.05,-147.73"/>
-<text text-anchor="middle" x="1420.5" y="-210.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#57534e"> &#160;passive PoE</text>
+<path fill="none" stroke="#57534e" stroke-dasharray="1,5" d="M1271.12,-236.99C1185.79,-216.36 1041.79,-181.55 948.21,-158.93"/>
+<polygon fill="#57534e" stroke="#57534e" points="949.01,-155.52 938.47,-156.57 947.36,-162.32 949.01,-155.52"/>
+<text text-anchor="middle" x="1211.5" y="-210.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#57534e"> &#160;passive PoE</text>
 </g>
 </g>
 </svg>

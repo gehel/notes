@@ -62,6 +62,7 @@ digraph home {
   // ------------------------------------------------------- vlan-services (20)
   pihole  [label="Pi-hole\n192.168.20.40  ·  wired\nDNS for the whole LAN" fillcolor="#ede9fe"];
   ha      [label="Home Assistant\n192.168.20.60  ·  wired\nAPI user 'homeassistant'" fillcolor="#ede9fe"];
+  signaire [label="signaire (Raspberry Pi)\n192.168.20.70  ·  wired, temporary\nCaddy :8443 -> Signaire, WAN 8443 + 80" fillcolor="#ede9fe"];
 
   // ------------------------------------------------------------- vlan-iot (30)
   octoprint [label="OctoPrint\n192.168.30.80 wired  ·  .81 wifi\nnamed internet exception (updates)" fillcolor="#fed7aa"];
@@ -93,6 +94,7 @@ digraph home {
 
   swmain -> pihole    [label="  ether23, VLAN 20\n  verified", style=solid];
   swmain -> ha        [label="  ether21, VLAN 20\n  verified", style=solid];
+  swmain -> signaire  [label="  ether3, VLAN 20\n  verified", style=solid];
   swmain -> octoprint [label="  ether24, VLAN 30\n  verified", style=solid];
 
   { capmain; apmain; } -> users_wifi [style=dashed];
@@ -104,6 +106,6 @@ digraph home {
 
   { rank=same; router; rb2011; }
   { rank=same; desktop; printer; tv; amp; nintendo; users_wifi; }
-  { rank=same; pihole; ha; }
+  { rank=same; pihole; ha; signaire; }
   { rank=same; octoprint; iotawatt; kidslight; fan; cameragarage; }
 }

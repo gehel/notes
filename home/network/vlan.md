@@ -69,7 +69,7 @@ commands.
 
 ```
 vlan 10  vlan-users     192.168.10.0/24   desktop, laptops, phones, TV, amp, console, printer
-vlan 20  vlan-services  192.168.20.0/24   Home Assistant, Pi-hole
+vlan 20  vlan-services  192.168.20.0/24   Home Assistant, Pi-hole, signaire
 vlan 30  vlan-iot       192.168.30.0/24   Tasmota x2, ESPHome, Hombli fan, OctoPrint, ...
 ```
 
@@ -135,10 +135,11 @@ Host numbers are preserved across the renumber (`.40` stays `.40` on every VLAN)
 
 ### services — VLAN 20, 192.168.20.0/24
 
-| Device | Address | Attachment |
-|---|---|---|
-| Pi-hole | `.20.40` | switch-main `ether23` |
-| Home Assistant | `.20.60` | switch-main `ether21` |
+| Device | Address | Attachment | Notes |
+|---|---|---|---|
+| Pi-hole | `.20.40` | switch-main `ether23` | |
+| Home Assistant | `.20.60` | switch-main `ether21` | |
+| signaire (Raspberry Pi, `B8:27:EB:94:F6:12`) | `.20.70` | switch-main `ether3` | added 2026-12-08, temporary; wifi off (`disable-wifi`). Signaire web app behind Caddy: `https://signaire.ledcom.fr:8443` from `users` and the internet, WAN 80 for Let's Encrypt HTTP-01. Not in HA's path. See `changelog.md` |
 
 ### iot — VLAN 30, 192.168.30.0/24
 
@@ -250,6 +251,7 @@ Port names went back to the defaults on 2026-10-20 (they were `ether1-gateway`,
 | Port | Role | PVID | Tagged |
 |---|---|---|---|
 | `ether1` | trunk to router `ether2` (until 2026-10-20 the trunk to mikrotik1) | 10 | 20, 30 |
+| `ether3` | signaire Raspberry Pi (since 2026-12-08) | 20 | — |
 | `ether12` | trunk to switch-livingroom `ether1`. Link only while the TV's power strip is on; 1G since the cables were replaced (2026-10-20) | 10 | 20, 30 |
 | `ether16` | trunk to switch-office `ether1` | 10 | 20, 30 |
 | `ether21` | Home Assistant | 20 | — |
