@@ -357,11 +357,6 @@ class Document:
         return out
 
     def save(self, path):
-        total = len(self.pages)
-        for number, page in enumerate(self.pages, 1):
-            footer = f"{self.title} · page {number} / {total}"
-            x = (PAGE_WIDTH - text_width(footer, REGULAR, 9)) / 2
-            page.append(b"0 g BT /F1 9 Tf %.2f 24 Td %s Tj ET" % (x, pdf_string(footer)))
         Path(path).write_bytes(pdf_bytes(self.pages, self.title))
 
 
