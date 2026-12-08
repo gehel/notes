@@ -5576,3 +5576,10 @@ Then from the desktop: `curl -sI http://signaire.ledcom.fr/` -> `302`,
 Docs: `vlan.md` (services inventory, switch-main port plan, target design), `README.md`
 (switch-main row, open item, the NAT lesson) and both diagrams updated. `firewall.md` waits for
 the checks from a non-`mgmt` `users` client and from the internet on 8443.
+
+**HSTS strip applied, not yet verified; 8443 from the internet verified** (Guillaume,
+2026-12-08 ~17:29). The `sed` + `caddy fmt` + `validate` + `reload` ran, config valid. A valid
+config does not prove the `sed` matched (it is silent when it does not): to check with
+`curl -sI` (no `strict-transport-security`) or `grep -A3 reverse_proxy /etc/caddy/Caddyfile`.
+`https://signaire.ledcom.fr:8443` works from the phone on mobile data, so WAN 8443 -> Caddy is
+verified.
