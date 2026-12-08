@@ -1,0 +1,14 @@
+{
+  "title": "All-in mix",
+  "group": "All-in mix",
+  "menu": 5,
+  "duration_minutes": [150, 150],
+  "crusts": ["légère", "moyenne", "noire"],
+  "timer": false,
+  "sizes": ["unique"],
+  "ingredients": [
+    {"name": "Farine de panification", "article": "Farine de panification", "where": "moule", "quantities": {"unique": {"amount": 500, "unit": "g"}}, "note": "Mix de pain pour pain blanc uniquement. Suivez les recettes figurant sur l'emballage du mix pour pain."},
+    {"name": "Eau", "article": "Eau", "where": "moule", "quantities": {"unique": {"amount": 300, "unit": "mL"}}, "note": "Il faut ajouter les informations figurant sur le paquet."}
+  ],
+  "category": "Accompagnement féculent"
+}

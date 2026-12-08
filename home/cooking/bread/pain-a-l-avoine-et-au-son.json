@@ -1,0 +1,20 @@
+{
+  "title": "Pain à l'avoine et au son",
+  "group": "Pain complet",
+  "menu": 7,
+  "duration_minutes": [300, 300],
+  "crusts": [],
+  "timer": true,
+  "sizes": ["L"],
+  "ingredients": [
+    {"name": "Levure sèche", "article": "Levure sèche", "where": "doseur", "quantities": {"L": {"amount": 1, "unit": "c. à c."}}},
+    {"name": "Farine blanche (type T55)", "article": "Farine", "where": "moule", "quantities": {"L": {"amount": 400, "unit": "g"}}},
+    {"name": "Son", "article": "Son de blé", "where": "moule", "quantities": {"L": {"amount": 50, "unit": "g"}}},
+    {"name": "Porridge d'avoine", "article": "Flocons d'avoine", "where": "moule", "quantities": {"L": {"amount": 50, "unit": "g"}}},
+    {"name": "Huile", "article": "Huile", "where": "moule", "quantities": {"L": {"amount": 2, "unit": "c. à s."}}},
+    {"name": "Sucre", "article": "Sucre", "where": "moule", "quantities": {"L": {"amount": 1.5, "unit": "c. à c."}}},
+    {"name": "Sel", "article": "Sel", "where": "moule", "quantities": {"L": {"amount": 1.25, "unit": "c. à c."}}},
+    {"name": "Eau", "article": "Eau", "where": "moule", "quantities": {"L": {"amount": 350, "unit": "mL"}}}
+  ],
+  "category": "Accompagnement féculent"
+}

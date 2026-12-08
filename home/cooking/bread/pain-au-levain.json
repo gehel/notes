@@ -1,0 +1,19 @@
+{
+  "title": "Pain au levain",
+  "group": "Pain au levain",
+  "menu": 13,
+  "duration_minutes": [300, 300],
+  "crusts": [],
+  "timer": true,
+  "sizes": ["unique"],
+  "steps_before": ["Préparez le levain la veille avec le menu 23 (24 h)."],
+  "ingredients": [
+    {"name": "Levure sèche", "article": "Levure sèche", "where": "doseur", "quantities": {"unique": {"amount": 0.75, "unit": "c. à c."}}},
+    {"name": "Levain", "article": "Levain", "where": "moule", "quantities": {"unique": {"amount": 1, "unit": "tasse"}}},
+    {"name": "Farine blanche (type T55)", "article": "Farine", "where": "moule", "quantities": {"unique": {"amount": 400, "unit": "g"}}},
+    {"name": "Sel", "article": "Sel", "where": "moule", "quantities": {"unique": {"amount": 1, "unit": "c. à c."}}},
+    {"name": "Eau", "article": "Eau", "where": "moule", "quantities": {"unique": {"amount": 150, "unit": "mL"}}}
+  ],
+  "notes": ["La recette du levain (menu 23) est à la p. FR23 du mode d'emploi, qui n'est pas dans ce scan."],
+  "category": "Accompagnement féculent"
+}

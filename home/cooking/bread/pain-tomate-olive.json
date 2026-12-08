@@ -1,0 +1,21 @@
+{
+  "title": "Tomate farcie, olive et jus de tomate",
+  "group": "Pain blanc avec ingrédients spéciaux",
+  "menu": 4,
+  "duration_minutes": [240, 245],
+  "crusts": ["légère", "moyenne", "noire"],
+  "timer": true,
+  "sizes": ["M", "L", "XL"],
+  "ingredients": [
+    {"name": "Levure sèche", "article": "Levure sèche", "where": "doseur", "quantities": {"M": {"amount": 1, "unit": "c. à c."}, "L": {"amount": 1, "unit": "c. à c."}, "XL": {"amount": 1.25, "unit": "c. à c."}}},
+    {"name": "Farine blanche (type T55)", "article": "Farine", "where": "moule", "quantities": {"M": {"amount": 400, "unit": "g"}, "L": {"amount": 500, "unit": "g"}, "XL": {"amount": 580, "unit": "g"}}},
+    {"name": "Beurre", "article": "Beurre", "where": "moule", "quantities": {"M": {"amount": 20, "unit": "g"}, "L": {"amount": 30, "unit": "g"}, "XL": {"amount": 40, "unit": "g"}}},
+    {"name": "Sucre", "article": "Sucre", "where": "moule", "quantities": {"M": {"amount": 1, "unit": "c. à s."}, "L": {"amount": 1.5, "unit": "c. à s."}, "XL": {"amount": 2, "unit": "c. à s."}}},
+    {"name": "Sel", "article": "Sel", "where": "moule", "quantities": {"M": {"amount": 1.5, "unit": "c. à c."}, "L": {"amount": 1.5, "unit": "c. à c."}, "XL": {"amount": 2, "unit": "c. à c."}}},
+    {"name": "Eau", "article": "Eau", "where": "moule", "quantities": {"M": {"amount": 140, "unit": "mL"}, "L": {"amount": 175, "unit": "mL"}, "XL": {"amount": 200, "unit": "mL"}}},
+    {"name": "Jus de tomates", "article": "Jus de tomate", "where": "moule", "quantities": {"M": {"amount": 140, "unit": "mL"}, "L": {"amount": 175, "unit": "mL"}, "XL": {"amount": 200, "unit": "mL"}}},
+    {"name": "Olives", "article": "Olive", "where": "distributeur", "quantities": {"M": {"amount": 70, "unit": "g"}, "L": {"amount": 85, "unit": "g"}, "XL": {"amount": 100, "unit": "g"}}},
+    {"name": "Tomates séchées au soleil dans l'huile, hachées", "article": "Tomates séchées au soleil", "where": "bip", "quantities": {"M": {"amount": 30, "unit": "g"}, "L": {"amount": 40, "unit": "g"}, "XL": {"amount": 50, "unit": "g"}}}
+  ],
+  "category": "Accompagnement féculent"
+}

@@ -15,9 +15,12 @@ sync-catalog applies mealie-catalog.json: it renames foods, adds aliases
 to foods, and creates the missing foods and units. Run it first, and
 again after each change to that file.
 
-sync-recipes pushes recipes/*.md to Mealie. Each ingredient must resolve
+sync-recipes pushes recipes/*.md and bread/*.json to Mealie. A bread
+recipe goes in size L (BREAD_SIZE), or in its only size; the note
+"Toutes les tailles" gives the others. Each ingredient must resolve
 to a Mealie food: its "Article" must equal the name, the plural or an
-alias of a food (case is ignored, accents are not). The script never
+alias of a food (case is ignored, accents are not), and its unit must
+be a Mealie unit. The script never
 writes an ingredient as free text: a recipe with an unknown Article is
 skipped. Add the Article to mealie-catalog.json, as an alias of an
 existing food or as a new food, then run sync-catalog. The quantity
@@ -63,10 +66,15 @@ import urllib.request
 import uuid
 from pathlib import Path
 
+import bread
 from kitchenowl import PANTRY, bullets, plain, sections, SOURCE_PREFIX
 
 COOKING = Path(__file__).resolve().parent.parent
 RECIPES = COOKING / "recipes"
+BREAD = COOKING / "bread"
+BREAD_PREFIX = "notes-home:home/cooking/bread/"
+SOURCE_PREFIXES = (SOURCE_PREFIX, BREAD_PREFIX)
+BREAD_SIZE = "L"
 PLANNING = COOKING / "planning.md"
 CATALOG = COOKING / "mealie-catalog.json"
 SNAPSHOT = COOKING / "mealie"
@@ -368,6 +376,82 @@ def parse_recipe(path, cat):
     return recipe, unknown
 
 
+def bread_size(recipe):
+    """The size of a bread recipe that goes to Mealie."""
+    return BREAD_SIZE if BREAD_SIZE in recipe["sizes"] else recipe["sizes"][0]
+
+
+def parse_bread(path, cat):
+    """Read a bread/*.json recipe. Return (recipe fields, unknown Articles and units)."""
+    recipe = bread.load(path)
+    size = bread_size(recipe)
+    ingredients, unknown = [], []
+    for item in recipe["ingredients"]:
+        food = cat.food.get(item["article"].casefold())
+        if not food:
+            unknown.append(item["article"])
+        quantity = item["quantities"][size]
+        unit = cat.unit.get(quantity["unit"].casefold()) if quantity["unit"] else None
+        if quantity["unit"] and not unit:
+            unknown.append(f"unit '{quantity['unit']}'")
+        if not food or (quantity["unit"] and not unit):
+            continue
+        food_names = {food["name"].casefold(), (food.get("pluralName") or "").casefold()}
+        details = [] if item["name"].casefold() in food_names else [item["name"]]
+        ingredients.append({
+            "article": item["article"],
+            "optional": False,
+            "quantity": float(quantity["amount"]),
+            "unit": ref(unit),
+            "food": ref(food),
+            "note": "; ".join(details + ([item["note"]] if item.get("note") else [])),
+            "originalText": f"{item['name']} : {bread.format_quantity(quantity)}",
+            "title": None,
+            "display": "",
+            "referenceId": str(uuid.uuid4()),
+        })
+    several_sizes = len(recipe["sizes"]) > 1
+    header = [f"Recette du mode d'emploi de la machine à pain. {bread.summary_line(recipe)}.",
+              "Assiette du soir de Guillaume : non — féculent."]
+    if several_sizes:
+        header.append(f"Quantités pour la taille {size}. Toutes les tailles sont dans les notes.")
+    notes = []
+    if several_sizes:
+        rows = [f"- {i['name']} : " + ", ".join(f"{s} {bread.format_quantity(i['quantities'][s])}"
+                                                for s in recipe["sizes"])
+                for i in recipe["ingredients"]]
+        notes.append({"title": "Toutes les tailles", "text": "\n".join(rows)})
+    if recipe.get("notes"):
+        notes.append({"title": "Notes", "text": "\n".join("- " + n for n in recipe["notes"])})
+    loaf = "1 pain" + (f" (taille {size})" if several_sizes else "")
+    meta = {"Rendement": loaf,
+            "Temps": f"total {bread.format_minutes(recipe['duration_minutes'][1])}",
+            "Catégorie": recipe["category"],
+            "Ustensiles": "Machine à pain"}
+    fields = {
+        "name": recipe["title"],
+        "description": "\n".join("- " + h for h in header),
+        "orgURL": BREAD_PREFIX + path.name,
+        "recipeIngredient": ingredients,
+        "recipeInstructions": [{"id": str(uuid.uuid4()), "title": "", "summary": "",
+                                "text": s, "ingredientReferences": []}
+                               for s in bread.steps(recipe, size)],
+        "notes": notes,
+        **parse_meta(meta, path.name),
+    }
+    return fields, unknown
+
+
+def parse_file(path, cat):
+    """Read a recipes/*.md or a bread/*.json recipe."""
+    return (parse_bread if path.suffix == ".json" else parse_recipe)(path, cat)
+
+
+def source_path(name):
+    """The recipe file of a Mealie source name: recipes/x.md or bread/x.json."""
+    return (BREAD if name.endswith(".json") else RECIPES) / name
+
+
 META_BULLET = re.compile(
     r"^\*\*(Portions|Rendement|Temps|Catégorie|Tags|Ustensiles) :\*\*\s*(.*)$", re.DOTALL)
 TIME_PART = re.compile(r"^(préparation|cuisson|total)\s+(.+)$")
@@ -468,8 +552,14 @@ def to_api(ingredient):
 
 
 def managed(summaries):
-    return {r["orgURL"][len(SOURCE_PREFIX):]: r for r in summaries
-            if (r.get("orgURL") or "").startswith(SOURCE_PREFIX)}
+    """Map each recipe file name to the Mealie recipe made from it."""
+    by_file = {}
+    for summary in summaries:
+        url = summary.get("orgURL") or ""
+        for prefix in SOURCE_PREFIXES:
+            if url.startswith(prefix):
+                by_file[url[len(prefix):]] = summary
+    return by_file
 
 
 def describe(i):
@@ -485,13 +575,14 @@ def cmd_sync_recipes(api, args):
     summaries = api.all("/recipes")
     by_file = managed(summaries)
     by_name = {r["name"].casefold(): r for r in summaries}
-    paths = [Path(p).resolve() for p in args.recipes] or sorted(RECIPES.glob("*.md"))
+    paths = ([Path(p).resolve() for p in args.recipes]
+             or sorted(RECIPES.glob("*.md")) + sorted(BREAD.glob("*.json")))
     skipped = {}
     for path in paths:
-        recipe, unknown = parse_recipe(path, cat)
+        recipe, unknown = parse_file(path, cat)
         if unknown:
             skipped[path.name] = unknown
-            print(f"SKIP   {path.name}: no Mealie food for {', '.join(unknown)}")
+            print(f"SKIP   {path.name}: not in Mealie: {', '.join(unknown)}")
             continue
         target = by_file.get(path.name)
         if not target and recipe["name"].casefold() in by_name:
@@ -671,7 +762,7 @@ def cmd_shop(api, args):
         recipe = find(name)
         if not recipe:
             sys.exit(f"{name} is not in Mealie yet. Run sync-recipes first.")
-        parsed, unknown = parse_recipe(RECIPES / name, cat)
+        parsed, unknown = parse_file(source_path(name), cat)
         if unknown:
             sys.exit(f"{name}: no Mealie food for {', '.join(unknown)}.")
         keep = [i for i in parsed["recipeIngredient"]
@@ -706,7 +797,7 @@ def cmd_pull(api, args):
             json.dumps(value, ensure_ascii=False, indent=2) + "\n")
     print(f"Recipes ({len(data['recipes'])}):")
     for r in sorted(data["recipes"], key=lambda r: r["name"]):
-        mark = " [notes-home]" if (r.get("orgURL") or "").startswith(SOURCE_PREFIX) else ""
+        mark = " [notes-home]" if (r.get("orgURL") or "").startswith(SOURCE_PREFIXES) else ""
         print(f"  {r['slug']}{mark}")
     print("Meal plan (-14..+30 days):")
     for e in sorted(data["mealplans"], key=lambda e: (e["date"], e["entryType"])):

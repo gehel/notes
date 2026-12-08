@@ -1,0 +1,24 @@
+{
+  "title": "Pain aux 5 graines",
+  "group": "Basique raisins secs",
+  "menu": 3,
+  "duration_minutes": [240, 240],
+  "crusts": ["légère", "moyenne"],
+  "timer": true,
+  "sizes": ["M", "L", "XL"],
+  "ingredients": [
+    {"name": "Levure sèche", "article": "Levure sèche", "where": "doseur", "quantities": {"M": {"amount": 1, "unit": "c. à c."}, "L": {"amount": 1, "unit": "c. à c."}, "XL": {"amount": 1.25, "unit": "c. à c."}}},
+    {"name": "Farine blanche (type T55)", "article": "Farine", "where": "moule", "quantities": {"M": {"amount": 400, "unit": "g"}, "L": {"amount": 475, "unit": "g"}, "XL": {"amount": 550, "unit": "g"}}},
+    {"name": "Beurre", "article": "Beurre", "where": "moule", "quantities": {"M": {"amount": 20, "unit": "g"}, "L": {"amount": 30, "unit": "g"}, "XL": {"amount": 40, "unit": "g"}}},
+    {"name": "Sucre", "article": "Sucre", "where": "moule", "quantities": {"M": {"amount": 1, "unit": "c. à s."}, "L": {"amount": 1.5, "unit": "c. à s."}, "XL": {"amount": 2, "unit": "c. à s."}}},
+    {"name": "Sel", "article": "Sel", "where": "moule", "quantities": {"M": {"amount": 1, "unit": "c. à c."}, "L": {"amount": 1.5, "unit": "c. à c."}, "XL": {"amount": 2, "unit": "c. à c."}}},
+    {"name": "Graines de sésame", "article": "Graines de sésame", "where": "moule", "quantities": {"M": {"amount": 1, "unit": "c. à s."}, "L": {"amount": 1.5, "unit": "c. à s."}, "XL": {"amount": 2, "unit": "c. à s."}}},
+    {"name": "Graine de pavot", "article": "Graines de pavot", "where": "moule", "quantities": {"M": {"amount": 1, "unit": "c. à s."}, "L": {"amount": 1.5, "unit": "c. à s."}, "XL": {"amount": 2, "unit": "c. à s."}}},
+    {"name": "Eau", "article": "Eau", "where": "moule", "quantities": {"M": {"amount": 280, "unit": "mL"}, "L": {"amount": 330, "unit": "mL"}, "XL": {"amount": 380, "unit": "mL"}}},
+    {"name": "Graines de lin", "article": "Graines de lin", "where": "distributeur", "quantities": {"M": {"amount": 1, "unit": "c. à s."}, "L": {"amount": 1.5, "unit": "c. à s."}, "XL": {"amount": 2, "unit": "c. à s."}}},
+    {"name": "Graines de citrouille", "article": "Graines de courge", "where": "distributeur", "quantities": {"M": {"amount": 1, "unit": "c. à s."}, "L": {"amount": 1.5, "unit": "c. à s."}, "XL": {"amount": 2, "unit": "c. à s."}}},
+    {"name": "Graines de tournesol", "article": "Graines de tournesol", "where": "distributeur", "quantities": {"M": {"amount": 1, "unit": "c. à s."}, "L": {"amount": 1.5, "unit": "c. à s."}, "XL": {"amount": 2, "unit": "c. à s."}}}
+  ],
+  "notes": ["Le mode d'emploi l'appelle « 5 Pain aux graines »."],
+  "category": "Accompagnement féculent"
+}

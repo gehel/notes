@@ -82,6 +82,17 @@ constraint yet.
   Mealie's meal plan keeps lunch/dinner and each line's text. The token is `MEALIE_TOKEN`,
   from the keyring entry `service nono username mealie_token`. The script's header holds the
   details.
+- `bread/` — the 25 bread-machine recipes of the machine's manual (scanned 2026-12-08), one
+  JSON file each, in French as printed: menu number, program duration, crusts, delayed start,
+  and each ingredient with its Mealie `article`, where it goes in the machine (yeast
+  dispenser, bread pan, raisin/nut dispenser, by hand at the beep) and its quantity for each
+  loaf size (M, L, XL, or one size). The format is described in `scripts/bread.py`. These are
+  the manual's recipes, not Guillaume's: his own bread is [`recipes/pain.md`](recipes/pain.md).
+- `scripts/bread.py pdf` — prints `bread/*.json` to `bread/recettes-pain.pdf` (gitignored):
+  every size of each recipe, and the steps made from where each ingredient goes. Standard
+  library only, no PDF package needed. `mealie.py sync-recipes` pushes the same files to
+  Mealie (size L, or the only size; the other sizes go in a note). Their source marker is
+  `notes-home:home/cooking/bread/<file>.json`.
 - [`mealie-catalog.json`](mealie-catalog.json) — how recipe `Article` names map to Mealie
   foods and units: aliases of existing foods, foods and units to create, renames of the seed
   data's English names. **Every ingredient must be a real Mealie food, never free text**

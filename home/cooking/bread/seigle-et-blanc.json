@@ -1,0 +1,20 @@
+{
+  "title": "Seigle et blanc",
+  "group": "Seigle",
+  "menu": 12,
+  "duration_minutes": [210, 210],
+  "crusts": [],
+  "timer": true,
+  "sizes": ["unique"],
+  "ingredients": [
+    {"name": "Levure sèche", "article": "Levure sèche", "where": "doseur", "quantities": {"unique": {"amount": 2, "unit": "c. à c."}}},
+    {"name": "Farine de seigle", "article": "Farine de seigle", "where": "moule", "quantities": {"unique": {"amount": 250, "unit": "g"}}},
+    {"name": "Farine blanche (type T55)", "article": "Farine", "where": "moule", "quantities": {"unique": {"amount": 250, "unit": "g"}}},
+    {"name": "Huile", "article": "Huile", "where": "moule", "quantities": {"unique": {"amount": 2, "unit": "c. à s."}}},
+    {"name": "Sucre", "article": "Sucre", "where": "moule", "quantities": {"unique": {"amount": 2, "unit": "c. à c."}}},
+    {"name": "Sel", "article": "Sel", "where": "moule", "quantities": {"unique": {"amount": 2, "unit": "c. à c."}}},
+    {"name": "Eau", "article": "Eau", "where": "moule", "quantities": {"unique": {"amount": 360, "unit": "mL"}}}
+  ],
+  "notes": ["Utilisez la lame de pétrissage pour le menu seigle."],
+  "category": "Accompagnement féculent"
+}

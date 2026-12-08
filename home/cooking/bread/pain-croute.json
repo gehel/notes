@@ -1,0 +1,16 @@
+{
+  "title": "Pain croûté",
+  "group": "Pain croûté",
+  "menu": 11,
+  "duration_minutes": [340, 340],
+  "crusts": [],
+  "timer": true,
+  "sizes": ["unique"],
+  "ingredients": [
+    {"name": "Levure sèche", "article": "Levure sèche", "where": "doseur", "quantities": {"unique": {"amount": 1, "unit": "c. à c."}}},
+    {"name": "Farine blanche (type T55)", "article": "Farine", "where": "moule", "quantities": {"unique": {"amount": 400, "unit": "g"}}},
+    {"name": "Sel", "article": "Sel", "where": "moule", "quantities": {"unique": {"amount": 1.5, "unit": "c. à c."}}},
+    {"name": "Eau", "article": "Eau", "where": "moule", "quantities": {"unique": {"amount": 290, "unit": "mL"}}}
+  ],
+  "category": "Accompagnement féculent"
+}

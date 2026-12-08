@@ -5,13 +5,14 @@
     "canned tomato": {"name": "tomates en conserve", "pluralName": null},
     "polente": {"name": "polenta"}
   },
-  "aliases": {"Betterave rouge": "betterave", "Cèleri-rave": "céleri-rave", "Épinards": "épinard", "Filet de poulet": "poitrine de poulet", "Filet mignon de porc": "filet de porc", "Gingembre": "racine de gingembre", "Halloumi": "fromage halloumi", "Huile": "huile végétale", "Laurier": "feuille de laurier", "Poulet": "poulet entier", "Sésame": "graine de sésame", "Tomates en morceaux": "tomates en conserve", "Yaourt nature": "yaourt"},
+  "aliases": {"Betterave rouge": "betterave", "Cèleri-rave": "céleri-rave", "Épinards": "épinard", "Farine de blé complète": "farine de blé entier", "Filet de poulet": "poitrine de poulet", "Filet mignon de porc": "filet de porc", "Gingembre": "racine de gingembre", "Halloumi": "fromage halloumi", "Huile": "huile végétale", "Laurier": "feuille de laurier", "Poulet": "poulet entier", "Sésame": "graine de sésame", "Tomates en morceaux": "tomates en conserve", "Yaourt nature": "yaourt"},
   "foods": [
     {"name": "amandes effilées", "label": "Baking"},
     {"name": "amidon de maïs", "label": "Baking"},
     {"name": "bouillon de bœuf", "label": "Condiments"},
     {"name": "bouillon de légumes", "label": "Condiments"},
     {"name": "bœuf à braiser", "label": "Viande"},
+    {"name": "cassis", "label": "Fruits & Légumes"},
     {"name": "cabillaud", "label": "Produits de la mer"},
     {"name": "champignon", "pluralName": "champignons", "label": "Fruits & Légumes"},
     {"name": "courge", "pluralName": "courges", "label": "Fruits & Légumes"},
@@ -31,9 +32,19 @@
       "label": "Fruits & Légumes"
     },
     {"name": "eau", "label": "Autre"},
+    {"name": "écorce d'orange confite", "pluralName": "écorces d'orange confites", "label": "Baking"},
+    {"name": "farine de panification", "aliases": ["mix pour pain"], "label": "Baking"},
+    {"name": "farine de seigle", "label": "Baking"},
+    {"name": "graine de lin", "pluralName": "graines de lin", "label": "Collations"},
+    {"name": "graine de pavot", "pluralName": "graines de pavot", "label": "Collations"},
     {"name": "huile de tournesol", "label": "Oils"},
+    {"name": "jus de légumes", "label": "Boissons"},
+    {"name": "lait écrémé en poudre", "label": "Produits laitiers"},
     {"name": "lardons", "label": "Charcuterie"},
+    {"name": "levain", "label": "Baking"},
     {"name": "levure sèche", "label": "Baking"},
+    {"name": "marron au sirop", "pluralName": "marrons au sirop", "label": "Conserves"},
+    {"name": "matcha", "label": "Boissons"},
     {"name": "miel", "label": "Condiments"},
     {"name": "passata", "label": "Conserves"},
     {
@@ -50,6 +61,8 @@
     {"name": "poivre", "label": "Épices"},
     {"name": "sbrinz", "label": "Produits laitiers"},
     {"name": "sel", "label": "Épices"},
+    {"name": "son de blé", "label": "Céréales"},
+    {"name": "sultanine", "pluralName": "sultanines", "label": "Fruits & Légumes"},
     {"name": "tofu fumé", "label": "Produits sains"},
     {"name": "viande hachée", "label": "Viande"}
   ],
@@ -69,5 +82,5 @@
   "unitUpdates": {
     "centilitre": {"abbreviation": "cl"}
   },
-  "unitAliases": {"cs": "cuillère à soupe", "cc": "cuillère à café"}
+  "unitAliases": {"cs": "cuillère à soupe", "cc": "cuillère à café", "c. à s.": "cuillère à soupe", "c. à c.": "cuillère à café"}
 }

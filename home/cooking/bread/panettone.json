@@ -1,0 +1,23 @@
+{
+  "title": "Panettone",
+  "group": "Brioche",
+  "menu": 10,
+  "duration_minutes": [210, 210],
+  "crusts": ["légère", "moyenne"],
+  "timer": false,
+  "sizes": ["unique"],
+  "ingredients": [
+    {"name": "Levure sèche", "article": "Levure sèche", "where": "doseur", "quantities": {"unique": {"amount": 1.5, "unit": "c. à c."}}},
+    {"name": "Farine blanche (type T55)", "article": "Farine", "where": "moule", "quantities": {"unique": {"amount": 400, "unit": "g"}}},
+    {"name": "Beurre", "article": "Beurre", "where": "moule", "quantities": {"unique": {"amount": 60, "unit": "g"}}, "note": "Coupez le beurre en cubes de 2-3 cm et conservez au réfrigérateur."},
+    {"name": "Sucre", "article": "Sucre", "where": "moule", "quantities": {"unique": {"amount": 50, "unit": "g"}}},
+    {"name": "Sel", "article": "Sel", "where": "moule", "quantities": {"unique": {"amount": 1.5, "unit": "c. à c."}}},
+    {"name": "Œufs (M) battus", "article": "Œufs", "where": "moule", "quantities": {"unique": {"amount": 2, "unit": null}}},
+    {"name": "Eau", "article": "Eau", "where": "moule", "quantities": {"unique": {"amount": 290, "unit": "mL"}}, "note": "Œufs compris : battez les 2 œufs (M), puis complétez avec de l'eau jusqu'à cette quantité."},
+    {"name": "Beurre", "article": "Beurre", "where": "bip", "quantities": {"unique": {"amount": 60, "unit": "g"}}, "note": "Coupez le beurre en cubes de 1-2 cm et conservez au réfrigérateur."},
+    {"name": "Écorces d'oranges confites", "article": "Écorces d'orange confites", "where": "bip", "quantities": {"unique": {"amount": 50, "unit": "g"}}, "note": "Coupez en cubes d'environ 5 mm."},
+    {"name": "Sultanines", "article": "Sultanines", "where": "bip", "quantities": {"unique": {"amount": 50, "unit": "g"}}, "note": "Coupez en cubes d'environ 5 mm."},
+    {"name": "Cassis", "article": "Cassis", "where": "bip", "quantities": {"unique": {"amount": 50, "unit": "g"}}, "note": "Coupez en cubes d'environ 5 mm."}
+  ],
+  "category": "Petit-déjeuner"
+}

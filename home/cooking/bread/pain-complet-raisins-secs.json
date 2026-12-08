@@ -1,0 +1,19 @@
+{
+  "title": "Pain complet raisins secs",
+  "group": "Pain complet raisins secs",
+  "menu": 9,
+  "duration_minutes": [300, 300],
+  "crusts": [],
+  "timer": true,
+  "sizes": ["M", "L", "XL"],
+  "ingredients": [
+    {"name": "Levure sèche", "article": "Levure sèche", "where": "doseur", "quantities": {"M": {"amount": 1, "unit": "c. à c."}, "L": {"amount": 1, "unit": "c. à c."}, "XL": {"amount": 1.25, "unit": "c. à c."}}},
+    {"name": "Farine de blé complète", "article": "Farine de blé complète", "where": "moule", "quantities": {"M": {"amount": 400, "unit": "g"}, "L": {"amount": 500, "unit": "g"}, "XL": {"amount": 600, "unit": "g"}}},
+    {"name": "Beurre", "article": "Beurre", "where": "moule", "quantities": {"M": {"amount": 20, "unit": "g"}, "L": {"amount": 30, "unit": "g"}, "XL": {"amount": 40, "unit": "g"}}},
+    {"name": "Sucre", "article": "Sucre", "where": "moule", "quantities": {"M": {"amount": 1, "unit": "c. à s."}, "L": {"amount": 1.5, "unit": "c. à s."}, "XL": {"amount": 2, "unit": "c. à s."}}},
+    {"name": "Sel", "article": "Sel", "where": "moule", "quantities": {"M": {"amount": 1.5, "unit": "c. à c."}, "L": {"amount": 1.5, "unit": "c. à c."}, "XL": {"amount": 2, "unit": "c. à c."}}},
+    {"name": "Eau", "article": "Eau", "where": "moule", "quantities": {"M": {"amount": 280, "unit": "mL"}, "L": {"amount": 350, "unit": "mL"}, "XL": {"amount": 420, "unit": "mL"}}},
+    {"name": "Raisins secs", "article": "Raisins secs", "where": "distributeur", "quantities": {"M": {"amount": 80, "unit": "g"}, "L": {"amount": 100, "unit": "g"}, "XL": {"amount": 120, "unit": "g"}}, "note": "Coupez en cubes d'environ 5 mm."}
+  ],
+  "category": "Accompagnement féculent"
+}

@@ -1,0 +1,20 @@
+{
+  "title": "Pain à l'érable et aux noix de pécan",
+  "group": "Pain complet raisins secs",
+  "menu": 9,
+  "duration_minutes": [300, 300],
+  "crusts": [],
+  "timer": true,
+  "sizes": ["M"],
+  "ingredients": [
+    {"name": "Levure sèche", "article": "Levure sèche", "where": "doseur", "quantities": {"M": {"amount": 1, "unit": "c. à c."}}},
+    {"name": "Farine de blé complète", "article": "Farine de blé complète", "where": "moule", "quantities": {"M": {"amount": 200, "unit": "g"}}},
+    {"name": "Farine blanche (type T55)", "article": "Farine", "where": "moule", "quantities": {"M": {"amount": 200, "unit": "g"}}},
+    {"name": "Beurre", "article": "Beurre", "where": "moule", "quantities": {"M": {"amount": 20, "unit": "g"}}},
+    {"name": "Sirop d'érable", "article": "Sirop d'érable", "where": "moule", "quantities": {"M": {"amount": 3, "unit": "c. à s."}}},
+    {"name": "Sel", "article": "Sel", "where": "moule", "quantities": {"M": {"amount": 1.5, "unit": "c. à c."}}},
+    {"name": "Eau", "article": "Eau", "where": "moule", "quantities": {"M": {"amount": 280, "unit": "mL"}}},
+    {"name": "Noix de pécan", "article": "Noix de pécan", "where": "distributeur", "quantities": {"M": {"amount": 75, "unit": "g"}}, "note": "Coupez en cubes d'environ 5 mm."}
+  ],
+  "category": "Accompagnement féculent"
+}

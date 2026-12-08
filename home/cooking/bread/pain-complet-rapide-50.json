@@ -1,0 +1,19 @@
+{
+  "title": "Pain complet rapide 50%",
+  "group": "Pain complet rapide",
+  "menu": 8,
+  "duration_minutes": [180, 180],
+  "crusts": [],
+  "timer": false,
+  "sizes": ["M", "L", "XL"],
+  "ingredients": [
+    {"name": "Levure sèche", "article": "Levure sèche", "where": "doseur", "quantities": {"M": {"amount": 1.5, "unit": "c. à c."}, "L": {"amount": 1.5, "unit": "c. à c."}, "XL": {"amount": 2, "unit": "c. à c."}}},
+    {"name": "Farine de blé complète", "article": "Farine de blé complète", "where": "moule", "quantities": {"M": {"amount": 200, "unit": "g"}, "L": {"amount": 250, "unit": "g"}, "XL": {"amount": 300, "unit": "g"}}},
+    {"name": "Farine blanche (type T55)", "article": "Farine", "where": "moule", "quantities": {"M": {"amount": 200, "unit": "g"}, "L": {"amount": 250, "unit": "g"}, "XL": {"amount": 300, "unit": "g"}}},
+    {"name": "Beurre", "article": "Beurre", "where": "moule", "quantities": {"M": {"amount": 20, "unit": "g"}, "L": {"amount": 30, "unit": "g"}, "XL": {"amount": 40, "unit": "g"}}},
+    {"name": "Sucre", "article": "Sucre", "where": "moule", "quantities": {"M": {"amount": 1, "unit": "c. à s."}, "L": {"amount": 1.5, "unit": "c. à s."}, "XL": {"amount": 2, "unit": "c. à s."}}},
+    {"name": "Sel", "article": "Sel", "where": "moule", "quantities": {"M": {"amount": 1.5, "unit": "c. à c."}, "L": {"amount": 1.5, "unit": "c. à c."}, "XL": {"amount": 2, "unit": "c. à c."}}},
+    {"name": "Eau", "article": "Eau", "where": "moule", "quantities": {"M": {"amount": 300, "unit": "mL"}, "L": {"amount": 370, "unit": "mL"}, "XL": {"amount": 430, "unit": "mL"}}}
+  ],
+  "category": "Accompagnement féculent"
+}

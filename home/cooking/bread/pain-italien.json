@@ -1,0 +1,17 @@
+{
+  "title": "Pain italien",
+  "group": "Basique-rapide",
+  "menu": 2,
+  "duration_minutes": [115, 115],
+  "crusts": ["moyenne"],
+  "timer": false,
+  "sizes": ["M"],
+  "ingredients": [
+    {"name": "Levure sèche", "article": "Levure sèche", "where": "doseur", "quantities": {"M": {"amount": 2, "unit": "c. à c."}}},
+    {"name": "Farine blanche (type T55)", "article": "Farine", "where": "moule", "quantities": {"M": {"amount": 400, "unit": "g"}}},
+    {"name": "Huile d'olive", "article": "Huile d'olive", "where": "moule", "quantities": {"M": {"amount": 1.5, "unit": "c. à s."}}},
+    {"name": "Sel", "article": "Sel", "where": "moule", "quantities": {"M": {"amount": 1.5, "unit": "c. à c."}}},
+    {"name": "Eau", "article": "Eau", "where": "moule", "quantities": {"M": {"amount": 260, "unit": "mL"}}}
+  ],
+  "category": "Accompagnement féculent"
+}
