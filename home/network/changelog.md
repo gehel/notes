@@ -5492,3 +5492,63 @@ redirects to `https://signaire.ledcom.fr:8443/login` (check the `Location:` head
   order. **It printed `I`.**
 - All four `I` flags right after the add: the known transient flag (README lesson), seen for the
   first time on a NAT rule. To re-print in step D.
+
+**Steps B, C, D applied** (Guillaume, 2026-12-08 ~17:20).
+- B: Caddy installed, Caddyfile valid (one warning: not formatted, cosmetic). The grep ran
+  right after the restart, so the log ends at `obtaining certificate` for `signaire.ledcom.fr`.
+  **The certificate works anyway:** `curl -sI https://signaire.ledcom.fr:8443/` from the
+  desktop, without `-k`, -> `HTTP/2 200`, `server: Caddy`, Signaire's headers. So Let's Encrypt
+  validated over WAN 80.
+- **Wrong redirect:** `curl -sI http://signaire.ledcom.fr/` -> `308 Permanent Redirect`,
+  `Location: https://signaire.ledcom.fr/`, **without `:8443`**. That URL lands on WAN 443, so on
+  HA. The assumption that Caddy's automatic redirect carries a non-default `https_port` was
+  wrong. A 308 is cached by browsers; only curl has seen it so far.
+- Caddy also sends `alt-svc: h3=":8443"`: browsers then try HTTP/3 on UDP 8443, which no rule
+  forwards or accepts. From `users` that would fill the `users2services` deny-all log.
+- C: `server.address=127.0.0.1` and `server.forward-headers-strategy=framework` appended to
+  `/etc/signaire/application.properties`. **`ss -tlnp` showed only `caddy` on `*:80` and
+  `*:8443`, no `java` on 8080.** Most likely Signaire was still starting (a Spring Boot app on
+  a Pi takes tens of seconds), not verified.
+- D: the three 8080 rules removed. `nat/print`: 0 masquerade, 1 HA 443, 2 `signaire - HTTPS
+  (8443)`, 3 `signaire - ACME HTTP-01 (80)`. `internet2services`: HA 443, signaire 8443, signaire
+  80. `users2services`: mgmt, DNS x2, HA web, DoT reject, Mealie, `signaire HTTPS (8443)`,
+  deny-all. **No `I` flag left anywhere**: the step A flags were the transient ones, NAT
+  included.
+
+**Fix, prepared (Guillaume, on the Pi).** An explicit `http://` site that redirects to
+`:8443` with a temporary 302 (Caddy's `redir` default), instead of the automatic one. Caddy
+still answers ACME HTTP-01 challenges on port 80 with this site defined. HTTP/3 off
+(`protocols h1 h2`).
+```
+sudo tee /etc/caddy/Caddyfile >/dev/null <<'CADDY'
+{
+	https_port 8443
+	servers {
+		protocols h1 h2
+	}
+}
+
+signaire.ledcom.fr {
+	tls {
+		issuer acme {
+			disable_tlsalpn_challenge
+		}
+	}
+	reverse_proxy 127.0.0.1:8080
+}
+
+http://signaire.ledcom.fr {
+	redir https://signaire.ledcom.fr:8443{uri}
+}
+CADDY
+sudo caddy fmt --overwrite /etc/caddy/Caddyfile
+sudo caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
+sudo systemctl reload caddy
+sudo journalctl -u caddy --since today --no-pager | grep -iE 'obtained|error'
+systemctl status signaire --no-pager | head -5
+sudo ss -tlnp | grep -E ':(80|8080|8443)\b'
+```
+Then from the desktop: `curl -sI http://signaire.ledcom.fr/` -> `302`,
+`Location: https://signaire.ledcom.fr:8443/`; `curl -sI https://signaire.ledcom.fr:8443/`
+-> `200` with no `alt-svc`; and a page that needs a login redirects to
+`https://signaire.ledcom.fr:8443/...`.
