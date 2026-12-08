@@ -5,9 +5,10 @@ Usage:
   bread.py pdf [-o FILE] [bread/x.json ...]
 
 pdf writes all the recipes (or the given ones) to one PDF, by default
-bread/recettes-pain.pdf (gitignored). The PDF has the ingredient table
-of each recipe, in all its sizes, and the steps that come from where
-each ingredient goes.
+bread/recettes-pain.pdf (gitignored). The PDF has two columns, to put
+many recipes on a page: the ingredient table of each recipe, in all its
+sizes, with where each ingredient goes, and the footnotes below it as
+"*n". The first page tells what to do with each place in the machine.
 
 mealie.py imports this module to push the same recipes to Mealie.
 
@@ -261,13 +262,16 @@ def pdf_string(text):
 # --- PDF: drawing -----------------------------------------------------------
 
 PAGE_WIDTH, PAGE_HEIGHT = 595.28, 841.89  # A4, in points
-MARGIN = 50
-TOP, BOTTOM = PAGE_HEIGHT - 56, 56
+MARGIN = 34
+TOP, BOTTOM = PAGE_HEIGHT - 34, 46
 CONTENT_WIDTH = PAGE_WIDTH - 2 * MARGIN
+COLUMN_GAP = 18
+COLUMN_WIDTH = (CONTENT_WIDTH - COLUMN_GAP) / 2
+COLUMN_LEFTS = (MARGIN, MARGIN + COLUMN_WIDTH + COLUMN_GAP)
 
 
 class Block:
-    """Drawing operations with y measured down from the top of the block."""
+    """Drawing operations, with x from the left of the block and y down from its top."""
 
     def __init__(self):
         self.ops = []
@@ -289,56 +293,73 @@ class Block:
         leading = leading or size * 1.25
         for line in wrap(text, font, size, width):
             dy += leading
-            self.text(x, dy - (leading - size) / 2 - 1, line, font, size, gray)
+            self.text(x, dy - (leading - size) / 2 - size * 0.15, line, font, size, gray)
         return dy
 
 
 class Document:
+    """Pages with a full-width block at the top of the first page, then two columns."""
+
     def __init__(self, title):
         self.title = title
         self.pages = []
+        self.column = 0
         self.cursor = None
+        self.columns_top = TOP
 
     def new_page(self):
         self.pages.append([])
-        self.cursor = TOP
+        self.column = 0
+        self.cursor = self.columns_top = TOP
+
+    def place_wide(self, block):
+        """Put a block across the whole width, above the columns of the page."""
+        if self.cursor is None:
+            self.new_page()
+        self.pages[-1].extend(self._render(block.ops, MARGIN, self.cursor))
+        self.cursor -= block.height
+        self.columns_top = self.cursor
 
     def place(self, block, gap=0):
-        """Put a block below the previous one, on a new page if it does not fit."""
-        if self.cursor is None or (self.cursor - gap - block.height < BOTTOM
-                                   and self.cursor < TOP):
+        """Put a block below the previous one, in the next column if it does not fit."""
+        if self.cursor is None:
             self.new_page()
+        elif self.cursor - gap - block.height >= BOTTOM or self.cursor == self.columns_top:
+            self.cursor -= 0 if self.cursor == self.columns_top else gap
+        elif self.column + 1 < len(COLUMN_LEFTS):
+            self.column += 1
+            self.cursor = self.columns_top
         else:
-            self.cursor -= gap
-        top = self.cursor
-        self.pages[-1].extend(self._render(block.ops, top))
-        self.cursor = top - block.height
+            self.new_page()
+        self.pages[-1].extend(self._render(block.ops, COLUMN_LEFTS[self.column], self.cursor))
+        self.cursor -= block.height
 
     @staticmethod
-    def _render(ops, top):
+    def _render(ops, left, top):
         out = []
         for op in ops:
             kind = op[0]
             if kind == "text":
                 _, x, dy, text, font, size, gray = op
                 out.append(b"%.3g g BT /%s %.4g Tf %.2f %.2f Td %s Tj ET"
-                           % (gray, font.encode(), size, x, top - dy, pdf_string(text)))
+                           % (gray, font.encode(), size, left + x, top - dy, pdf_string(text)))
             elif kind == "line":
                 _, x1, dy1, x2, dy2, width, gray, dashed = op
-                dash = b"[2 2] 0 d" if dashed else b"[] 0 d"
+                dash = b"[1.5 1.5] 0 d" if dashed else b"[] 0 d"
                 out.append(b"%.3g G %.2f w %s %.2f %.2f m %.2f %.2f l S"
-                           % (gray, width, dash, x1, top - dy1, x2, top - dy2))
+                           % (gray, width, dash, left + x1, top - dy1, left + x2, top - dy2))
             elif kind == "fill":
                 _, x, dy, w, h, gray = op
-                out.append(b"%.3g g %.2f %.2f %.2f %.2f re f" % (gray, x, top - dy - h, w, h))
+                out.append(b"%.3g g %.2f %.2f %.2f %.2f re f"
+                           % (gray, left + x, top - dy - h, w, h))
         return out
 
     def save(self, path):
         total = len(self.pages)
         for number, page in enumerate(self.pages, 1):
             footer = f"{self.title} · page {number} / {total}"
-            x = (PAGE_WIDTH - text_width(footer, REGULAR, 8)) / 2
-            page.append(b"0.4 g BT /F1 8 Tf %.2f 30 Td %s Tj ET" % (x, pdf_string(footer)))
+            x = (PAGE_WIDTH - text_width(footer, REGULAR, 7)) / 2
+            page.append(b"0.4 g BT /F1 7 Tf %.2f 26 Td %s Tj ET" % (x, pdf_string(footer)))
         Path(path).write_bytes(pdf_bytes(self.pages, self.title))
 
 
@@ -386,113 +407,118 @@ def pdf_bytes(pages, title):
 # --- PDF: layout ------------------------------------------------------------
 
 PDF_TITLE = "Recettes de pain"
-WHERE_COLUMN = 78
-SIZE_COLUMN = 62
-CELL_PAD = 4
-LIGHT_GRAY, MID_GRAY = 0.88, 0.55
+WHERE_SHORT = {"doseur": "Doseur", "moule": "Moule", "distributeur": "Distrib.", "bip": "Au bip"}
+WHERE_COLUMN = 34
+SIZE_COLUMN = 40
+CELL_PAD = 1.8
+BODY_SIZE = 7.5
+BODY_LEADING = 9
+NOTE_SIZE = 6.5
+LIGHT_GRAY, MID_GRAY = 0.88, 0.6
+RECIPE_GAP = 12
 
 
 def intro_block():
     block = Block()
-    block.text(MARGIN, 24, PDF_TITLE, BOLD, 24)
-    dy = block.paragraph(MARGIN, 34, "Pour la machine à pain, d'après les recettes de son mode "
-                         "d'emploi. Généré depuis home/cooking/bread/*.json par "
-                         "home/cooking/scripts/bread.py.", CONTENT_WIDTH, size=9, gray=0.35)
-    dy += 10
-    block.text(MARGIN, dy + 10, "Où mettre les ingrédients", BOLD, 10)
-    dy += 14
-    legend = [
-        ("Doseur de levure", "la levure sèche mesurée va dans le doseur de levure."),
-        ("Moule à pain", "les ingrédients vont dans le moule, dans l'ordre de la recette."),
-        ("Distributeur", "les ingrédients vont dans le distributeur de noix et raisins secs."),
-        ("Au bip", "ajouter les ingrédients à la main au bip, et racler la farine restée sur "
-                   "la paroi du moule."),
+    block.text(0, 16, PDF_TITLE, BOLD, 18)
+    block.paragraph(0, 19, "Pour la machine à pain, d'après son mode d'emploi. Généré depuis "
+                    "home/cooking/bread/*.json par home/cooking/scripts/bread.py.",
+                    CONTENT_WIDTH, size=7, leading=8.5, gray=0.35)
+    procedure = [
+        ("Doseur", "mettre la levure sèche dans le doseur de levure."),
+        ("Moule", "mettre les ingrédients dans le moule à pain, dans l'ordre du tableau."),
+        ("Distrib.", "mettre les ingrédients dans le distributeur de noix et raisins secs."),
+        ("", "Choisir le menu, la taille et la croûte, puis lancer le programme."),
+        ("Au bip", "ajouter les ingrédients à la main, et racler la farine restée sur la paroi "
+                   "du moule."),
     ]
-    for label, text in legend:
-        block.text(MARGIN, dy + 10, label, BOLD, 9)
-        dy = block.paragraph(MARGIN + 90, dy, text, CONTENT_WIDTH - 90, size=9)
-    dy += 6
-    dy = block.paragraph(MARGIN, dy, "c. à c. = cuillère à café ; c. à s. = cuillère à soupe ; "
-                         "œuf (M) = œuf de taille moyenne. Tailles de pain : M, L, XL.",
-                         CONTENT_WIDTH, size=9, gray=0.35)
-    block.line(MARGIN, dy + 8, MARGIN + CONTENT_WIDTH, dy + 8, 1)
-    block.height = dy + 8
+    dy = 31
+    for label, text in procedure:
+        block.text(0, dy + 7.5, label, BOLD, 7.5)
+        dy = block.paragraph(36, dy, text, CONTENT_WIDTH - 36, size=7.5, leading=BODY_LEADING)
+    dy = block.paragraph(0, dy + 2, "c. à c. = cuillère à café · c. à s. = cuillère à soupe · "
+                         "œuf (M) = œuf de taille moyenne · tailles de pain M, L, XL · "
+                         "*n = renvoi sous la recette", CONTENT_WIDTH, size=7, gray=0.35)
+    block.line(0, dy + 5, CONTENT_WIDTH, dy + 5, 0.8)
+    block.height = dy + 14
     return block
 
 
-def table_rows(recipe, name_width):
-    """[(where, name lines, note lines, [quantity texts], height)]."""
-    rows = []
-    for ingredient in recipe["ingredients"]:
-        names = wrap(ingredient["name"], REGULAR, 9, name_width)
-        notes = wrap(ingredient["note"], ITALIC, 7.5, name_width) if ingredient.get("note") else []
-        height = len(names) * 11 + len(notes) * 9 + 2 * CELL_PAD
-        quantities = [format_quantity(ingredient["quantities"][s]) for s in recipe["sizes"]]
-        rows.append((ingredient["where"], names, notes, quantities, height))
-    return rows
+def footnote_numbers(recipes):
+    """Number each distinct ingredient note, in the order of the recipes."""
+    numbers = {}
+    for recipe in recipes:
+        for ingredient in recipe["ingredients"]:
+            if ingredient.get("note"):
+                numbers.setdefault(ingredient["note"], len(numbers) + 1)
+    return numbers
 
 
-def recipe_block(recipe):
+def recipe_block(recipe, footnotes):
     block = Block()
-    block.text(MARGIN, 15, recipe["title"], BOLD, 15)
-    dy = block.paragraph(MARGIN, 20, summary_line(recipe), CONTENT_WIDTH, size=9, gray=0.35)
-    dy += 6
+    width = COLUMN_WIDTH
+    block.text(0, 10, recipe["title"], BOLD, 10.5)
+    dy = block.paragraph(0, 12, summary_line(recipe), width, size=6.8, leading=8.5, gray=0.35)
+    dy += 2
 
     sizes = recipe["sizes"]
-    size_columns = len(sizes)
-    name_width = CONTENT_WIDTH - WHERE_COLUMN - size_columns * SIZE_COLUMN - 2 * CELL_PAD
-    x_name = MARGIN + WHERE_COLUMN
-    x_sizes = [x_name + name_width + 2 * CELL_PAD + i * SIZE_COLUMN for i in range(size_columns)]
-    right = MARGIN + CONTENT_WIDTH
+    name_width = width - WHERE_COLUMN - len(sizes) * SIZE_COLUMN
+    x_name = WHERE_COLUMN
+    x_sizes = [x_name + name_width + i * SIZE_COLUMN for i in range(len(sizes))]
     headers = ["Quantité"] if sizes == [SINGLE_SIZE] else sizes
 
     table_top = dy
-    block.fill(MARGIN, dy, CONTENT_WIDTH, 15, LIGHT_GRAY)
-    block.text(MARGIN + CELL_PAD, dy + 11, "Où", BOLD, 8.5)
-    block.text(x_name + CELL_PAD, dy + 11, "Ingrédient", BOLD, 8.5)
+    block.fill(0, dy, width, 10, LIGHT_GRAY)
+    block.text(CELL_PAD, dy + 7.3, "Où", BOLD, 6.5)
+    block.text(x_name + CELL_PAD, dy + 7.3, "Ingrédient", BOLD, 6.5)
     for x, header in zip(x_sizes, headers):
-        block.text(x + CELL_PAD, dy + 11, header, BOLD, 8.5)
-    dy += 15
+        block.text(x + CELL_PAD, dy + 7.3, header, BOLD, 6.5)
+    dy += 10
+    used_notes = []
     previous_where = None
-    for where, names, notes, quantities, height in table_rows(recipe, name_width):
-        new_group = where != previous_where
-        if new_group:
-            block.line(MARGIN, dy, right, dy, 0.6, dashed=previous_where is not None)
-            block.text(MARGIN + CELL_PAD, dy + CELL_PAD + 8, WHERE[where], BOLD, 8)
+    for ingredient in recipe["ingredients"]:
+        where = ingredient["where"]
+        name = ingredient["name"]
+        if ingredient.get("note"):
+            number = footnotes[ingredient["note"]]
+            name += f" *{number}"
+            if number not in (n for n, _ in used_notes):
+                used_notes.append((number, ingredient["note"]))
+        names = wrap(name, REGULAR, BODY_SIZE, name_width - 2 * CELL_PAD)
+        height = len(names) * BODY_LEADING + 2 * CELL_PAD - 1
+        if where != previous_where:
+            block.line(0, dy, width, dy, 0.5, dashed=previous_where is not None)
+            block.text(CELL_PAD, dy + CELL_PAD + 6.3, WHERE_SHORT[where], BOLD, 6)
         else:
-            block.line(x_name, dy, right, dy, 0.3, MID_GRAY)
-        line_dy = dy + CELL_PAD
-        for name in names:
-            line_dy += 11
-            block.text(x_name + CELL_PAD, line_dy - 2.5, name, REGULAR, 9)
-        for note in notes:
-            line_dy += 9
-            block.text(x_name + CELL_PAD, line_dy - 2, note, ITALIC, 7.5, 0.3)
-        for x, quantity in zip(x_sizes, quantities):
-            block.text(x + CELL_PAD, dy + CELL_PAD + 8.5, quantity, REGULAR, 9)
+            block.line(x_name, dy, width, dy, 0.25, MID_GRAY)
+        for n, line in enumerate(names):
+            block.text(x_name + CELL_PAD, dy + CELL_PAD + 6.3 + n * BODY_LEADING, line,
+                       REGULAR, BODY_SIZE)
+        for x, size in zip(x_sizes, sizes):
+            block.text(x + CELL_PAD, dy + CELL_PAD + 6.3,
+                       format_quantity(ingredient["quantities"][size]), REGULAR, BODY_SIZE)
         dy += height
         previous_where = where
-    for x in [MARGIN, x_name] + x_sizes + [right]:
-        block.line(x, table_top, x, dy, 0.6)
-    block.line(MARGIN, table_top, right, table_top, 0.6)
-    block.line(MARGIN, dy, right, dy, 0.6)
+    for x in [0, x_name] + x_sizes + [width]:
+        block.line(x, table_top, x, dy, 0.5)
+    block.line(0, table_top, width, table_top, 0.5)
+    block.line(0, dy, width, dy, 0.5)
 
-    dy += 6
-    for number, step in enumerate(steps(recipe), 1):
-        block.text(MARGIN, dy + 10, f"{number}.", BOLD, 9)
-        dy = block.paragraph(MARGIN + 14, dy, step, CONTENT_WIDTH - 14, size=9)
-    for note in recipe.get("notes", []):
-        block.text(MARGIN, dy + 10, "•", REGULAR, 9, 0.3)
-        dy = block.paragraph(MARGIN + 14, dy, note, CONTENT_WIDTH - 14, ITALIC, 8.5, gray=0.3)
+    dy += 1.5
+    remarks = [f"*{n} {text}" for n, text in used_notes]
+    remarks += recipe.get("steps_before", []) + recipe.get("notes", [])
+    for remark in remarks:
+        dy = block.paragraph(0, dy, remark, width, ITALIC, NOTE_SIZE, leading=7.8, gray=0.3)
     block.height = dy
     return block
 
 
 def write_pdf(recipes, path):
     document = Document(PDF_TITLE)
-    document.place(intro_block())
+    document.place_wide(intro_block())
+    footnotes = footnote_numbers(recipes)
     for recipe in recipes:
-        document.place(recipe_block(recipe), gap=22)
+        document.place(recipe_block(recipe, footnotes), gap=RECIPE_GAP)
     document.save(path)
     return len(document.pages)
 

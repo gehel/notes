@@ -17,7 +17,7 @@ again after each change to that file.
 
 sync-recipes pushes recipes/*.md and bread/*.json to Mealie. A bread
 recipe goes in size L (BREAD_SIZE), or in its only size; the note
-"Toutes les tailles" gives the others. Each ingredient must resolve
+"Toutes les tailles" gives the others. It gets the tag "Pain". Each ingredient must resolve
 to a Mealie food: its "Article" must equal the name, the plural or an
 alias of a food (case is ignored, accents are not), and its unit must
 be a Mealie unit. The script never
@@ -75,6 +75,7 @@ BREAD = COOKING / "bread"
 BREAD_PREFIX = "notes-home:home/cooking/bread/"
 SOURCE_PREFIXES = (SOURCE_PREFIX, BREAD_PREFIX)
 BREAD_SIZE = "L"
+BREAD_TAGS = "Pain"
 PLANNING = COOKING / "planning.md"
 CATALOG = COOKING / "mealie-catalog.json"
 SNAPSHOT = COOKING / "mealie"
@@ -427,6 +428,7 @@ def parse_bread(path, cat):
     meta = {"Rendement": loaf,
             "Temps": f"total {bread.format_minutes(recipe['duration_minutes'][1])}",
             "Catégorie": recipe["category"],
+            "Tags": BREAD_TAGS,
             "Ustensiles": "Machine à pain"}
     fields = {
         "name": recipe["title"],

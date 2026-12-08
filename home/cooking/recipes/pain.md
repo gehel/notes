@@ -8,7 +8,7 @@
 - **Rendement :** 1 pain
 - **Temps :** préparation 5 min
 - **Catégorie :** Accompagnement féculent
-- **Tags :** Version de Guillaume
+- **Tags :** Pain, Version de Guillaume
 - **Ustensiles :** Machine à pain
 
 ## Ingrédients

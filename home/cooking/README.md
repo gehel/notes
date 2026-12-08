@@ -88,10 +88,11 @@ constraint yet.
   dispenser, bread pan, raisin/nut dispenser, by hand at the beep) and its quantity for each
   loaf size (M, L, XL, or one size). The format is described in `scripts/bread.py`. These are
   the manual's recipes, not Guillaume's: his own bread is [`recipes/pain.md`](recipes/pain.md).
-- `scripts/bread.py pdf` — prints `bread/*.json` to `bread/recettes-pain.pdf` (gitignored):
-  every size of each recipe, and the steps made from where each ingredient goes. Standard
+- `scripts/bread.py pdf` — prints `bread/*.json` to `bread/recettes-pain.pdf` (gitignored),
+  two columns, 3 pages for the 25 recipes: every size of each recipe and where each
+  ingredient goes; the first page says what to do with each place in the machine. Standard
   library only, no PDF package needed. `mealie.py sync-recipes` pushes the same files to
-  Mealie (size L, or the only size; the other sizes go in a note). Their source marker is
+  Mealie (size L, or the only size; the other sizes go in a note), with the tag `Pain`. Their source marker is
   `notes-home:home/cooking/bread/<file>.json`.
 - [`mealie-catalog.json`](mealie-catalog.json) — how recipe `Article` names map to Mealie
   foods and units: aliases of existing foods, foods and units to create, renames of the seed
@@ -182,7 +183,7 @@ constraint yet.
   - `**Tags :**` — from: `Assiette du soir` (fits Guillaume's evening plate, possibly
     without the carb side), the protein (`Volaille`, `Bœuf`, `Porc`, `Poisson`,
     `Végétarien`, `Protéine végétale`), `Plat de midi`, `Rapide` (≤ ~30 min),
-    `Avant le kendo`, `Se réchauffe`, `Version de Guillaume`. Reuse these before inventing
+    `Avant le kendo`, `Se réchauffe`, `Version de Guillaume`, `Pain` (every bread). Reuse these before inventing
     new ones; `sync-recipes` creates any new tag, category or tool.
   - `**Ustensiles :**` — the equipment it needs (`Four`, `Plaque`, `Actifry`,
     `Cuiseur à riz`, `Machine à pain`…).
