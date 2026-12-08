@@ -5348,3 +5348,10 @@ to-ports=8080 protocol=tcp in-interface-list=WAN dst-port=8080`, not disabled. L
 `dst-nat` add: `to-addresses`, `to-ports` and `protocol` all go in the add itself; the
 add-disabled-then-`set` pattern used for filter rules does not work here. Nothing answers on
 `.20.70` yet: the Pi binds it in step 2.
+
+**Step 2, switch-main first block applied** (Guillaume, 2026-12-08). Before: VLAN 20 untagged
+`ether23,ether21`; VLAN 10 untagged 22 ports including `ether3`, `current-untagged`
+`ether1,ether16,ether12,ether3`; only dynamic row the VLAN 1 "added by pvid". Applied: VLAN 20
+untagged `ether21,ether23,ether3`, `ether3` `pvid=20`, comment "signaire Raspberry Pi
+(services)". `:len $v10` = 1. `$n10` = `ether1,ether2,ether4,...,ether20,ether22,sfp1`, 21
+ports, no `ether3` (22 minus one, checked).
