@@ -4,12 +4,22 @@
 Usage:
   bread.py pdf [-o FILE] [bread/x.json ...]
 
-pdf writes all the recipes (or the given ones) to one PDF, by default
-bread/recettes-pain.pdf (gitignored). The PDF is A4 landscape, in two
-columns of large black text, to stay readable from a poor printer: the ingredient table
-of each recipe, in all its sizes, with where each ingredient goes, and
-the footnotes below it as "*n". The first page tells what to do with
-each place in the machine.
+pdf writes all the recipes (or the given ones) as A5 pages, in two PDFs
+(both gitignored):
+
+  bread/recettes-pain.pdf                 the A5 pages, to read.
+  bread/recettes-pain-a4-impression.pdf   the same pages, two on each
+                                          side of A4 landscape sheets, to
+                                          print and cut.
+
+To make the A5 booklet: print the A4 file on both sides, flipped on the
+short edge. Cut the stack in two along the mark in the middle. Put the
+left pile on top of the right pile: the pages are then in order.
+
+Each page has large black text, to stay readable from a poor printer:
+the ingredient table of each recipe, in all its sizes, with where each
+ingredient goes, and the footnotes below it as "*n". The first page
+tells what to do with each place in the machine.
 
 mealie.py imports this module to push the same recipes to Mealie.
 
@@ -50,6 +60,7 @@ from pathlib import Path
 COOKING = Path(__file__).resolve().parent.parent
 BREAD = COOKING / "bread"
 DEFAULT_PDF = BREAD / "recettes-pain.pdf"
+IMPOSED_SUFFIX = "-a4-impression"
 
 WHERE = {
     "doseur": "Doseur de levure",
@@ -262,12 +273,13 @@ def pdf_string(text):
 
 # --- PDF: drawing -----------------------------------------------------------
 
-PAGE_WIDTH, PAGE_HEIGHT = 841.89, 595.28  # A4 landscape, in points
-MARGIN = 30
-TOP, BOTTOM = PAGE_HEIGHT - 26, 36
+SHEET_WIDTH, SHEET_HEIGHT = 841.89, 595.28  # A4 landscape, in points
+PAGE_WIDTH, PAGE_HEIGHT = SHEET_WIDTH / 2, SHEET_HEIGHT  # A5 portrait: half a sheet
+MARGIN = 28
+TOP, BOTTOM = PAGE_HEIGHT - 28, 30
 CONTENT_WIDTH = PAGE_WIDTH - 2 * MARGIN
 COLUMN_GAP = 22
-COLUMN_COUNT = 2
+COLUMN_COUNT = 1
 COLUMN_WIDTH = (CONTENT_WIDTH - (COLUMN_COUNT - 1) * COLUMN_GAP) / COLUMN_COUNT
 COLUMN_LEFTS = tuple(MARGIN + i * (COLUMN_WIDTH + COLUMN_GAP) for i in range(COLUMN_COUNT))
 
@@ -356,12 +368,51 @@ class Document:
                            % (gray, left + x, top - dy - h, w, h))
         return out
 
-    def save(self, path):
-        Path(path).write_bytes(pdf_bytes(self.pages, self.title))
+    def save(self, path, imposed_path):
+        """Write the pages to path, and the sheets to print to imposed_path."""
+        Path(path).write_bytes(pdf_bytes(self.pages, self.title, PAGE_WIDTH, PAGE_HEIGHT))
+        Path(imposed_path).write_bytes(
+            pdf_bytes(impose(self.pages), self.title, SHEET_WIDTH, SHEET_HEIGHT))
 
 
-def pdf_bytes(pages, title):
-    """A PDF file of pages, each a list of content-stream operators."""
+CUT_MARK_LENGTH = 12
+
+
+def impose(pages):
+    """Put the pages two by two on A4 landscape sheets, in "cut and stack" order.
+
+    Sheet i (of n) carries leaf i on its left half and leaf n + i on its
+    right half. A leaf k has page 2k on its front and page 2k + 1 on its
+    back. Printed on both sides, flipped on the short edge, the back of
+    the left half is the right half of the back side. Thus, after the cut,
+    the left pile (leaves 0 to n - 1) on top of the right pile (leaves n
+    to 2n - 1) gives the pages in order. Missing pages stay blank.
+    """
+    sheet_count = -(-len(pages) // 4)
+
+    def page(number):
+        return pages[number] if number < len(pages) else []
+
+    def side(left_page, right_page):
+        ops = []
+        for dx, number in ((0, left_page), (PAGE_WIDTH, right_page)):
+            ops += [b"q 1 0 0 1 %.2f 0 cm" % dx] + page(number) + [b"Q"]
+        return ops
+
+    sides = []
+    for left_leaf in range(sheet_count):
+        right_leaf = sheet_count + left_leaf
+        front = side(2 * left_leaf, 2 * right_leaf)
+        for y in (BOTTOM - 22, TOP + 10):
+            front.append(b"0 G 0.8 w [] 0 d %.2f %.2f m %.2f %.2f l S"
+                         % (PAGE_WIDTH, y, PAGE_WIDTH, y + CUT_MARK_LENGTH))
+        sides.append(front)
+        sides.append(side(2 * right_leaf + 1, 2 * left_leaf + 1))
+    return sides
+
+
+def pdf_bytes(pages, title, width, height):
+    """A PDF file of pages of width x height points, each a list of content-stream operators."""
     objects = []
 
     def add(body):
@@ -380,7 +431,7 @@ def pdf_bytes(pages, title):
         content_id = add(b"<< /Length %d /Filter /FlateDecode >>\nstream\n%s\nendstream"
                          % (len(stream), stream))
         kids.append(add((f"<< /Type /Page /Parent {pages_id} 0 R "
-                         f"/MediaBox [0 0 {PAGE_WIDTH} {PAGE_HEIGHT}] "
+                         f"/MediaBox [0 0 {width:.2f} {height:.2f}] "
                          f"/Resources << /Font << {fonts} >> >> "
                          f"/Contents {content_id} 0 R >>").encode()))
     objects[catalog_id - 1] = f"<< /Type /Catalog /Pages {pages_id} 0 R >>".encode()
@@ -534,13 +585,20 @@ def recipe_block(recipe, footnotes):
     return block
 
 
+def imposed_path(path):
+    """bread/x.pdf -> bread/x-a4-impression.pdf."""
+    path = Path(path)
+    return path.with_name(path.stem + IMPOSED_SUFFIX + path.suffix)
+
+
 def write_pdf(recipes, path):
+    """Write the A5 pages and the A4 sheets. Return the number of A5 pages."""
     document = Document(PDF_TITLE)
     document.place_wide(intro_block())
     footnotes = footnote_numbers(recipes)
     for recipe in recipes:
         document.place(recipe_block(recipe, footnotes), gap=RECIPE_GAP)
-    document.save(path)
+    document.save(path, imposed_path(path))
     return len(document.pages)
 
 
@@ -553,7 +611,11 @@ def main():
     args = parser.parse_args()
     recipes = load_all(args.recipes)
     pages = write_pdf(recipes, args.output)
-    print(f"{len(recipes)} recipe(s), {pages} page(s) → {args.output}")
+    sheets = -(-pages // 4)
+    print(f"{len(recipes)} recipe(s), {pages} A5 page(s) → {args.output}")
+    print(f"{sheets} A4 sheet(s), both sides → {imposed_path(args.output)}")
+    print("Print both sides, flipped on the short edge. Cut the stack in two, then put "
+          "the left pile on top of the right pile.")
 
 
 if __name__ == "__main__":

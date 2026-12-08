@@ -74,8 +74,8 @@ fabric.properties
 /home/cooking/kitchenowl/
 /home/cooking/mealie/
 
-# PDF made from home/cooking/bread/*.json by scripts/bread.py. Regenerate it.
-/home/cooking/bread/recettes-pain.pdf
+# PDFs made from home/cooking/bread/*.json by scripts/bread.py. Regenerate them.
+/home/cooking/bread/*.pdf
 
 # Marp slide tooling: node deps and rendered decks
 /node_modules/
