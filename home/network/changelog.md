@@ -5355,3 +5355,16 @@ add-disabled-then-`set` pattern used for filter rules does not work here. Nothin
 untagged `ether21,ether23,ether3`, `ether3` `pvid=20`, comment "signaire Raspberry Pi
 (services)". `:len $v10` = 1. `$n10` = `ether1,ether2,ether4,...,ether20,ether22,sfp1`, 21
 ports, no `ether3` (22 minus one, checked).
+
+**Step 2 done and verified** (Guillaume, 2026-12-08 ~16:57).
+- Router: `.10.112` lease removed; `lease/print where host-name=signaire` then listed only the
+  wifi lease, `192.168.30.197` `B8:27:EB:C1:A3:47` `dhcp-iot` bound.
+- switch-main: VLAN 10 `untagged` = the 21-port list, no `ether3`; VLAN 20 `untagged`
+  `ether21,ether23,ether3`; `ether3` `pvid=20`, `ingress-filtering=yes`. The prints ran right
+  after the bounce, so `ether3` was still `I - INACTIVE` and absent from `current-untagged`
+  (link not back yet); the bind below shows it came back.
+- Router: `.20.70` `status=bound`, `active-mac-address=B8:27:EB:94:F6:12`,
+  `active-client-id="1:b8:27:eb:94:f6:12"`, `host-name="signaire"`, `server=dhcp-services`. So a
+  MAC-only reservation matches a client that sends a client-id.
+- From the desktop (`mgmt`): `ssh 192.168.20.70` works; `curl -sI http://192.168.20.70:8080/`
+  -> `HTTP/1.1 200`, Signaire's headers (`Content-Language: fr`, `X-Frame-Options: DENY`).
