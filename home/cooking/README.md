@@ -89,7 +89,7 @@ constraint yet.
   loaf size (M, L, XL, or one size). The format is described in `scripts/bread.py`. These are
   the manual's recipes, not Guillaume's: his own bread is [`recipes/pain.md`](recipes/pain.md).
 - `scripts/bread.py pdf` — prints `bread/*.json` to `bread/recettes-pain.pdf` (gitignored),
-  two columns, 3 pages for the 25 recipes: every size of each recipe and where each
+  two columns, 2 pages for the 25 recipes: every size of each recipe and where each
   ingredient goes; the first page says what to do with each place in the machine. Standard
   library only, no PDF package needed. `mealie.py sync-recipes` pushes the same files to
   Mealie (size L, or the only size; the other sizes go in a note), with the tag `Pain`. Their source marker is

@@ -262,8 +262,8 @@ def pdf_string(text):
 # --- PDF: drawing -----------------------------------------------------------
 
 PAGE_WIDTH, PAGE_HEIGHT = 595.28, 841.89  # A4, in points
-MARGIN = 34
-TOP, BOTTOM = PAGE_HEIGHT - 34, 46
+MARGIN = 28
+TOP, BOTTOM = PAGE_HEIGHT - 24, 34
 CONTENT_WIDTH = PAGE_WIDTH - 2 * MARGIN
 COLUMN_GAP = 18
 COLUMN_WIDTH = (CONTENT_WIDTH - COLUMN_GAP) / 2
@@ -359,7 +359,7 @@ class Document:
         for number, page in enumerate(self.pages, 1):
             footer = f"{self.title} · page {number} / {total}"
             x = (PAGE_WIDTH - text_width(footer, REGULAR, 7)) / 2
-            page.append(b"0.4 g BT /F1 7 Tf %.2f 26 Td %s Tj ET" % (x, pdf_string(footer)))
+            page.append(b"0.4 g BT /F1 7 Tf %.2f 18 Td %s Tj ET" % (x, pdf_string(footer)))
         Path(path).write_bytes(pdf_bytes(self.pages, self.title))
 
 
@@ -410,38 +410,54 @@ PDF_TITLE = "Recettes de pain"
 WHERE_SHORT = {"doseur": "Doseur", "moule": "Moule", "distributeur": "Distrib.", "bip": "Au bip"}
 WHERE_COLUMN = 34
 SIZE_COLUMN = 40
-CELL_PAD = 1.8
+CELL_PAD = 1.3
 BODY_SIZE = 7.5
-BODY_LEADING = 9
+BODY_LEADING = 8.2
 NOTE_SIZE = 6.5
 LIGHT_GRAY, MID_GRAY = 0.88, 0.6
-RECIPE_GAP = 12
+RECIPE_GAP = 8
 
 
 def intro_block():
+    """The title, then what to do with each place in the machine, in the two columns."""
     block = Block()
-    block.text(0, 16, PDF_TITLE, BOLD, 18)
-    block.paragraph(0, 19, "Pour la machine à pain, d'après son mode d'emploi. Généré depuis "
-                    "home/cooking/bread/*.json par home/cooking/scripts/bread.py.",
-                    CONTENT_WIDTH, size=7, leading=8.5, gray=0.35)
+    block.text(0, 15, PDF_TITLE, BOLD, 17)
+    block.text(text_width(PDF_TITLE, BOLD, 17) + 10, 15,
+               "D'après le mode d'emploi de la machine à pain · généré depuis "
+               "home/cooking/bread/*.json par scripts/bread.py", REGULAR, 7, 0.35)
     procedure = [
-        ("Doseur", "mettre la levure sèche dans le doseur de levure."),
-        ("Moule", "mettre les ingrédients dans le moule à pain, dans l'ordre du tableau."),
-        ("Distrib.", "mettre les ingrédients dans le distributeur de noix et raisins secs."),
-        ("", "Choisir le menu, la taille et la croûte, puis lancer le programme."),
-        ("Au bip", "ajouter les ingrédients à la main, et racler la farine restée sur la paroi "
-                   "du moule."),
+        [("Doseur", "mettre la levure sèche dans le doseur de levure."),
+         ("Moule", "mettre les ingrédients dans le moule, dans l'ordre du tableau."),
+         ("Distrib.", "mettre les ingrédients dans le distributeur de noix et raisins secs.")],
+        [("Lancer", "choisir le menu, la taille et la croûte, puis lancer le programme."),
+         ("Au bip", "ajouter les ingrédients à la main, puis racler la farine restée sur "
+                    "la paroi du moule.")],
     ]
-    dy = 31
-    for label, text in procedure:
-        block.text(0, dy + 7.5, label, BOLD, 7.5)
-        dy = block.paragraph(36, dy, text, CONTENT_WIDTH - 36, size=7.5, leading=BODY_LEADING)
-    dy = block.paragraph(0, dy + 2, "c. à c. = cuillère à café · c. à s. = cuillère à soupe · "
-                         "œuf (M) = œuf de taille moyenne · tailles de pain M, L, XL · "
-                         "*n = renvoi sous la recette", CONTENT_WIDTH, size=7, gray=0.35)
-    block.line(0, dy + 5, CONTENT_WIDTH, dy + 5, 0.8)
-    block.height = dy + 14
+    bottoms = []
+    for left, steps_of_column in zip(COLUMN_LEFTS, procedure):
+        dy = 20
+        for label, text in steps_of_column:
+            block.text(left - MARGIN, dy + 7, label, BOLD, 7)
+            dy = block.paragraph(left - MARGIN + 32, dy, text, COLUMN_WIDTH - 32, size=7,
+                                 leading=8.4)
+        bottoms.append(dy)
+    dy = block.paragraph(0, max(bottoms) + 1, "c. à c. = cuillère à café · c. à s. = cuillère "
+                         "à soupe · œuf (M) = œuf de taille moyenne · tailles de pain M, L, XL · "
+                         "*n = renvoi sous la recette", CONTENT_WIDTH, size=6.8, leading=8.4,
+                         gray=0.35)
+    block.line(0, dy + 3, CONTENT_WIDTH, dy + 3, 0.8)
+    block.height = dy + 10
     return block
+
+
+def pdf_details(recipe):
+    """"Menu 1 (4 h – 4 h 5 min) · Croûte légère, moyenne ou noire · Départ différé"."""
+    parts = [f"Menu {recipe['menu']} ({duration_text(recipe)})"]
+    if recipe["crusts"]:
+        parts.append(f"Croûte {crust_text(recipe)}")
+    if recipe["timer"]:
+        parts.append("Départ différé")
+    return " · ".join(parts)
 
 
 def footnote_numbers(recipes):
@@ -457,9 +473,14 @@ def footnote_numbers(recipes):
 def recipe_block(recipe, footnotes):
     block = Block()
     width = COLUMN_WIDTH
-    block.text(0, 10, recipe["title"], BOLD, 10.5)
-    dy = block.paragraph(0, 12, summary_line(recipe), width, size=6.8, leading=8.5, gray=0.35)
-    dy += 2
+    block.text(0, 9, recipe["title"], BOLD, 10)
+    details = pdf_details(recipe)
+    after_title = text_width(recipe["title"], BOLD, 10) + 6
+    if after_title + text_width(details, REGULAR, 6.8) <= width:
+        block.text(after_title, 9, details, REGULAR, 6.8, 0.35)
+        dy = 12
+    else:
+        dy = block.paragraph(0, 11, details, width, size=6.8, leading=8, gray=0.35) + 1
 
     sizes = recipe["sizes"]
     name_width = width - WHERE_COLUMN - len(sizes) * SIZE_COLUMN
@@ -488,14 +509,14 @@ def recipe_block(recipe, footnotes):
         height = len(names) * BODY_LEADING + 2 * CELL_PAD - 1
         if where != previous_where:
             block.line(0, dy, width, dy, 0.5, dashed=previous_where is not None)
-            block.text(CELL_PAD, dy + CELL_PAD + 6.3, WHERE_SHORT[where], BOLD, 6)
+            block.text(CELL_PAD, dy + CELL_PAD + 5.8, WHERE_SHORT[where], BOLD, 6)
         else:
             block.line(x_name, dy, width, dy, 0.25, MID_GRAY)
         for n, line in enumerate(names):
-            block.text(x_name + CELL_PAD, dy + CELL_PAD + 6.3 + n * BODY_LEADING, line,
+            block.text(x_name + CELL_PAD, dy + CELL_PAD + 5.8 + n * BODY_LEADING, line,
                        REGULAR, BODY_SIZE)
         for x, size in zip(x_sizes, sizes):
-            block.text(x + CELL_PAD, dy + CELL_PAD + 6.3,
+            block.text(x + CELL_PAD, dy + CELL_PAD + 5.8,
                        format_quantity(ingredient["quantities"][size]), REGULAR, BODY_SIZE)
         dy += height
         previous_where = where
