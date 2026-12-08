@@ -88,9 +88,11 @@ constraint yet.
   dispenser, bread pan, raisin/nut dispenser, by hand at the beep) and its quantity for each
   loaf size (M, L, XL, or one size). The format is described in `scripts/bread.py`. These are
   the manual's recipes, not Guillaume's: his own bread is [`recipes/pain.md`](recipes/pain.md).
-- `scripts/bread.py pdf` — prints `bread/*.json` to `bread/recettes-pain.pdf` (gitignored),
-  two columns, 2 pages for the 25 recipes: every size of each recipe and where each
-  ingredient goes; the first page says what to do with each place in the machine. Standard
+- `scripts/bread.py pdf` — prints `bread/*.json` to `bread/recettes-pain.pdf` (gitignored):
+  every size of each recipe and where each ingredient goes; the first page says what to do
+  with each place in the machine. Large black text in one column (8 pages): Guillaume's
+  printer is poor, and grey or small text (2026-12-08: 7.5 pt in two columns) does not
+  read once printed. Standard
   library only, no PDF package needed. `mealie.py sync-recipes` pushes the same files to
   Mealie (size L, or the only size; the other sizes go in a note), with the tag `Pain`. Their source marker is
   `notes-home:home/cooking/bread/<file>.json`.
