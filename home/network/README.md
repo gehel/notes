@@ -77,7 +77,7 @@ rsync+sudo) land in `logs/pihole/`, collected with
 | [firewall.md](firewall.md) | Every live firewall rule on the router, in evaluation order |
 | [wifi.md](wifi.md) | Wireless: channels, ap-main's build, the 5 GHz and CAPsMAN plans |
 | [ipv6.md](ipv6.md) | IPv6 via DHCPv6-PD and the NAT66 workaround |
-| [vpn.md](vpn.md) | WireGuard road-warrior VPN for the Android phone and x1 (work laptop) |
+| [vpn.md](vpn.md) | WireGuard road-warrior VPN for the Android phone, x1 (work laptop) and France's iPhone |
 | [network.md](network.md) | The two diagrams and how to regenerate them |
 | [performance.md](performance.md) | Throughput investigation — resolved 2026-10-20: the RB2011 was the limit |
 | [qos.md](qos.md) | Bufferbloat: none, re-measured on the router 2026-10-20. No QoS needed |
@@ -115,6 +115,12 @@ re-baseline are done.
 plain A record (see the lesson on `home.ledcom.fr` endpoints). x1 is gimli reimaged, same
 `.10.92` reservation. switch-livingroom got `192.168.50.3` in `mgmt` on 2026-11-17, so x1's
 tunnel address is now on all five devices.
+
+**France's iPhone VPN** — [vpn.md](vpn.md)'s "France's iPhone" section. Full tunnel, key
+generated on the iPhone, `192.168.50.4` as `peer3`, endpoint `vpn.ledcom.fr`, **not in `mgmt`**.
+Working since 2026-12-09 (Guillaume's report). Still to record: a `peer3` print with a handshake,
+and the negative test (not in `mgmt`). The signaire check through her tunnel could close the
+signaire item below.
 
 **Reolink W320 garage camera** (`camera-garage`, `.30.21`, 2026-11-19, see `changelog.md`).
 Local only: no internet exception, NTP from `192.168.30.1`, UID/P2P and UPnP off. HA's Reolink

@@ -2,7 +2,8 @@
 
 **Status: applied and verified end-to-end, 2026-09-22.** Working road-warrior tunnel for
 Guillaume's Android phone (`MrG Galaxy S24`). **x1 (work laptop) added and verified
-2026-10-30**, see "x1" below. Full history and verifying evidence in
+2026-10-30**, see "x1" below. **France's iPhone: working 2026-12-09 (Guillaume's report), detailed checks not recorded**, see
+"France's iPhone" below. Full history and verifying evidence in
 [changelog.md](changelog.md); `scripts/wireguard-road-warrior.rsc` has been deleted per this
 repo's one-shot-script convention.
 
@@ -32,6 +33,7 @@ Recorded so they are not re-litigated:
 | Router tunnel address | `192.168.50.1/24` |
 | Phone tunnel address | `192.168.50.2/32` |
 | x1 (laptop) tunnel address | `192.168.50.3/32`, router peer `peer2`, endpoint `vpn.ledcom.fr` (see "x1" below) |
+| France's iPhone tunnel address | `192.168.50.4/32`, router peer `peer3`, endpoint `vpn.ledcom.fr`, **not in `mgmt`** (see "France's iPhone" below) |
 | Persistent keepalive | 25s on the phone (it is usually behind carrier-grade NAT). Phone side only since 2026-10-28: the router's `peer1` has no keepalive and `responder=yes`, so it never starts a handshake (`config-review.md` finding 42) |
 | NAT | **None needed.** The existing `chain=srcnat action=masquerade out-interface-list=WAN` rule (`firewall.md`'s NAT table, rule 0) has no source restriction, so `wireguard1`-sourced traffic already gets masqueraded on its way out. |
 | `chain=input` | One new accept, `protocol=udp dst-port=51820 in-interface-list=WAN connection-state=new`, placed **before** rule 6 (`defconf: drop all from WAN`) — anything after that rule never sees WAN-sourced packets at all. |
@@ -131,6 +133,80 @@ method=disabled
 `dns-search=~.` with a negative `dns-priority` makes systemd-resolved send every query to
 Pi-hole while the tunnel is up, and none to the local network's resolver.
 
+## France's iPhone
+
+**Status, 2026-12-09: working, per Guillaume ("configuration worked").** Not recorded yet: a
+`peer3` print with a handshake and the negative test below (not in `mgmt`). Step 5 (On-Demand)
+unknown. France's public key:
+`sLo/hOpF8MNbN3QJBdvcqLl9xbPJipj9j5XaIk4Vtyo=`.
+
+Decided (Guillaume, 2026-12-09):
+- **Full tunnel**, like the other two: all IPv4 traffic and all DNS through home. The same IPv6
+  gap applies: her IPv6 traffic goes out directly on networks that have it.
+- **The key pair is generated on the iPhone**, like x1: the private key never leaves the phone.
+  Only public keys are exchanged, over any channel.
+- **Not in `mgmt`.** Through the `wireguard1` dispatch rules she gets what a `vlan-users` host
+  outside `mgmt` gets: internet, Pi-hole DNS, and the named services in `users2services` (HA
+  web, Mealie, signaire). She gets nothing in `iot`, no device management, and no `vlan-users`
+  host, since `wireguard2users` is `mgmt` only. So no firewall change and no `mgmt` change on
+  any device. The `admin` users' `address=` covers all of `192.168.50.0/24`, so her address is
+  inside it; the `mgmt` list is the gate that keeps her out (see "Open" below).
+- **Endpoint `vpn.ledcom.fr`**, the plain A record, not `home.ledcom.fr`. The phone's Android
+  app resolves the name once, but the WireGuard iOS app is designed to look endpoints up again
+  when the phone changes network (unverified here). With `home.ledcom.fr`, a lookup through
+  the tunnel would get HA's LAN address from Pi-hole, the trap x1 fell into.
+
+### Steps
+
+1. **Send France the router's public key**, by message (it is public):
+   `QReTsWFSjYwkQ7Tm5l6KekxmA6sfvl+P1V0J67+NTXI=`.
+2. **On the iPhone:** install WireGuard (App Store, by WireGuard Development Team), then
+   **+ → Create from scratch**. The app fills in a new private key. Enter:
+
+   | Field | Value |
+   |---|---|
+   | Name | `home` |
+   | Addresses | `192.168.50.4/32` |
+   | Listen port, MTU | empty (automatic) |
+   | DNS servers | `192.168.20.40` |
+   | **Add peer** → Public key | the router's key from step 1 (paste it) |
+   | Pre-shared key | empty |
+   | Endpoint | `vpn.ledcom.fr:51820` |
+   | Allowed IPs | `0.0.0.0/0` |
+   | Exclude private IPs | **off**: on, it would route `192.168.0.0/16` outside the tunnel, and Pi-hole would be out of reach |
+   | Persistent keepalive | `25` |
+
+   **Save**, and accept iOS's "Add VPN configuration" prompt.
+3. **She sends you her public key**: tunnel details → Interface → Public key (tap to copy).
+4. **On the router** (your terminal). Check that only `peer1` and `peer2` exist, then add
+   `peer3` the same way as `peer2` (`responder=yes`, no keepalive, finding 42):
+   ```
+   /interface/wireguard/peers/print detail
+   /interface/wireguard/peers/add interface=wireguard1 name=peer3 comment="France, iPhone" allowed-address=192.168.50.4/32 responder=yes public-key="<France's public key>"
+   /interface/wireguard/peers/print detail
+   ```
+5. **Optional, recommended: On-Demand** (edit the tunnel → On-Demand Activation): Cellular on,
+   Wi-Fi on with **Any SSID except `LEDCOM`**. The tunnel then comes up by itself away from
+   home and stays off at home, where it cannot connect anyway (the Internet-Box has no
+   hairpin NAT). Turning the tunnel off by hand also turns On-Demand off.
+
+### Verification (from mobile data, wifi off on the iPhone)
+
+- **Router:** `/interface/wireguard/peers/print detail`. `peer3` must show a recent
+  `last-handshake`, a `current-endpoint-address` that is her carrier's (not `178.192.223.49`),
+  and `rx`/`tx` growing well past handshake size. x1's first failure showed `rx=1092`: a
+  handshake, then nothing.
+- **Public address:** a "what is my IP" page in Safari gives `178.192.223.49`.
+- **DNS and the LAN path:** `https://home.ledcom.fr` opens HA. Pi-hole answers it with
+  `192.168.20.60`, reached through `users2services` (HA web).
+- **Not in `mgmt` (negative test):** `http://192.168.20.40/admin` (Pi-hole's web UI) must time
+  out. Then `scripts/dump-logs.sh`: `logs/router.txt` must show the `users2services` deny-all
+  dropping it from `192.168.50.4`.
+- **Optional, closes the signaire item in `README.md`:** `https://signaire.ledcom.fr:8443`
+  opens. Pi-hole answers `192.168.20.70`, so this goes through
+  `users2services: signaire HTTPS (8443)` from a source outside `mgmt`, the check that rule
+  still lacks.
+
 ## Open / not yet decided
 
 - A pre-shared key (PSK) per peer, layered on top of the public-key exchange, is a documented
@@ -138,6 +214,10 @@ Pi-hole while the tunnel is up, and none to the local network's resolver.
   second secret exchanged out-of-band (router `/interface wireguard generate-key` or `wg
   genpsk` from any WireGuard install) and entered on both sides.
 - IPv6, per the gap above.
+- The `admin` users' `address=` covers all of `192.168.50.0/24`, which now includes a tunnel
+  peer outside `mgmt` (France's iPhone, `.50.4`). The `mgmt` firewall list keeps her out of
+  management. Narrowing `address=` to `.50.2` and `.50.3` would add a second gate. Not done:
+  it touches the login restriction on all five devices, with the lockout risk that carries.
 - mikrotik1 (RB2011UiAS) has no hardware crypto acceleration for WireGuard, and
   `performance.md` already shows this router working harder than ideal on plain firewalling.
   Full-tunnel means *all* the phone's internet traffic now also pays a software-crypto cost on

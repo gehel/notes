@@ -5603,3 +5603,52 @@ from a new dump.
 **Still open, deferred by Guillaume:** `https://signaire.ledcom.fr:8443` from a `users` client
 outside `mgmt`, the only check of `users2services: signaire HTTPS (8443)`. Until then that rule
 is in place (print above) but has not been seen to match.
+
+## WireGuard for France's iPhone: planned (2026-12-09)
+
+Request: road-warrior VPN for France's iPhone. **Decided** (Guillaume): **full tunnel** like
+the Android phone and x1, and **the key pair generated on the iPhone** (the private key never
+leaves it). Also decided: **not in `mgmt`**, so no firewall and no `mgmt` change on any device.
+The `wireguard1` dispatch rules give her what a non-`mgmt` `vlan-users` host gets. Tunnel
+address `192.168.50.4/32`, router peer `peer3`, endpoint `vpn.ledcom.fr:51820`. Procedure and
+checks in `vpn.md`'s "France's iPhone" section.
+
+Checked before planning (from legolas, 2026-12-09): `dig +short vpn.ledcom.fr` gives
+`178.192.223.49` both from `1.1.1.1` and from Pi-hole (`192.168.20.40`). `.50.4` is free per
+`vpn.md` and `firewall.md` (`.50.1` router, `.50.2` the phone, `.50.3` x1). That is not checked
+on the router: SSH from legolas failed (`Host key verification failed`), so step 4 starts with
+a `peers/print detail`.
+
+## France's iPhone: `peer3` added on the router (2026-12-09)
+
+France built the tunnel on the iPhone (`vpn.md` step 2) and sent her public key.
+
+**On the router** (Guillaume's terminal), `print detail` first: only `peer1` and `peer2`, so
+`.50.4` was free. Then:
+```
+/interface/wireguard/peers/add interface=wireguard1 name=peer3 comment="France, iPhone" allowed-address=192.168.50.4/32 responder=yes public-key="sLo/hOpF8MNbN3QJBdvcqLl9xbPJipj9j5XaIk4Vtyo="
+```
+`/interface/wireguard/peers/print detail`:
+```
+2  ;;; France, iPhone
+   interface=wireguard1 name="peer3" public-key="sLo/hOpF8MNbN3QJBdvcqLl9xbPJipj9j5XaIk4Vtyo=" endpoint-address="" endpoint-port=0 current-endpoint-address="" current-endpoint-port=0 allowed-address=192.168.50.4/32 client-endpoint=""
+   client-allowed-address="" responder=yes rx=0 tx=0
+```
+No handshake yet: the tunnel had not been turned on.
+
+**Tunnel works** (Guillaume, 2026-12-09: "configuration worked"). That is his report, without
+the output: no `peer3` print with a handshake, and no detail of which checks were run. **Still
+to record:** a `peers/print detail` showing `peer3` with a handshake and traffic, and the
+negative test (`http://192.168.20.40/admin` times out, and the `users2services` deny-all logs
+it from `192.168.50.4`), which shows she is not in `mgmt`. The signaire check is not claimed.
+
+**Seen in the same print, x1 (`peer2`):** `rx=56.4MiB tx=3223.5MiB last-handshake=4w21h33m36s`,
+`current-endpoint-address=212.78.192.219`. That address is neither home nor the phone's
+carrier range (`178.197.196.x`). The handshake dates from about 2026-11-10. The 2026-10-30
+tests were a ping and an SSH session. 3.2 GiB delivered to x1 means the tunnel carried
+sustained traffic from an outside network after the A-record change. In the failure mode
+(above), the router receives nothing from x1, so it sends almost nothing either. This is
+evidence for x1's last open check ("used for 15-20 min"), but not the `wg show` check
+from x1 itself. Not closed: Guillaume to confirm that x1's VPN has worked away from home.
+
+`peer1` in the same print: `last-handshake=5s` from `178.197.196.29`, `rx=7.4GiB tx=106.9GiB`.
