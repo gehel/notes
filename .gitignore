@@ -69,9 +69,8 @@ fabric.properties
 # from it. See home/home-assistant/README.md.
 /home/home-assistant/config/
 
-# Raw KitchenOwl snapshot (scripts/kitchenowl.py pull): household and user
+# Raw Mealie snapshot (scripts/mealie.py pull): household and user
 # details. Regenerate it; don't commit it. See home/cooking/README.md.
-/home/cooking/kitchenowl/
 /home/cooking/mealie/
 
 # PDFs made from home/cooking/bread/*.json by scripts/bread.py. Regenerate them.

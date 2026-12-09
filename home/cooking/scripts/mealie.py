@@ -73,12 +73,11 @@ import uuid
 from pathlib import Path
 
 import bread
-from kitchenowl import (PANTRY, SOURCE_PREFIX, bullets, on_hand, plain, sections,
-                        warn_unused_on_hand)
 
 COOKING = Path(__file__).resolve().parent.parent
 RECIPES = COOKING / "recipes"
 BREAD = COOKING / "bread"
+SOURCE_PREFIX = "notes-home:home/cooking/recipes/"
 BREAD_PREFIX = "notes-home:home/cooking/bread/"
 SOURCE_PREFIXES = (SOURCE_PREFIX, BREAD_PREFIX)
 BREAD_SIZE = "L"
@@ -87,6 +86,12 @@ PLANNING = COOKING / "planning.md"
 CATALOG = COOKING / "mealie-catalog.json"
 SNAPSHOT = COOKING / "mealie"
 DEFAULT_LIST_NAME = "Courses"
+
+# Always in stock: shop never puts these on the shopping list.
+PANTRY = {name.casefold() for name in (
+    "Eau", "Sel", "Poivre", "Sucre", "Huile", "Huile d'olive", "Vinaigre",
+    "Cumin", "Curcuma", "Paprika", "Garam Masala", "Origan", "Noix de muscade",
+)}
 
 
 # --- HTTP -------------------------------------------------------------------
@@ -260,6 +265,40 @@ def cmd_sync_catalog(api, args):
     print(f"{changes} change(s).")
     if changes and not args.apply:
         print("\nDry run. Run again with --apply to write.")
+
+
+# --- Markdown parsing -------------------------------------------------------
+
+LINK = re.compile(r"\[([^\]]*)\]\([^)]*\)")
+
+
+def plain(text):
+    """Remove Markdown links and emphasis, keep the text."""
+    text = LINK.sub(r"\1", text)
+    return text.replace("**", "").replace("*", "")
+
+
+def sections(md):
+    """Split a Markdown file into {"## heading": [lines]}."""
+    out, current = {}, None
+    for line in md.splitlines():
+        if line.startswith("## "):
+            current = line[3:].strip()
+            out[current] = []
+        elif current:
+            out[current].append(line)
+    return out
+
+
+def bullets(lines):
+    """Join each "- " bullet with its indented continuation lines."""
+    items = []
+    for line in lines:
+        if line.startswith("- "):
+            items.append(line[2:].strip())
+        elif line.startswith("  ") and items:
+            items[-1] += " " + line.strip()
+    return items
 
 
 # --- Recipes ----------------------------------------------------------------
@@ -768,6 +807,17 @@ def cmd_sync_plan(api, args):
 
 
 # --- Shopping list ----------------------------------------------------------
+
+def on_hand(value):
+    """Return the casefolded Articles of a --have value ("Oignon,Beurre")."""
+    return {name.strip().casefold() for name in (value or "").split(",") if name.strip()}
+
+
+def warn_unused_on_hand(on_hand_names, used_names):
+    """Warn about --have names that match no ingredient (a typo, usually)."""
+    for name in sorted(on_hand_names - used_names):
+        print(f"WARN   --have '{name}' matches no ingredient of these recipes.")
+
 
 def shopping_list(api, create):
     lists = api.all("/households/shopping/lists")

@@ -65,9 +65,9 @@ constraint yet.
   (It replaced `meal-log.md`; the meal feedback moved into the recipes' `## Historique`.)
 - `scripts/mealie.py` — syncs with the family's Mealie (`home/mealie/`, a Home Assistant
   add-on, API at `http://mealie.home.ledcom.fr:9925`), **the only app in use** since
-  2026-12-09. Commands: `pull` (snapshot to `mealie/`, gitignored), `sync-catalog`,
-  `sync-recipes`, `sync-plan` (lists the plan entries that aren't in `planning.md`, removes
-  them only with `--prune`) and `shop DATE|recipe.md…` (a day skips meals marked
+  2026-12-09 (it replaced KitchenOwl, whose script was deleted that day). Commands: `pull`
+  (snapshot to `mealie/`, gitignored), `sync-catalog`, `sync-recipes`, `sync-plan` (lists
+  the plan entries that aren't in `planning.md`, removes them only with `--prune`) and `shop DATE|recipe.md…` (a day skips meals marked
   `*(restes)*`), dry runs unless given `--apply`. The meal plan keeps lunch/dinner and each
   line's text. Its shopping list is `Courses`. `shop --have "Oignon,Beurre"` leaves off the
   list the `Article`s already in the house, for that run only; `PANTRY` staples (salt, oil,
@@ -75,10 +75,6 @@ constraint yet.
   to `mealie-catalog.json` (label `Foyer` for household goods) before putting it on the
   list. The token is `MEALIE_TOKEN`, from the keyring entry
   `service nono username mealie_token`. The script's header holds the details.
-- `scripts/kitchenowl.py` — the sync with KitchenOwl ("Cap 21" on app.kitchenowl.org), **no
-  longer used** (2026-12-09: Guillaume moved to Mealie). Don't run it. It stays because
-  `mealie.py` imports its Markdown helpers and `PANTRY` from it.
-
 - `bread/` — the 25 bread-machine recipes of the machine's manual (scanned 2026-12-08), one
   JSON file each, in French as printed: menu number, program duration, crusts, delayed start,
   and each ingredient with its Mealie `article`, where it goes in the machine (yeast
