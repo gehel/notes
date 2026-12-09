@@ -60,32 +60,25 @@ constraint yet.
   the raw material for learning what the family likes and for suggesting future meals.
 - [`planning.md`](planning.md) — the meal plan, past and upcoming, from 2026-10-29 on: one
   `## YYYY-MM-DD` heading per day, one line per meal (midi/soir), linking the recipes eaten.
-  It is the source for KitchenOwl's planner, which only stores a recipe and a date — the
-  lunch/dinner split and the notes stay in this file. Every side gets a recipe (even plain
+  It is the source for Mealie's meal plan. Every side gets a recipe (even plain
   [pâtes](recipes/pates.md)), so that it lands on the planner; sausages and ham stay as text.
   (It replaced `meal-log.md`; the meal feedback moved into the recipes' `## Historique`.)
-- `scripts/kitchenowl.py` — syncs with the family's KitchenOwl household ("Cap 21" on
-  app.kitchenowl.org, French catalog). `pull` writes a read-only snapshot to `kitchenowl/`
-  (gitignored). `sync-recipes` pushes `recipes/*.md`. `sync-plan` pushes `planning.md` to the
-  planner; it lists the planner entries that aren't in the file and removes them only with
-  `--prune`. `shop DATE|recipe.md…` puts ingredients on the shopping list (a day skips meals
-  marked `*(restes)*`). The write commands are dry runs unless given `--apply`. The token is
-  `KITCHENOWL_TOKEN`. Inside the sandbox it comes from the keyring
-  (`secret-tool … service nono username kitchenowl_token`). The script's header holds the
-  details, including `PANTRY`: the staples (salt, oil, dried spices…) that `plan` never puts
-  on the shopping list.
+- `scripts/mealie.py` — syncs with the family's Mealie (`home/mealie/`, a Home Assistant
+  add-on, API at `http://mealie.home.ledcom.fr:9925`), **the only app in use** since
+  2026-12-09. Commands: `pull` (snapshot to `mealie/`, gitignored), `sync-catalog`,
+  `sync-recipes`, `sync-plan` (lists the plan entries that aren't in `planning.md`, removes
+  them only with `--prune`) and `shop DATE|recipe.md…` (a day skips meals marked
+  `*(restes)*`), dry runs unless given `--apply`. The meal plan keeps lunch/dinner and each
+  line's text. Its shopping list is `Courses`. `shop --have "Oignon,Beurre"` leaves off the
+  list the `Article`s already in the house, for that run only; `PANTRY` staples (salt, oil,
+  dried spices…) are never added. A non-recipe item (lessive…) is a Mealie food too: add it
+  to `mealie-catalog.json` (label `Foyer` for household goods) before putting it on the
+  list. The token is `MEALIE_TOKEN`, from the keyring entry
+  `service nono username mealie_token`. The script's header holds the details.
+- `scripts/kitchenowl.py` — the sync with KitchenOwl ("Cap 21" on app.kitchenowl.org), **no
+  longer used** (2026-12-09: Guillaume moved to Mealie). Don't run it. It stays because
+  `mealie.py` imports its Markdown helpers and `PANTRY` from it.
 
-- `scripts/mealie.py` — the same sync with Mealie (`home/mealie/`, a Home Assistant add-on,
-  API at `http://mealie.home.ledcom.fr:9925`), run **next to KitchenOwl** for now
-  (2026-12-07). Commands: `pull` (snapshot to `mealie/`, gitignored), `sync-catalog`,
-  `sync-recipes`, `sync-plan` and `shop`, dry runs unless given `--apply`. Its shopping list
-  is `Courses`. In both scripts, `shop --have "Oignon,Beurre"` leaves off the list the
-  `Article`s already in the house, for that run only (2026-12-09). A non-recipe item
-  (lessive…) is a Mealie food too: add it to `mealie-catalog.json` (label `Foyer` for
-  household goods) before putting it on the list. Unlike KitchenOwl,
-  Mealie's meal plan keeps lunch/dinner and each line's text. The token is `MEALIE_TOKEN`,
-  from the keyring entry `service nono username mealie_token`. The script's header holds the
-  details.
 - `bread/` — the 25 bread-machine recipes of the machine's manual (scanned 2026-12-08), one
   JSON file each, in French as printed: menu number, program duration, crusts, delayed start,
   and each ingredient with its Mealie `article`, where it goes in the machine (yeast
@@ -162,19 +155,16 @@ constraint yet.
 
 ## Conventions
 
-- **Recipes are in French** (since 2026-11-02), to match the KitchenOwl household's French
-  item catalog. This README stays in English. Recipe file names are
+- **Recipes are in French** (since 2026-11-02), to match the app's French food catalog. This README stays in English. Recipe file names are
   French slugs of the title, ASCII only.
 - **One ingredient per line, `Article : quantité, précisions`**, e.g.
-  `- Carottes : ~500 g, en bâtonnets`. `Article` is the exact name of a catalog item (it's
-  matched ignoring case, but not accents: the catalog spells it "Cèleri-rave"). The quantity
-  comes first after the colon: `plan` keeps only that part (up to the first `, `) on the
-  shopping list. Mark optional items `(facultatif)`. An item used in two sub-groups (garlic in
-  the meatballs and in the sauce) can appear twice; the script merges the lines. Run
-  `sync-recipes` without `--apply` to see which names would create new catalog items.
-- **Planning a meal:** add it to `planning.md`, then `sync-recipes --apply` for any new
-  recipe, `sync-plan --apply`, and `shop DATE --apply` if it needs shopping. Do the same
-  with `mealie.py` while both run (`sync-catalog` first if a recipe brings a new `Article`). Run `pull` first:
+  `- Carottes : ~500 g, en bâtonnets`. `Article` is the name, plural or alias of a Mealie
+  food (matched ignoring case, but not accents: "Cèleri-rave"). The quantity comes first
+  after the colon, then the details. Mark optional items `(facultatif)`. Run `sync-recipes`
+  without `--apply` to see which names Mealie doesn't know yet.
+- **Planning a meal:** add it to `planning.md`, then `mealie.py sync-catalog --apply` if a
+  recipe brings a new `Article`, `sync-recipes --apply` for any new recipe,
+  `sync-plan --apply`, and `shop DATE --apply` if it needs shopping. Run `pull` first:
   the family also edits the planner and the shopping list in the app. A planner change made
   in the app goes back into `planning.md` (or `sync-plan` re-adds what was removed).
 - **Logging a meal once cooked:** add a line to each recipe's `## Historique`, as
