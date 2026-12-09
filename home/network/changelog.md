@@ -5591,6 +5591,15 @@ verified.
 - `timedatectl show-timesync --all`: `SystemNTPServers=192.168.20.1`,
   `FallbackNTPServers=192.168.20.1`.
 
-**Still open:** `https://signaire.ledcom.fr:8443` from a `users` client outside `mgmt` (tests
-`users2services: signaire HTTPS (8443)`), and a login redirect that keeps `:8443`. Then
-`firewall.md`.
+**Login redirect verified** (Guillaume, 2026-12-09): login works through
+`https://signaire.ledcom.fr:8443`, so Signaire's redirects keep `https` and `:8443`. The
+`forward-headers-strategy=framework` assumption holds.
+
+**`firewall.md` updated** (2026-12-09): the `users2services` Mealie and signaire accepts,
+`internet2services` signaire 8443 and 80, NAT 2 and 3, `.20.70` in `http-outbound`, and the
+quick-reference table. Rows marked `(+)`, from the prints in this entry and the Mealie entry, not
+from a new dump.
+
+**Still open, deferred by Guillaume:** `https://signaire.ledcom.fr:8443` from a `users` client
+outside `mgmt`, the only check of `users2services: signaire HTTPS (8443)`. Until then that rule
+is in place (print above) but has not been seen to match.

@@ -25,6 +25,12 @@ MotionEye's API and stream (`services2iot`, 8765 and 9081) and SSH (`.30.20` in 
 below). The Reolink camera `camera-garage` (`.30.21`) got one `services2iot` accept, HA -> TCP
 80/443/554/1935/8000/9000 on the `camera-garage` list, just above the deny-all. It has no
 internet exception. See `changelog.md`, 2026-11-19.
+**On 2026-12-07**, `users2services` got `Mealie (HA add-on)` (TCP 9925 to HA), and **on
+2026-12-08** the signaire Pi (`.20.70`, temporary): `users2services` and `internet2services`
+accepts for its HTTPS (8443), an `internet2services` accept for Let's Encrypt HTTP-01 (80), the
+matching NAT rules 2 and 3, and `.20.70` in `http-outbound`. The 8080 rules of the same day
+were removed again the same day and are not listed. All `(+)` rows, taken from the prints in
+`changelog.md`, not from a dump.
 On the switches,
 `ingress-filtering=yes` was set on every Ethernet/SFP port (S21, a bridge setting, not a
 firewall rule).
@@ -40,11 +46,11 @@ the same way:
 
 | From \ To | internet | users | services | iot | router mgmt |
 |---|---|---|---|---|---|
-| **users** | allow (`users2internet`) | — | `mgmt` full; DNS (53, UDP+TCP); HA web (443) for everyone; DoT (853) rejected quietly (`users2services`) | `mgmt` full; everyone -> OctoPrint web UI (80) (`users2iot`) | `mgmt` list only, + NTP (123) to gateway |
-| **services** | HTTPS from any host; HTTP (80) for `http-outbound` (HA); Pi-hole's own DNS (53) and DoT (853) (`services2internet`) | HA -> MikroTik API on `ha-mikrotik-targets` (8728), printer (631), Samsung TV (8002), `ssh-hosts` (22) (`services2users`) | — | HA -> Tuya (6668), Tasmota/IotaWatt (80), ESPHome (6053), Reolink `camera-garage` (80, 443, 554, 1935, 8000, 9000), `ssh-hosts` (22) (`services2iot`) | NTP (123) to gateway; HA API (8728) |
+| **users** | allow (`users2internet`) | — | `mgmt` full; DNS (53, UDP+TCP); HA web (443) and Mealie (9925) for everyone; signaire HTTPS (8443); DoT (853) rejected quietly (`users2services`) | `mgmt` full; everyone -> OctoPrint web UI (80) (`users2iot`) | `mgmt` list only, + NTP (123) to gateway |
+| **services** | HTTPS from any host; HTTP (80) for `http-outbound` (HA, signaire); Pi-hole's own DNS (53) and DoT (853) (`services2internet`) | HA -> MikroTik API on `ha-mikrotik-targets` (8728), printer (631), Samsung TV (8002), `ssh-hosts` (22) (`services2users`) | — | HA -> Tuya (6668), Tasmota/IotaWatt (80), ESPHome (6053), Reolink `camera-garage` (80, 443, 554, 1935, 8000, 9000), `ssh-hosts` (22) (`services2iot`) | NTP (123) to gateway; HA API (8728) |
 | **iot** | deny by default; ceiling fan silenced first; `octoprint` and `iotawatt` 80/443; `iotawatt` NTP (123) (`iot2internet`) | deny, logged (`iot2users`) | ceiling fan's DNS dropped first; Pi-hole DNS (53); MQTT to HA (1883); DoT rejected quietly (`iot2services`) | — | NTP (123) to gateway only |
 | **wireguard** (phone) | as users (`users2internet`) | `mgmt` hosts only (`wireguard2users`; the phone is in `mgmt`) | as users (`users2services`) | as users (`users2iot`) | `mgmt` list (the phone is in it) |
-| **internet** | — | — | HA HTTPS (443) via dst-nat only (`internet2services`) | — | WireGuard (UDP 51820) only |
+| **internet** | — | — | via dst-nat only: HA HTTPS (443); signaire HTTPS (8443) and HTTP-01 (80) (`internet2services`) | — | WireGuard (UDP 51820) only |
 
 **ICMP is not governed by the table.** The `ICMP` chain is reached from `forward` rule 22,
 before the dispatch rules, so rate-limited ping works between every VLAN pair and to/from the
@@ -145,6 +151,8 @@ Every chain except `users2internet` and `internet2services` ends in a logged den
 | 63 | accept | `connection-state=new protocol=tcp dst-address=192.168.20.40 dst-port=53` | users2services: DNS (TCP) |
 | 64 | accept | `connection-state=new protocol=tcp dst-address=192.168.20.60 dst-port=443` | users2services: HA web |
 | 65 | reject (tcp-reset) | `protocol=tcp dst-address=192.168.20.40 dst-port=853` | users2services: reject DoT probe (853), quiet |
+| (+) | accept | `connection-state=new protocol=tcp dst-address=192.168.20.60 dst-port=9925` | users2services: Mealie (HA add-on), added 2026-12-07 |
+| (+) | accept | `connection-state=new protocol=tcp dst-address=192.168.20.70 dst-port=8443` | users2services: signaire HTTPS (8443), added 2026-12-08; not yet seen to match from a non-`mgmt` client |
 | 66 | drop, logged | *(none, catch-all)* | users2services: deny everything else |
 
 **`users2iot`**
@@ -221,6 +229,8 @@ Every chain except `users2internet` and `internet2services` ends in a logged den
 | # | Action | Match | Comment |
 |---|---|---|---|
 | 87 | accept | `connection-state=new connection-nat-state=dstnat protocol=tcp dst-address=192.168.20.60 dst-port=443` | internet2services: Home Assistant HTTPS |
+| (+) | accept | `connection-state=new connection-nat-state=dstnat protocol=tcp dst-address=192.168.20.70 dst-port=8443` | internet2services: signaire HTTPS (8443), added 2026-12-08 |
+| (+) | accept | `connection-state=new connection-nat-state=dstnat protocol=tcp dst-address=192.168.20.70 dst-port=80` | internet2services: signaire ACME HTTP-01 (80), added 2026-12-08 |
 
 **`wireguard2users`**
 
@@ -238,12 +248,16 @@ Every chain except `users2internet` and `internet2services` ends in a logged den
 |---|---|---|---|---|
 | 0 | `srcnat` | masquerade | `out-interface-list=WAN` |  |
 | 1 | `dstnat` | dst-nat -> `192.168.20.60:443` | `protocol=tcp in-interface-list=WAN dst-port=443` | Home Assistant - HTTPS |
+| (+) 2 | `dstnat` | dst-nat -> `192.168.20.70:8443` | `protocol=tcp in-interface-list=WAN dst-port=8443` | signaire - HTTPS (8443), added 2026-12-08 |
+| (+) 3 | `dstnat` | dst-nat -> `192.168.20.70:80` | `protocol=tcp in-interface-list=WAN dst-port=80` | signaire - ACME HTTP-01 (80), added 2026-12-08 |
 
 
 Rule 1 pairs with the `internet2services` dispatch (36) and its accept (87). **It has no
 `dst-address=`** on purpose (since 2026-09-11): matching `in-interface-list=WAN` survives any
 WAN address change, which is what let the cutover move the DMZ host to `192.168.1.103` with no
-rule change. IPv6 has one more NAT rule, the NAT66 masquerade (below).
+rule change. Rules 2 and 3 (signaire, temporary) follow the same pattern and pair with the two
+signaire `internet2services` accepts. Rule 3 makes WAN 80 the Pi's, for Caddy's certificate
+renewals and its redirect to `:8443`. IPv6 has one more NAT rule, the NAT66 masquerade (below).
 
 ## router — address lists in use
 
@@ -254,7 +268,7 @@ rule change. IPv6 has one more NAT rule, the NAT66 masquerade (below).
 | `octoprint` | OctoPrint wired (`.30.80`) and wifi (`.30.81`) | exception to `iot2internet` and `users2iot` |
 | `iotawatt` | IotaWatt (`.30.50`) | exception to `iot2internet` (firmware updates, NTP) |
 | `camera-garage` | Reolink W320 garage camera (`.30.21`), added 2026-11-19 | destination of `services2iot`'s HA -> camera-garage (Reolink). No internet exception. (Replaces `motioneye`, removed 2026-11-19.) |
-| `http-outbound` | Home Assistant (`.20.60`) | exception to `services2internet`'s HTTPS-only policy |
+| `http-outbound` | Home Assistant (`.20.60`), signaire Pi (`.20.70`, added 2026-12-08) | exception to `services2internet`'s HTTPS-only policy |
 | `ssh-hosts` | desktop, OctoPrint wired and wifi (MotionEye removed 2026-11-19) | HA's SSH monitoring, used by `services2users` and `services2iot` |
 | `samsung-tv` | TV wired (`.10.50`) and wifi (`.10.51`) | finding 36's fix: HA -> TV (8002) |
 | `bogons` | RFC 1918/3330 ranges; `10.0.0.0/8`, `192.168.0.0/16` and `224.0.0.0/4` disabled | `forward` rule 23 |
