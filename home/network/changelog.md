@@ -5636,11 +5636,25 @@ France built the tunnel on the iPhone (`vpn.md` step 2) and sent her public key.
 ```
 No handshake yet: the tunnel had not been turned on.
 
-**Tunnel works** (Guillaume, 2026-12-09: "configuration worked"). That is his report, without
-the output: no `peer3` print with a handshake, and no detail of which checks were run. **Still
-to record:** a `peers/print detail` showing `peer3` with a handshake and traffic, and the
-negative test (`http://192.168.20.40/admin` times out, and the `users2services` deny-all logs
-it from `192.168.50.4`), which shows she is not in `mgmt`. The signaire check is not claimed.
+**Tunnel works** (Guillaume, 2026-12-09: "configuration worked").
+
+**Verified on the router** (Guillaume's terminal, `/interface/wireguard/peers/print detail`,
+later the same evening):
+```
+2  ;;; France, iPhone
+   interface=wireguard1 name="peer3" public-key="sLo/hOpF8MNbN3QJBdvcqLl9xbPJipj9j5XaIk4Vtyo=" endpoint-address="" endpoint-port=0 current-endpoint-address=213.55.186.66 current-endpoint-port=46398 allowed-address=192.168.50.4/32 client-endpoint=""
+   client-allowed-address="" responder=yes rx=2416.9KiB tx=13.2MiB last-handshake=9m8s
+```
+- `current-endpoint-address=213.55.186.66`: neither home (`178.192.223.49`) nor the Android
+  phone's carrier range (`178.197.196.x`), so the session came in from outside. That it is
+  her mobile carrier is assumed, not checked.
+- `rx=2416.9KiB tx=13.2MiB`: traffic both ways, far beyond a handshake. This is not the
+  x1 failure mode, where the handshake works and then nothing passes.
+
+**The tunnel is verified.** **Still open:** the negative test (`http://192.168.20.40/admin`
+times out from the iPhone, and the `users2services` deny-all logs it from `192.168.50.4`).
+That is the functional proof that she is not in `mgmt`. Until then it rests on configuration:
+no `mgmt` entry was added for `.50.4` on any device. The signaire check is not claimed.
 
 **Seen in the same print, x1 (`peer2`):** `rx=56.4MiB tx=3223.5MiB last-handshake=4w21h33m36s`,
 `current-endpoint-address=212.78.192.219`. That address is neither home nor the phone's

@@ -2,7 +2,7 @@
 
 **Status: applied and verified end-to-end, 2026-09-22.** Working road-warrior tunnel for
 Guillaume's Android phone (`MrG Galaxy S24`). **x1 (work laptop) added and verified
-2026-10-30**, see "x1" below. **France's iPhone: working 2026-12-09 (Guillaume's report), detailed checks not recorded**, see
+2026-10-30**, see "x1" below. **France's iPhone added and verified 2026-12-09**, see
 "France's iPhone" below. Full history and verifying evidence in
 [changelog.md](changelog.md); `scripts/wireguard-road-warrior.rsc` has been deleted per this
 repo's one-shot-script convention.
@@ -135,9 +135,9 @@ Pi-hole while the tunnel is up, and none to the local network's resolver.
 
 ## France's iPhone
 
-**Status, 2026-12-09: working, per Guillaume ("configuration worked").** Not recorded yet: a
-`peer3` print with a handshake and the negative test below (not in `mgmt`). Step 5 (On-Demand)
-unknown. France's public key:
+**Status, 2026-12-09: working and verified** (`peer3` handshake from an outside address,
+2.4 MiB in, 13.2 MiB out; `changelog.md`). Still open: the negative test below (not in
+`mgmt`). Step 5 (On-Demand): not known whether it was set. France's public key:
 `sLo/hOpF8MNbN3QJBdvcqLl9xbPJipj9j5XaIk4Vtyo=`.
 
 Decided (Guillaume, 2026-12-09):

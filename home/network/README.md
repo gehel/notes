@@ -118,9 +118,9 @@ tunnel address is now on all five devices.
 
 **France's iPhone VPN** — [vpn.md](vpn.md)'s "France's iPhone" section. Full tunnel, key
 generated on the iPhone, `192.168.50.4` as `peer3`, endpoint `vpn.ledcom.fr`, **not in `mgmt`**.
-Working since 2026-12-09 (Guillaume's report). Still to record: a `peer3` print with a handshake,
-and the negative test (not in `mgmt`). The signaire check through her tunnel could close the
-signaire item below.
+Verified 2026-12-09 (`peer3` handshake and traffic from an outside address). Still open: the
+negative test (not in `mgmt`), and optionally the signaire check through her tunnel, which could
+close the signaire item below.
 
 **Reolink W320 garage camera** (`camera-garage`, `.30.21`, 2026-11-19, see `changelog.md`).
 Local only: no internet exception, NTP from `192.168.30.1`, UID/P2P and UPnP off. HA's Reolink
