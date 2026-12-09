@@ -25,7 +25,11 @@ writes an ingredient as free text: a recipe with an unknown Article is
 skipped. Add the Article to mealie-catalog.json, as an alias of an
 existing food or as a new food, then run sync-catalog. The quantity
 gives the amount and the unit, if the unit is in Mealie. The script
-finds each recipe by its source marker in the "orgURL" field.
+finds each recipe by its source marker in the "orgURL" field. Times go
+only in the seconds fields (Mealie shows the text field after them, so
+"15 min" would show twice), and every "~" of the description, the steps
+and the notes is escaped (Mealie reads them as Markdown, where two "~"
+strike the text between them through).
 
 sync-plan pushes planning.md to the Mealie meal plan. Each "- midi :"
 line gives lunch entries, each "- soir :" line dinner entries, any other
@@ -447,9 +451,29 @@ def parse_bread(path, cat):
     return fields, unknown
 
 
+def markdown_safe(text):
+    """Escape the "~" of text that Mealie shows as Markdown.
+
+    Mealie renders the description, the steps and the notes as Markdown,
+    where two "~" around a span strike it through: "~54 pancakes (~6"
+    comes out struck. "\\~" shows a plain "~".
+    """
+    return text.replace("~", "\\~")
+
+
+def markdown_fields(recipe):
+    """Return recipe with its Markdown text fields made safe."""
+    return {**recipe,
+            "description": markdown_safe(recipe["description"]),
+            "recipeInstructions": [{**s, "text": markdown_safe(s["text"])}
+                                   for s in recipe["recipeInstructions"]],
+            "notes": [{**n, "text": markdown_safe(n["text"])} for n in recipe["notes"]]}
+
+
 def parse_file(path, cat):
     """Read a recipes/*.md or a bread/*.json recipe."""
-    return (parse_bread if path.suffix == ".json" else parse_recipe)(path, cat)
+    recipe, unknown = (parse_bread if path.suffix == ".json" else parse_recipe)(path, cat)
+    return markdown_fields(recipe), unknown
 
 
 def source_path(name):
@@ -497,7 +521,9 @@ def parse_meta(meta, where):
         if not m:
             sys.exit(f"{where}: cannot read the time '{part}'.")
         key = TIME_FIELDS[m.group(1)]
-        fields[key] = m.group(2).strip()
+        # Mealie shows the seconds field, and the text field after it: only the
+        # seconds, or "15 min" shows twice ("15 minutes 15 min").
+        fields[key] = ""
         fields[key + "Seconds"] = seconds(m.group(2), where)
     fields["recipeCategory"] = names(meta.get("Catégorie", ""))
     fields["tags"] = names(meta.get("Tags", ""))
