@@ -146,7 +146,7 @@ constraint yet.
 | [Saucisses aux choux, poireaux fondus et carottes](recipes/saucisses-aux-choux-poireaux-carottes.md) | Yes (without the potatoes) | Baseline |
 | [Bacon au four](recipes/bacon-au-four.md) | Not really — fatty (brunch dish) | Baseline |
 | [Œufs du brunch : au plat, pochés, brouillés](recipes/oeufs-brunch.md) | Yes | Baseline |
-| [Pancakes à l'américaine](recipes/pancakes.md) | No — flour and sugar (brunch dish) | Marmiton recipe, tripled (9 eggs), no butter (Guillaume) |
+| [Pancakes à l'américaine](recipes/pancakes.md) | No — flour and sugar (brunch dish) | Marmiton recipe (18 pancakes), no butter (Guillaume) |
 | [Filets de truite au four](recipes/truite-au-four.md) | Yes | Baseline |
 
 ## Conventions

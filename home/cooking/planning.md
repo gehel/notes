@@ -249,7 +249,7 @@ repas. Le bilan de chaque repas va dans l'`## Historique` de la recette.
 
 - midi : brunch d'anniversaire d'Augustin, 9 personnes : [bacon au four](recipes/bacon-au-four.md),
   [œufs au plat, pochés et brouillés](recipes/oeufs-brunch.md),
-  [pancakes](recipes/pancakes.md), [plateau de fromages](recipes/plateau-de-fromages.md)
+  [pancakes](recipes/pancakes.md) (recette ×3 : 9 œufs), [plateau de fromages](recipes/plateau-de-fromages.md)
   (~800 g pour 9), [pain](recipes/pain.md) maison (départ différé le samedi soir), baguette de
   la boulangerie, carottes et chou-fleur en crudités (la moitié du chou-fleur, l'autre moitié
   pour le soir), jus de fruits acheté. Gâteau d'anniversaire : à voir.

@@ -4,25 +4,23 @@
 - **Statut :** recette choisie par Guillaume : « Les vrais pancakes à l'américaine » de
   Marmiton
   (https://www.marmiton.org/recettes/recette_les-vrais-pancakes-a-l-americaine_17704.aspx),
-  18 pancakes, ici triplée (9 œufs), et **sans beurre** (Guillaume, 2026-12-09 : c'est
-  meilleur sans).
-- **Pour :** un brunch de 9 personnes, avec beaucoup d'autres choses sur la table : recette
-  Marmiton triplée, ~54 petits pancakes (~6 par personne).
-- **Portions :** 9
-- **Rendement :** 54 pancakes
-- **Temps :** préparation 15 min, cuisson 1 h 30, total 2 h 30
+  avec ses quantités, mais **sans beurre** (Guillaume, 2026-12-09 : c'est meilleur sans).
+- **Pour :** 18 petits pancakes, comme sur Marmiton. Multiplier dans Mealie au besoin : ×3
+  (9 œufs) pour un brunch de 9 personnes, ~6 pancakes chacun.
+- **Rendement :** 18 pancakes
+- **Temps :** préparation 10 min, cuisson 30 min, total 1 h 25
 - **Catégorie :** Plat principal
 - **Tags :** Végétarien, Plat de midi
 - **Ustensiles :** Poêle
 
 ## Ingrédients
 
-- Farine : 750 g
-- Bicarbonate de soude : 3 cc
-- Sucre : 3 cs
-- Sel : 1,5 cc
-- Œufs : 9, battus
-- Babeurre : 1,5 l, ou du lait fermenté, ou du yaourt à boire nature
+- Farine : 250 g
+- Bicarbonate de soude : 1 cc
+- Sucre : 1 cs
+- Sel : ½ cc
+- Œufs : 3, battus
+- Babeurre : 5 dl, ou du lait fermenté, ou du yaourt à boire nature
 - Sirop d'érable : pour servir (facultatif)
 
 ## Étapes
@@ -44,7 +42,7 @@
 - La recette d'origine compte aussi « 2 cuillères à soupe de blé » (sans plus de précision :
   probablement du germe ou du son de blé). Laissé de côté ici.
 - Le babeurre se trouve au rayon lait (Migros, Coop), parfois sous le nom « lait battu ».
-- 54 pancakes à ~4 min chacun dans une seule petite poêle, c'est long : utiliser 2 ou 3
-  poêles à la fois, ou une grande poêle pour en cuire 3–4 à la fois.
+- Chaque pancake cuit ~4 min dans une petite poêle : pour une grosse quantité, utiliser 2
+  ou 3 poêles à la fois, ou une grande poêle pour en cuire 3–4 à la fois.
 
 ## Historique
