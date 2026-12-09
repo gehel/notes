@@ -4,26 +4,26 @@
 - **Statut :** recette choisie par Guillaume : « Les vrais pancakes à l'américaine » de
   Marmiton
   (https://www.marmiton.org/recettes/recette_les-vrais-pancakes-a-l-americaine_17704.aspx),
-  18 pancakes, ici doublée. Pas encore la version de Guillaume.
+  18 pancakes, ici triplée (9 œufs). Pas encore la version de Guillaume.
 - **Pour :** un brunch de 9 personnes, avec beaucoup d'autres choses sur la table : recette
-  Marmiton doublée, ~36 petits pancakes (~4 par personne).
+  Marmiton triplée, ~54 petits pancakes (~6 par personne).
 - **Portions :** 9
-- **Rendement :** 36 pancakes
-- **Temps :** préparation 10 min, cuisson 1 h, total 2 h
+- **Rendement :** 54 pancakes
+- **Temps :** préparation 15 min, cuisson 1 h 30, total 2 h 30
 - **Catégorie :** Plat principal
 - **Tags :** Végétarien, Plat de midi
 - **Ustensiles :** Poêle
 
 ## Ingrédients
 
-- Farine : 500 g
-- Bicarbonate de soude : 2 cc
-- Sucre : 2 cs
-- Sel : 1 cc
-- Œufs : 6, battus
-- Beurre : 60 g, fondu et refroidi
-- Babeurre : 1 l, ou du lait fermenté, ou du yaourt à boire nature
-- Beurre : ~60 g, pour la cuisson
+- Farine : 750 g
+- Bicarbonate de soude : 3 cc
+- Sucre : 3 cs
+- Sel : 1,5 cc
+- Œufs : 9, battus
+- Beurre : 90 g, fondu et refroidi
+- Babeurre : 1,5 l, ou du lait fermenté, ou du yaourt à boire nature
+- Beurre : ~90 g, pour la cuisson
 - Sirop d'érable : pour servir (facultatif)
 
 ## Étapes
@@ -44,7 +44,7 @@
 - La recette d'origine compte aussi « 2 cuillères à soupe de blé » (sans plus de précision :
   probablement du germe ou du son de blé). Laissé de côté ici.
 - Le babeurre se trouve au rayon lait (Migros, Coop), parfois sous le nom « lait battu ».
-- 36 pancakes à ~4 min chacun dans une seule petite poêle, c'est long : utiliser 2 ou 3
+- 54 pancakes à ~4 min chacun dans une seule petite poêle, c'est long : utiliser 2 ou 3
   poêles à la fois, ou une grande poêle pour en cuire 3–4 à la fois.
 
 ## Historique
