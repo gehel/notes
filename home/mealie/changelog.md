@@ -87,3 +87,18 @@ and updated all 40 recipes. A second run: 40 `OK`. Spot check through the API of
 Times come only from what each recipe's steps or notes give: `hachis-parmentier` and
 `spaghetti-primavera` have none. Also pushed to KitchenOwl (`kitchenowl.py sync-recipes
 --apply`: 39 updated, `spaghetti-primavera` skipped as before, a recipe made in the app).
+
+## 2026-12-09 — KitchenOwl retired; open item 5 closed
+
+Guillaume no longer uses KitchenOwl: Mealie is the family's only meal app. Done in
+`home/cooking/`: the README calls Mealie the only app (commit 278fd52); `kitchenowl.py` was
+deleted and the helpers `mealie.py` needed moved into it (commit 0e313a3); the raw KitchenOwl
+snapshot (`home/cooking/kitchenowl/`, pulled 2026-12-07) is deleted. That closes open item 5
+("Relation to KitchenOwl"). Nothing was changed in KitchenOwl itself: its household and data
+are still there.
+
+Before deleting the snapshot, it was compared with `home/cooking/`: two recipes were only in
+KitchenOwl, both from Swissmilk, and are now `recipes/pate-a-crepes.md` and
+`recipes/pate-a-pizza.md`. The pizza dough brings a new food, `levure fraîche`, added to
+`mealie-catalog.json`. **Not yet pushed to Mealie**: `sync-catalog --apply` then
+`sync-recipes --apply` are still to run.

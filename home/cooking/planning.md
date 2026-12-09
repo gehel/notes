@@ -1,9 +1,9 @@
 # Planning des repas
 
-Le planning de KitchenOwl, en local : ce fichier est la source, `scripts/kitchenowl.py
-sync-plan` le pousse sur le planificateur. Un jour par titre `## AAAA-MM-JJ`, un repas par
-ligne. Chaque lien vers `recipes/` est une recette planifiée ce jour-là ; le reste de la ligne
-est une note pour nous, que KitchenOwl ne garde pas. `*(restes)*` : rien à acheter pour ce
+Le planning de Mealie, en local : ce fichier est la source, `scripts/mealie.py sync-plan` le
+pousse sur le planificateur. Un jour par titre `## AAAA-MM-JJ`, un repas par ligne (`midi`,
+`soir`). Chaque lien vers `recipes/` est une recette planifiée ce jour-là ; le texte de la
+ligne va avec la première recette du repas. `*(restes)*` : rien à acheter pour ce
 repas. Le bilan de chaque repas va dans l'`## Historique` de la recette.
 
 ## 2026-10-29 jeu

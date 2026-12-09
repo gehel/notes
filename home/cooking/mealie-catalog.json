@@ -45,6 +45,7 @@
     {"name": "lessive", "label": "Foyer"},
     {"name": "levure chimique", "label": "Baking"},
     {"name": "levain", "label": "Baking"},
+    {"name": "levure fraîche", "label": "Baking"},
     {"name": "levure sèche", "label": "Baking"},
     {"name": "marron au sirop", "pluralName": "marrons au sirop", "label": "Conserves"},
     {"name": "matcha", "label": "Boissons"},

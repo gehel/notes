@@ -148,6 +148,8 @@ constraint yet.
 | [Œufs du brunch : au plat, pochés, brouillés](recipes/oeufs-brunch.md) | Yes | Baseline |
 | [Pancakes à l'américaine](recipes/pancakes.md) | No — flour and sugar (brunch dish) | Marmiton recipe (18 pancakes), no butter (Guillaume) |
 | [Filets de truite au four](recipes/truite-au-four.md) | Yes | Baseline |
+| [Pâte à crêpes](recipes/pate-a-crepes.md) | No — flour (brunch or lunch) | Swissmilk recipe, KitchenOwl's quantities to check |
+| [Pâte à pizza](recipes/pate-a-pizza.md) | No — dough (lunch dish) | Swissmilk recipe |
 
 ## Conventions
 

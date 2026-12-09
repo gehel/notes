@@ -16,8 +16,8 @@ says otherwise.
 
 Claude's API access works (verified 2026-12-07, Mealie v3.29.0): user `claude`, token
 `MEALIE_TOKEN` in the sandbox, API at `http://mealie.home.ledcom.fr:9925`. It holds the 40 recipes and the meal plan of
-`home/cooking/`, pushed by `cooking/scripts/mealie.py` (see the cooking README). Mealie runs **next to
-KitchenOwl** for now (decided 2026-12-07); retiring KitchenOwl is a later decision.
+`home/cooking/`, pushed by `cooking/scripts/mealie.py` (see the cooking README). Since 2026-12-09
+Mealie is the family's **only** meal app: KitchenOwl is retired (see the changelog).
 
 ## API access from the sandbox
 
@@ -215,10 +215,6 @@ kubectl patch pv "$(kubectl -n mealie get pvc mealie-data -o jsonpath='{.spec.vo
    NetworkPolicy (step 7). Also unverified from the sandbox (registries blocked): the OCI chart
    locations and the image tag. GitHub shows the releases exist.
 4. **`HOST_IP=*`** in `mealie.env`: narrow it to the cluster's pod CIDR once known.
-5. **Relation to KitchenOwl** (`home/cooking/`): not decided. Mealie's planner stores the
-   meal type (lunch/dinner/side) and notes, which KitchenOwl's doesn't. That's why
-   `home/cooking/planning.md` keeps the lunch/dinner split. Moving `scripts/kitchenowl.py`'s
-   role to Mealie's API is a separate decision.
 
 ## Hard-won lessons
 
