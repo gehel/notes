@@ -222,3 +222,17 @@ repas. Le bilan de chaque repas va dans l'`## Historique` de la recette.
   (plus de poulet), avec le reste du [tofu sauté](recipes/tofu-saute-legumes.md) de lundi midi
   *(restes)*, [pain](recipes/pain.md) maison pour les enfants. Guillaume seul avec les
   enfants ; France mange au travail.
+
+## 2026-12-09 mer
+
+- midi : Guillaume seul — rien à planifier.
+- soir : [saucisses aux choux, poireaux fondus et carottes](recipes/saucisses-aux-choux-poireaux-carottes.md)
+  (un papet vaudois défait),
+  [pommes de terre bouillies](recipes/pommes-de-terre-bouillies.md) pour France et les
+  enfants, à mélanger aux poireaux. Plus grand-chose au frigo : tout est à acheter.
+
+## 2026-12-11 ven
+
+- midi : [spaghetti primavera](recipes/spaghetti-primavera.md) (ajouté dans Mealie par la
+  famille). De saison : poireaux, carottes, chou kale et petits pois surgelés plutôt que
+  courgettes et poivrons.

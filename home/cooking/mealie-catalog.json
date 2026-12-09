@@ -60,6 +60,7 @@
     {"name": "pâtes", "label": "Céréales"},
     {"name": "poivre", "label": "Épices"},
     {"name": "sbrinz", "label": "Produits laitiers"},
+    {"name": "saucisse aux choux", "pluralName": "saucisses aux choux", "label": "Viande"},
     {"name": "sel", "label": "Épices"},
     {"name": "son de blé", "label": "Céréales"},
     {"name": "sultanine", "pluralName": "sultanines", "label": "Fruits & Légumes"},

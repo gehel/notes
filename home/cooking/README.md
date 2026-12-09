@@ -150,6 +150,7 @@ constraint yet.
 | [Dhal de lentilles corail](recipes/dhal-lentilles-corail.md) | No — legumes (lunch dish) | Baseline |
 | [Poulet sauce moutarde](recipes/poulet-sauce-moutarde.md) | Yes (without the mash) | Baseline |
 | [Cabillaud poêlé sur lit d'épinards à l'ail](recipes/cabillaud-epinards.md) | Yes | Baseline |
+| [Saucisses aux choux, poireaux fondus et carottes](recipes/saucisses-aux-choux-poireaux-carottes.md) | Yes (without the potatoes) | Baseline |
 
 ## Conventions
 
