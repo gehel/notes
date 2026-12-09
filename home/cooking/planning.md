@@ -236,3 +236,24 @@ repas. Le bilan de chaque repas va dans l'`## Historique` de la recette.
 - midi : [spaghetti primavera](recipes/spaghetti-primavera.md) (ajouté dans Mealie par la
   famille). De saison : poireaux, carottes, chou kale et petits pois surgelés plutôt que
   courgettes et poivrons.
+
+## 2026-12-12 sam
+
+- midi : raclette au restaurant pour un anniversaire — rien à cuisiner.
+- soir : [soupe de courge](recipes/soupe-courge.md), avec des dés de
+  [tofu fumé](recipes/tofu-fume-roti.md) grillés à la poêle dessus (~400 g),
+  [pain](recipes/pain.md) maison pour France et les enfants. Léger et rapide après la
+  raclette ; la soupe peut se faire le matin.
+
+## 2026-12-13 dim
+
+- midi : brunch d'anniversaire d'Augustin, 9 personnes : [bacon au four](recipes/bacon-au-four.md),
+  [œufs au plat, pochés et brouillés](recipes/oeufs-brunch.md),
+  [pancakes](recipes/pancakes.md), [plateau de fromages](recipes/plateau-de-fromages.md)
+  (~800 g pour 9), [pain](recipes/pain.md) maison (départ différé le samedi soir), baguette de
+  la boulangerie, carottes et chou-fleur en crudités (la moitié du chou-fleur, l'autre moitié
+  pour le soir), jus de fruits acheté. Gâteau d'anniversaire : à voir.
+- soir : [filets de truite au four](recipes/truite-au-four.md),
+  [carottes et chou-fleur rôtis](recipes/carottes-chou-fleur-rotis.md) (l'autre moitié du
+  chou-fleur du brunch), [riz](recipes/riz.md) pour France et les enfants. Léger après le
+  brunch.

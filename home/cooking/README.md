@@ -155,6 +155,10 @@ constraint yet.
 | [Poulet sauce moutarde](recipes/poulet-sauce-moutarde.md) | Yes (without the mash) | Baseline |
 | [Cabillaud poêlé sur lit d'épinards à l'ail](recipes/cabillaud-epinards.md) | Yes | Baseline |
 | [Saucisses aux choux, poireaux fondus et carottes](recipes/saucisses-aux-choux-poireaux-carottes.md) | Yes (without the potatoes) | Baseline |
+| [Bacon au four](recipes/bacon-au-four.md) | Not really — fatty (brunch dish) | Baseline |
+| [Œufs du brunch : au plat, pochés, brouillés](recipes/oeufs-brunch.md) | Yes | Baseline |
+| [Pancakes à l'américaine](recipes/pancakes.md) | No — flour and sugar (brunch dish) | Marmiton recipe, doubled |
+| [Filets de truite au four](recipes/truite-au-four.md) | Yes | Baseline |
 
 ## Conventions
 
