@@ -5,8 +5,9 @@
   Marmiton
   (https://www.marmiton.org/recettes/recette_les-vrais-pancakes-a-l-americaine_17704.aspx),
   avec ses quantités, mais **sans beurre** (Guillaume, 2026-12-09 : c'est meilleur sans).
-- **Pour :** 18 petits pancakes, comme sur Marmiton. Multiplier dans Mealie au besoin : ×3
-  (9 œufs) pour un brunch de 9 personnes, ~6 pancakes chacun.
+- **Pour :** 4 personnes, 18 petits pancakes, comme sur Marmiton. Multiplier dans Mealie au
+  besoin : ×3 (9 œufs) pour un brunch de 9 personnes, ~6 pancakes chacun.
+- **Portions :** 4
 - **Rendement :** 18 pancakes
 - **Temps :** préparation 10 min, cuisson 30 min, total 1 h 25
 - **Catégorie :** Plat principal
