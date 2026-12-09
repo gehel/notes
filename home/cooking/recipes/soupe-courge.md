@@ -21,7 +21,7 @@
 - Courge : ~1 kg de chair (une Hokkaido de ~1,2 kg) — rôtie, ou crue en cubes de ~3 cm
 - Oignon : 2, hachés
 - Ail : 2–3 gousses, hachées
-- Lait de coco : 1 boîte (4 dl)
+- Lait de coco : 5 dl
 - Bouillon de légumes : ~6 dl, ou de l'eau
 - Huile
 - Sel

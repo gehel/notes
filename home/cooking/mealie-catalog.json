@@ -38,6 +38,7 @@
     {"name": "graine de lin", "pluralName": "graines de lin", "label": "Collations"},
     {"name": "graine de pavot", "pluralName": "graines de pavot", "label": "Collations"},
     {"name": "huile de tournesol", "label": "Oils"},
+    {"name": "jus de fruits", "label": "Boissons"},
     {"name": "jus de légumes", "label": "Boissons"},
     {"name": "lait écrémé en poudre", "label": "Produits laitiers"},
     {"name": "lardons", "label": "Charcuterie"},
