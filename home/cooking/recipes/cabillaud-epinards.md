@@ -39,8 +39,7 @@
 
 ## Notes
 
-- ~20 min. Le cabillaud cuit à la vapeur des épinards : il reste moelleux sans beaucoup de
-  gras.
+- Le cabillaud cuit à la vapeur des épinards : il reste moelleux sans beaucoup de gras.
 - Le cabillaud passe vite de cuit à sec : vérifier dès 8 min, surtout pour des filets fins.
 
 ## Historique

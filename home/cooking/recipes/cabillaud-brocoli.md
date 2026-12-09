@@ -41,7 +41,7 @@
 
 ## Notes
 
-- ~20 min. Lancer le [riz](riz.md) ~45 min avant de servir, puis le four.
+- Lancer le [riz](riz.md) ~45 min avant de servir, puis le four.
 - Le cabillaud passe vite de cuit à sec : vérifier dès 10 min, surtout pour des filets
   fins.
 - Pour manger plus tard (p. ex. avant ou après un entraînement), le cabillaud se réchauffe

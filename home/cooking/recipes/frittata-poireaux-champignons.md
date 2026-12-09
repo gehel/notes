@@ -39,7 +39,7 @@
 
 ## Notes
 
-- ~30 min en tout. Légère : convient au lundi soir, avant le kendo.
+- Légère : convient au lundi soir, avant le kendo.
 - Les légumes sont interchangeables : courgette, poivron, oignon, restes de légumes rôtis.
   Pas de petits pois ni de pommes de terre dans la part de Guillaume.
 - Se mange aussi froide : les restes vont au repas de midi suivant.

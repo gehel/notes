@@ -191,7 +191,10 @@ constraint yet.
   - `**Rendement :** 24 boulettes` — only where a count or volume means something (bread,
     tart, meatballs, soup).
   - `**Temps :** préparation 20 min, cuisson 30 min, total 50 min` — `1 h 30` style. Only
-    the parts the recipe's steps or notes actually give; leave the others out.
+    the parts the recipe's steps or notes actually give; leave the others out. Mealie
+    shows these times, so don't repeat them as free text in `## Notes` ("~30 min en
+    tout"): keep only what the fields can't say (start at 15 h, unattended part…)
+    (2026-12-09).
   - `**Catégorie :**` — one of `Plat principal`, `Accompagnement légumes`,
     `Accompagnement féculent`, `Soupe`.
   - `**Tags :**` — from: `Assiette du soir` (fits Guillaume's evening plate, possibly

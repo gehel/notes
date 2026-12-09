@@ -41,7 +41,7 @@
 
 ## Notes
 
-- Environ 30 min en tout. Léger : convient au lundi soir, avant le kendo.
+- Léger : convient au lundi soir, avant le kendo.
 - Les légumes sont interchangeables selon ce qu'il y a : chou chinois, pak-choï, chou blanc,
   poireau, courgette. Pas de pois mange-tout ni de haricots pour Guillaume (légumineuses).
 - Le wok doit être très chaud et pas trop plein : en deux fois si besoin, sinon les légumes

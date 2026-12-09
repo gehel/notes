@@ -57,7 +57,7 @@
 
 ## Notes
 
-- ~1 h 30 en tout, dont ~45 min de pressage sans surveillance. Le paneer peut se faire la
+- Le pressage du paneer (~45 min) se fait sans surveillance. Le paneer peut se faire la
   veille et attendre au frigo.
 - Le petit-lait se garde pour le [pain](pain.md) (à la place de l'eau) ou pour cuire le riz.
 - Pour un paneer doré, le poêler à sec 2–3 min par face avant de l'ajouter à la sauce.

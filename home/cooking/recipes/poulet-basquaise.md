@@ -43,8 +43,8 @@
 
 ## Notes
 
-- ~1 h en tout, dont ~40 min sans surveillance. Encore meilleur réchauffé : se prépare à
-  l'avance, et les restes vont au repas de midi suivant.
+- La cuisson se fait sans surveillance. Encore meilleur réchauffé : se prépare à l'avance,
+  et les restes vont au repas de midi suivant.
 - Le pain se lance dans la machine ~3–4 h avant le repas.
 
 ## Historique

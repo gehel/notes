@@ -43,7 +43,7 @@
 
 ## Notes
 
-- ~30 min en tout, presque sans surveillance.
+- Presque sans surveillance.
 - Se réchauffe très bien : il épaissit en refroidissant, détendre avec un peu d'eau. Se
   congèle aussi.
 

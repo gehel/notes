@@ -42,7 +42,7 @@
 
 - Des champignons trop serrés rendent leur eau et bouillent au lieu de dorer — d'où les
   plusieurs fois. Les saler à la fin, pas au début.
-- ~25 min. Avec la polenta au four, commencer le ragoût ~20 min après avoir enfourné la
+- Avec la polenta au four, commencer le ragoût ~20 min après avoir enfourné la
   polenta.
 - Un œuf au plat dessus ajoute des protéines pour qui en veut plus.
 

@@ -66,7 +66,7 @@
 
 ## Notes
 
-- ~3 h 30 en tout, dont ~45 min de travail. Commencer vers 15 h pour un repas vers 19 h.
+- Commencer vers 15 h pour un repas vers 19 h.
 - Encore meilleur réchauffé : on peut le faire la veille. Le gras fige au frigo et se retire
   alors facilement.
 - La [purée](puree-pommes-de-terre.md) et les légumes rôtis se font pendant la dernière

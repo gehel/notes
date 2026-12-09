@@ -30,6 +30,4 @@
 3. Foncer un moule avec la pâte, piquer le fond et verser la garniture.
 4. Cuire ~35–40 min, jusqu'à ce que la tarte soit dorée et prise. Laisser reposer ~5 min.
 
-## Notes
-
-- ~15 min de préparation : compter ~1 h en tout.
+## Historique

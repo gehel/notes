@@ -39,7 +39,7 @@
 
 ## Notes
 
-- ~40 min en tout. Lancer le [riz](riz.md) en premier, puis les poireaux.
+- Lancer le [riz](riz.md) en premier, puis les poireaux.
 - Les poireaux fondus peuvent se faire à l'avance (la veille, ou avant de partir) : il ne
   reste alors que la cuisson du poisson.
 - Le cabillaud passe vite de cuit à sec : vérifier dès 10 min.

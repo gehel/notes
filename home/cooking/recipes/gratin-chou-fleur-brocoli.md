@@ -38,8 +38,8 @@
 
 ## Notes
 
-- ~1 h en tout, dont ~35 min de four. Les
-  [pommes de terre bouillies](pommes-de-terre-bouillies.md) cuisent pendant ce temps.
+- Les [pommes de terre bouillies](pommes-de-terre-bouillies.md) cuisent pendant que le
+  gratin est au four.
 - Pour plus de protéines, ajouter des dés de jambon dans le plat (le gratin n'est alors plus
   végétarien).
 - Se réchauffe bien.

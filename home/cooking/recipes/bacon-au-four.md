@@ -28,6 +28,6 @@
 ## Notes
 
 - Au four, pas de projections et les mains libres pour les œufs et les pancakes.
-- Le four est pris ~20 min : cuire le bacon avant les autres plats qui en ont besoin.
+- Cuire le bacon en premier, avant les autres plats qui ont besoin du four.
 
 ## Historique

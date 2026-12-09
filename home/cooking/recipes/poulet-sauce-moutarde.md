@@ -38,7 +38,7 @@
 
 ## Notes
 
-- ~30 min en tout, le temps que les légumes rôtissent.
+- Le poulet et la sauce se font pendant que les légumes rôtissent.
 - Plus léger encore avec un yaourt nature à la place de la crème : l'ajouter hors du feu, sinon
   il tranche.
 
