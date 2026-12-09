@@ -41,6 +41,7 @@
     {"name": "jus de légumes", "label": "Boissons"},
     {"name": "lait écrémé en poudre", "label": "Produits laitiers"},
     {"name": "lardons", "label": "Charcuterie"},
+    {"name": "lessive", "label": "Foyer"},
     {"name": "levain", "label": "Baking"},
     {"name": "levure sèche", "label": "Baking"},
     {"name": "marron au sirop", "pluralName": "marrons au sirop", "label": "Conserves"},

@@ -78,7 +78,11 @@ constraint yet.
 - `scripts/mealie.py` — the same sync with Mealie (`home/mealie/`, a Home Assistant add-on,
   API at `http://mealie.home.ledcom.fr:9925`), run **next to KitchenOwl** for now
   (2026-12-07). Commands: `pull` (snapshot to `mealie/`, gitignored), `sync-catalog`,
-  `sync-recipes`, `sync-plan` and `shop`, dry runs unless given `--apply`. Unlike KitchenOwl,
+  `sync-recipes`, `sync-plan` and `shop`, dry runs unless given `--apply`. Its shopping list
+  is `Courses`. In both scripts, `shop --have "Oignon,Beurre"` leaves off the list the
+  `Article`s already in the house, for that run only (2026-12-09). A non-recipe item
+  (lessive…) is a Mealie food too: add it to `mealie-catalog.json` (label `Foyer` for
+  household goods) before putting it on the list. Unlike KitchenOwl,
   Mealie's meal plan keeps lunch/dinner and each line's text. The token is `MEALIE_TOKEN`,
   from the keyring entry `service nono username mealie_token`. The script's header holds the
   details.

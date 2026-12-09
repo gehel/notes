@@ -6,7 +6,7 @@ Usage:
   mealie.py sync-catalog [--apply]
   mealie.py sync-recipes [--apply] [recipes/x.md ...]
   mealie.py sync-plan [--prune] [--apply]
-  mealie.py shop [--apply] DATE|recipes/x.md ...
+  mealie.py shop [--apply] [--have A,B] DATE|recipes/x.md ...
 
 pull writes a read-only snapshot of Mealie to mealie/ (gitignored) and
 prints a summary.
@@ -38,7 +38,9 @@ shop adds the ingredients of recipes to the shopping list, without the
 optional ones and the PANTRY items. Give recipe files, or days of
 planning.md: a day gives all its recipes, except the meals marked
 "(restes)". Mealie adds the quantities to the items already on the
-list, so do not run shop twice for the same meal.
+list, so do not run shop twice for the same meal. --have "Oignon,Beurre"
+gives the Articles that are already in the house: shop does not add them
+for this run.
 
 The write commands only print what they would do, unless --apply is
 given.
@@ -67,7 +69,8 @@ import uuid
 from pathlib import Path
 
 import bread
-from kitchenowl import PANTRY, bullets, plain, sections, SOURCE_PREFIX
+from kitchenowl import (PANTRY, SOURCE_PREFIX, bullets, on_hand, plain, sections,
+                        warn_unused_on_hand)
 
 COOKING = Path(__file__).resolve().parent.parent
 RECIPES = COOKING / "recipes"
@@ -759,6 +762,8 @@ def cmd_shop(api, args):
             sys.exit(f"{date} is not in planning.md.")
         names += [n for _, _, _, files, leftovers in day if not leftovers for n in files]
     target = shopping_list(api, args.apply)
+    have = on_hand(args.have)
+    have_used = set()
     bulk = []
     for name in dict.fromkeys(names):
         recipe = find(name)
@@ -767,13 +772,17 @@ def cmd_shop(api, args):
         parsed, unknown = parse_file(source_path(name), cat)
         if unknown:
             sys.exit(f"{name}: no Mealie food for {', '.join(unknown)}.")
+        have_used |= {i["article"].casefold() for i in parsed["recipeIngredient"]
+                      if i["article"].casefold() in have}
         keep = [i for i in parsed["recipeIngredient"]
-                if not i["optional"] and i["article"].casefold() not in PANTRY]
+                if not i["optional"] and i["article"].casefold() not in PANTRY
+                and i["article"].casefold() not in have]
         print(f"{recipe['name']}:")
         for i in keep:
             print(f"  {describe(i)}")
         bulk.append({"recipeId": recipe["id"], "recipeIncrementQuantity": 1,
                      "recipeIngredients": [to_api(i) for i in keep]})
+    warn_unused_on_hand(have, have_used)
     print(f"→ shopping list '{target['name']}'")
     if args.apply and bulk:
         api.post(f"/households/shopping/lists/{target['id']}/recipe", bulk)
@@ -831,6 +840,7 @@ def main():
     p.add_argument("--prune", action="store_true")
     p = sub.add_parser("shop")
     p.add_argument("--apply", action="store_true")
+    p.add_argument("--have", metavar="A,B", help="Articles already in the house, not to add")
     p.add_argument("what", nargs="+")
     args = parser.parse_args()
     api = Api()

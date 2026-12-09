@@ -5,7 +5,7 @@ Usage:
   ./kitchenowl.py pull                    # read-only snapshot into ../kitchenowl/
   ./kitchenowl.py sync-recipes [--apply] [--adopt] [recipe.md ...]
   ./kitchenowl.py sync-plan [--apply] [--prune]
-  ./kitchenowl.py shop [--apply] (YYYY-MM-DD | recipe.md) ...
+  ./kitchenowl.py shop [--apply] [--have A,B] (YYYY-MM-DD | recipe.md) ...
 
 The recipes are in French, to match the household's French item catalog.
 Each line under "## Ingrédients" is one item:
@@ -40,7 +40,8 @@ planning.md, between its first and last day, and removes them only with
 shop adds the non-optional ingredients of recipes to the default shopping
 list, without the items in PANTRY and the items already on the list. Give
 recipe files, or days of planning.md: a day gives all its recipes, except
-the meals marked "(restes)".
+the meals marked "(restes)". --have "Oignon,Beurre" gives the Articles
+that are already in the house: shop does not add them for this run.
 
 The write commands only print what they would do, unless --apply is given.
 
@@ -75,6 +76,17 @@ PANTRY = {name.casefold() for name in (
     "Eau", "Sel", "Poivre", "Sucre", "Huile", "Huile d'olive", "Vinaigre",
     "Cumin", "Curcuma", "Paprika", "Garam Masala", "Origan", "Noix de muscade",
 )}
+
+
+def on_hand(value):
+    """Return the casefolded Articles of a --have value ("Oignon,Beurre")."""
+    return {name.strip().casefold() for name in (value or "").split(",") if name.strip()}
+
+
+def warn_unused_on_hand(on_hand_names, used_names):
+    """Warn about --have names that match no ingredient (a typo, usually)."""
+    for name in sorted(on_hand_names - used_names):
+        print(f"WARN   --have '{name}' matches no ingredient of these recipes.")
 
 
 # --- HTTP -------------------------------------------------------------------
@@ -398,6 +410,8 @@ def cmd_shop(api, args):
             sys.exit(f"{date} is not in planning.md.")
         names += [name for name, leftovers in meals if not leftovers]
     on_list = {i["id"] for i in api.get(f"/shoppinglist/{lid}/items")}
+    have = on_hand(args.have)
+    have_used = set()
     to_buy = {}
     for name in names:
         recipe = find(name)
@@ -406,6 +420,9 @@ def cmd_shop(api, args):
             continue
         print(f"Recipe '{recipe['name']}'.")
         for item in recipe["items"]:
+            if item["name"].casefold() in have:
+                have_used.add(item["name"].casefold())
+                continue
             if (item["optional"] or item["id"] in on_list
                     or item["name"].casefold() in PANTRY):
                 continue
@@ -417,6 +434,7 @@ def cmd_shop(api, args):
                 continue
             to_buy[item["id"]] = {"id": item["id"], "name": item["name"],
                                   "description": description, "optional": False}
+    warn_unused_on_hand(have, have_used)
     if to_buy:
         print(f"Add to shopping list '{h['default_shopping_list']['name']}':")
         for i in to_buy.values():
@@ -445,6 +463,7 @@ def main():
     p = sub.add_parser("shop", help="put ingredients on the shopping list")
     p.add_argument("what", nargs="+", help="YYYY-MM-DD days of planning.md, or recipe files")
     p.add_argument("--apply", action="store_true", help="write (default: dry run)")
+    p.add_argument("--have", metavar="A,B", help="Articles already in the house, not to add")
     args = parser.parse_args()
     commands = {"pull": cmd_pull, "sync-recipes": cmd_sync_recipes, "sync-plan": cmd_sync_plan,
                 "shop": cmd_shop}
