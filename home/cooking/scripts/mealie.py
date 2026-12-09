@@ -27,9 +27,9 @@ existing food or as a new food, then run sync-catalog. The quantity
 gives the amount and the unit, if the unit is in Mealie. The script
 finds each recipe by its source marker in the "orgURL" field. Times go
 only in the seconds fields (Mealie shows the text field after them, so
-"15 min" would show twice), and every "~" of the description, the steps
-and the notes is escaped (Mealie reads them as Markdown, where two "~"
-strike the text between them through).
+"15 min" would show twice), and in the description, the steps and the
+notes, a "~" right after a non-space character is escaped (Mealie reads
+them as Markdown, where the text between two "~" is struck through).
 
 sync-plan pushes planning.md to the Mealie meal plan. Each "- midi :"
 line gives lunch entries, each "- soir :" line dinner entries, any other
@@ -455,10 +455,26 @@ def markdown_safe(text):
     """Escape the "~" of text that Mealie shows as Markdown.
 
     Mealie renders the description, the steps and the notes as Markdown,
-    where two "~" around a span strike it through: "~54 pancakes (~6"
-    comes out struck. "\\~" shows a plain "~".
+    where a span between two "~" is struck through: "~54 pancakes (~6"
+    comes out struck. A "~" before a non-space character opens a span; a
+    "~" after a non-space character closes an open span, as in "(~6".
+    Escape only a "~" that would close a span ("\\~" shows a plain "~"),
+    and leave the others as they are (Guillaume, 2026-12-09).
     """
-    return text.replace("~", "\\~")
+    out = []
+    span_open = False
+    for i, c in enumerate(text):
+        if c != "~":
+            out.append(c)
+            continue
+        after_text = i > 0 and not text[i - 1].isspace()
+        before_text = i + 1 < len(text) and not text[i + 1].isspace()
+        if span_open and after_text:
+            out.append("\\~")
+            continue
+        out.append("~")
+        span_open = span_open or before_text
+    return "".join(out)
 
 
 def markdown_fields(recipe):

@@ -43,8 +43,6 @@
 
 - La recette d'origine compte aussi « 2 cuillères à soupe de blé » (sans plus de précision :
   probablement du germe ou du son de blé). Laissé de côté ici.
-- Pas de beurre, ni dans la pâte ni dans la poêle : c'est meilleur sans (la recette
-  Marmiton en met 30 g fondu dans la pâte et 30 g pour la cuisson, par 18 pancakes).
 - Le babeurre se trouve au rayon lait (Migros, Coop), parfois sous le nom « lait battu ».
 - 54 pancakes à ~4 min chacun dans une seule petite poêle, c'est long : utiliser 2 ou 3
   poêles à la fois, ou une grande poêle pour en cuire 3–4 à la fois.
