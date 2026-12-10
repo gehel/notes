@@ -17,7 +17,7 @@
 - Viande hachée : ~700 g
 - Oignon : 1, haché
 - Ail : 2 gousses, hachées
-- Tomates en morceaux : 1 boîte (~400 g)
+- Tomates en morceaux : 400 g
 - Huile d'olive : un filet
 - Sel
 - Poivre

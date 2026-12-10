@@ -19,7 +19,7 @@
 - Poivrons : 3, rouge, vert et jaune, en lanières
 - Oignon : 2, émincés
 - Ail : 3 gousses, hachées
-- Tomates en morceaux : 1 boîte de 400 g (ou ~500 g de tomates fraîches)
+- Tomates en morceaux : 400 g (ou ~500 g de tomates fraîches)
 - Courgettes : 1, en demi-rondelles (pour avoir plus de légumes)
 - Vin blanc : ~1 dl (facultatif)
 - Huile d'olive : 1 cs

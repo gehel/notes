@@ -24,7 +24,7 @@
 - Paprika : 1 cc, doux
 - Cumin : 1 cc, moulu
 - Curcuma : ½ cc
-- Passata : 400 g (ou une boîte de tomates concassées, mixées)
+- Passata : 400 g (ou 400 g de tomates concassées en conserve, mixées)
 - Crème : ~0,75 dl
 - Sel
 - Sucre : une pincée, si les tomates sont acides

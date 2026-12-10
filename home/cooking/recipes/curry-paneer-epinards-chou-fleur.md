@@ -27,7 +27,7 @@
 - Oignon : 2, finement hachés
 - Ail : 3 gousses, râpées
 - Gingembre : ~3 cm, râpé
-- Tomates en morceaux : 1 boîte de 400 g
+- Tomates en morceaux : 400 g
 - Yaourt nature : ~1,5 dl
 - Huile : 2 cs (1 pour le chou-fleur, 1 pour la sauce)
 - Garam Masala : 2 cc

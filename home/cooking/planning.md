@@ -234,7 +234,7 @@ repas. Le bilan de chaque repas va dans l'`## Historique` de la recette.
 ## 2026-12-10 jeu
 
 - soir : [boulettes de viande à la sauce tomate](recipes/boulettes-sauce-tomate.md) (bœuf),
-  [choux de Bruxelles rôtis](recipes/choux-de-bruxelles-rotis.md) (~800 g, beaucoup pour
+  [choux de Bruxelles rôtis](recipes/choux-de-bruxelles-rotis.md) (~1 kg, beaucoup pour
   Guillaume), [pâtes](recipes/pates.md) pour France et les enfants. De saison : tomates en
   boîte, carottes à la place de la courgette dans la sauce. Pas de restes d'hier.
 

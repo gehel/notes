@@ -160,6 +160,8 @@ constraint yet.
   food (matched ignoring case, but not accents: "Cèleri-rave"). The quantity comes first
   after the colon, then the details. Mark optional items `(facultatif)`. Run `sync-recipes`
   without `--apply` to see which names Mealie doesn't know yet.
+- **Quantities in grams or millilitres, never "boîte"** (Guillaume, 2026-12-10): canned and
+  packed goods take a weight or a volume, e.g. `- Tomates en morceaux : 800 g`.
 - **Planning a meal:** add it to `planning.md`, then `mealie.py sync-catalog --apply` if a
   recipe brings a new `Article`, `sync-recipes --apply` for any new recipe,
   `sync-plan --apply`, and `shop DATE --apply` if it needs shopping. Run `pull` first:

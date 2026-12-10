@@ -37,7 +37,7 @@
 - Ail : 2 gousses
 - Carottes : 3, râpées — elles fondent dans la sauce
 - Courgettes : 1, en petits dés, à la place d'une carotte en été (facultatif)
-- Tomates en morceaux : 2 boîtes de 400 g (ou ~700 g de passata)
+- Tomates en morceaux : 800 g (ou ~700 g de passata)
 - Origan : 1 cc, séché (ou quelques feuilles de basilic)
 - Huile d'olive
 - Sel

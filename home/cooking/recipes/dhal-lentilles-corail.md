@@ -17,7 +17,7 @@
 - Oignon : 1, haché
 - Ail : 2 gousses, râpées
 - Gingembre : ~3 cm, râpé
-- Tomates en morceaux : 1 boîte de 400 g
+- Tomates en morceaux : 400 g
 - Lait de coco : ~2 dl
 - Eau : ~7 dl
 - Épinards : ~200 g, frais (ou surgelés)
