@@ -231,6 +231,13 @@ repas. Le bilan de chaque repas va dans l'`## Historique` de la recette.
   [pommes de terre bouillies](recipes/pommes-de-terre-bouillies.md) pour France et les
   enfants, à mélanger aux poireaux. Plus grand-chose au frigo : tout est à acheter.
 
+## 2026-12-10 jeu
+
+- soir : [boulettes de viande à la sauce tomate](recipes/boulettes-sauce-tomate.md) (bœuf),
+  [choux de Bruxelles rôtis](recipes/choux-de-bruxelles-rotis.md) (~800 g, beaucoup pour
+  Guillaume), [pâtes](recipes/pates.md) pour France et les enfants. De saison : tomates en
+  boîte, carottes à la place de la courgette dans la sauce. Pas de restes d'hier.
+
 ## 2026-12-11 ven
 
 - midi : [spaghetti primavera](recipes/spaghetti-primavera.md) (ajouté dans Mealie par la
