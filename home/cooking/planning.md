@@ -243,6 +243,9 @@ repas. Le bilan de chaque repas va dans l'`## Historique` de la recette.
 - midi : [spaghetti primavera](recipes/spaghetti-primavera.md) (ajouté dans Mealie par la
   famille). De saison : poireaux, carottes, chou kale et petits pois surgelés plutôt que
   courgettes et poivrons.
+- soir : [endives au jambon, béchamel au gruyère](recipes/endives-au-jambon.md) (12 endives,
+  ~4 pour Guillaume), [spätzli](recipes/spatzli.md) pour France et les enfants. De saison :
+  endives. Les endives peuvent cuire le matin.
 
 ## 2026-12-12 sam
 

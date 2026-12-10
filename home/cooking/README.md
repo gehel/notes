@@ -150,6 +150,7 @@ constraint yet.
 | [Filets de truite au four](recipes/truite-au-four.md) | Yes | Baseline |
 | [Pâte à crêpes](recipes/pate-a-crepes.md) | No — flour (brunch or lunch) | Swissmilk recipe |
 | [Pâte à pizza](recipes/pate-a-pizza.md) | No — dough (lunch dish) | Swissmilk recipe |
+| [Endives au jambon, béchamel au gruyère](recipes/endives-au-jambon.md) | Yes (light béchamel, without the spätzli) | Baseline |
 
 ## Conventions
 

@@ -33,6 +33,7 @@
     },
     {"name": "eau", "label": "Autre"},
     {"name": "écorce d'orange confite", "pluralName": "écorces d'orange confites", "label": "Baking"},
+    {"name": "endive", "pluralName": "endives", "aliases": ["chicon", "chicorée witloof"], "label": "Fruits & Légumes"},
     {"name": "farine de panification", "aliases": ["mix pour pain"], "label": "Baking"},
     {"name": "farine de seigle", "label": "Baking"},
     {"name": "graine de lin", "pluralName": "graines de lin", "label": "Collations"},
