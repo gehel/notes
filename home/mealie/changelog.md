@@ -102,3 +102,18 @@ KitchenOwl, both from Swissmilk, and are now `recipes/pate-a-crepes.md` and
 `recipes/pate-a-pizza.md`. The pizza dough brings a new food, `levure fraîche`, added to
 `mealie-catalog.json`. **Not yet pushed to Mealie**: `sync-catalog --apply` then
 `sync-recipes --apply` are still to run.
+
+## 2026-12-15 — API access from the laptop legolas, without nono
+
+Guillaume doesn't use nono on `legolas`. The `claude` user's token is in that machine's GNOME
+keyring as `service mealie username claude`; export it as `MEALIE_TOKEN` before running
+`home/cooking/scripts/mealie.py` (documented in `home/cooking/README.md`). Checked:
+`GET /api/users/self` gives `claude`, household `Family`, `admin` false. Then pushed the new
+recipe `curry-butternut-tofu.md` and the dinner of 2026-12-15; a second run gives `OK` for the
+recipe and `125 entries already in sync`.
+
+Also pushed `pate-a-crepes.md` and `pate-a-pizza.md`, left over from 2026-12-09
+(`sync-catalog` gives `0 change(s)`: `levure fraîche` was already in Mealie). The lunch of
+2026-12-24, added in the app, is now in `planning.md`. A second run: 74 recipes `OK`,
+`126 entries already in sync`. There are now two shopping lists (`Courses`, `Livres Oscar`),
+so `shop` needs `MEALIE_SHOPPING_LIST=Courses`.

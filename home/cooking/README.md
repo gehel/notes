@@ -69,12 +69,16 @@ constraint yet.
   (snapshot to `mealie/`, gitignored), `sync-catalog`, `sync-recipes`, `sync-plan` (lists
   the plan entries that aren't in `planning.md`, removes them only with `--prune`) and `shop DATE|recipe.md…` (a day skips meals marked
   `*(restes)*`), dry runs unless given `--apply`. The meal plan keeps lunch/dinner and each
-  line's text. Its shopping list is `Courses`. `shop --have "Oignon,Beurre"` leaves off the
+  line's text. Its shopping list is `Courses`: set
+  `MEALIE_SHOPPING_LIST=Courses` for `shop`, since Mealie has other lists too. `shop --have "Oignon,Beurre"` leaves off the
   list the `Article`s already in the house, for that run only; `PANTRY` staples (salt, oil,
   dried spices…) are never added. A non-recipe item (lessive…) is a Mealie food too: add it
   to `mealie-catalog.json` (label `Foyer` for household goods) before putting it on the
-  list. The token is `MEALIE_TOKEN`, from the keyring entry
-  `service nono username mealie_token`. The script's header holds the details.
+  list. The token is `MEALIE_TOKEN`: the nono sandbox sets it from the keyring entry
+  `service nono username mealie_token`. On the laptop `legolas`, which doesn't use nono, set
+  it from that machine's own entry:
+  `export MEALIE_TOKEN="$(secret-tool lookup service mealie username claude)"`. The script's
+  header holds the details.
 - `bread/` — the 25 bread-machine recipes of the machine's manual (scanned 2026-12-08), one
   JSON file each, in French as printed: menu number, program duration, crusts, delayed start,
   and each ingredient with its Mealie `article`, where it goes in the machine (yeast
@@ -151,6 +155,7 @@ constraint yet.
 | [Pâte à crêpes](recipes/pate-a-crepes.md) | No — flour (brunch or lunch) | Swissmilk recipe |
 | [Pâte à pizza](recipes/pate-a-pizza.md) | No — dough (lunch dish) | Swissmilk recipe |
 | [Endives au jambon, béchamel au gruyère](recipes/endives-au-jambon.md) | Yes (light béchamel, without the spätzli) | Baseline |
+| [Curry de butternut et tofu, tomate et coco](recipes/curry-butternut-tofu.md) | Yes (without the rice) | Baseline |
 
 ## Conventions
 

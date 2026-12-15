@@ -267,3 +267,13 @@ repas. Le bilan de chaque repas va dans l'`## Historique` de la recette.
   [carottes et chou-fleur rôtis](recipes/carottes-chou-fleur-rotis.md) (l'autre moitié du
   chou-fleur du brunch), [riz](recipes/riz.md) pour France et les enfants. Léger après le
   brunch.
+
+## 2026-12-15 mar
+
+- soir : [curry de butternut et tofu](recipes/curry-butternut-tofu.md), tomate, coco et
+  épinards, [riz](recipes/riz.md) pour les enfants. Guillaume seul avec les enfants ; France
+  mange au travail.
+
+## 2026-12-24 jeu
+
+- midi : [bœuf bourguignon](recipes/boeuf-bourguignon.md) (ajouté dans Mealie).

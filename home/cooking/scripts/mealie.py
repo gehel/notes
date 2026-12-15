@@ -53,6 +53,8 @@ Environment:
   MEALIE_TOKEN          API token (required). Inside the nono sandbox it
                         comes from the keyring entry
                         `service nono username mealie_token`.
+                        Without nono (laptop legolas), export it from
+                        `secret-tool lookup service mealie username claude`.
   MEALIE_BASE_URL       default http://mealie.home.ledcom.fr:9925
   MEALIE_SHOPPING_LIST  shopping list name. Default: the only list, or
                         a new list "Courses" if there is none.
