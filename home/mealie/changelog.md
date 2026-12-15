@@ -117,3 +117,11 @@ Also pushed `pate-a-crepes.md` and `pate-a-pizza.md`, left over from 2026-12-09
 2026-12-24, added in the app, is now in `planning.md`. A second run: 74 recipes `OK`,
 `126 entries already in sync`. There are now two shopping lists (`Courses`, `Livres Oscar`),
 so `shop` needs `MEALIE_SHOPPING_LIST=Courses`.
+
+## 2026-12-15 — free-text shopping items filed under a label
+
+`Cif Crème` and `Mouchoirs` were on `Courses` as free text, without a label. Added them to
+`home/cooking/mealie-catalog.json` as foods (label `Foyer`), ran `sync-catalog --apply`, then
+linked the two list items to these foods through the API. Read back: both show the label
+`Foyer`; `sync-catalog` gives `0 change(s)`. Then the same for `biscottes` (`Céréales`) and
+`fruits` (`Fruits & Légumes`): no item on `Courses` is without a label any more.

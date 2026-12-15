@@ -9,11 +9,13 @@
   "foods": [
     {"name": "amandes effilées", "label": "Baking"},
     {"name": "amidon de maïs", "label": "Baking"},
+    {"name": "biscottes", "aliases": ["biscotte"], "label": "Céréales"},
     {"name": "bouillon de bœuf", "label": "Condiments"},
     {"name": "bouillon de légumes", "label": "Condiments"},
     {"name": "bœuf à braiser", "label": "Viande"},
     {"name": "cassis", "label": "Fruits & Légumes"},
     {"name": "cabillaud", "label": "Produits de la mer"},
+    {"name": "Cif Crème", "aliases": ["Cif"], "label": "Foyer"},
     {"name": "champignon", "pluralName": "champignons", "label": "Fruits & Légumes"},
     {"name": "courge", "pluralName": "courges", "label": "Fruits & Légumes"},
     {
@@ -36,6 +38,7 @@
     {"name": "endive", "pluralName": "endives", "aliases": ["chicon", "chicorée witloof"], "label": "Fruits & Légumes"},
     {"name": "farine de panification", "aliases": ["mix pour pain"], "label": "Baking"},
     {"name": "farine de seigle", "label": "Baking"},
+    {"name": "fruits", "aliases": ["fruit"], "label": "Fruits & Légumes"},
     {"name": "graine de lin", "pluralName": "graines de lin", "label": "Collations"},
     {"name": "graine de pavot", "pluralName": "graines de pavot", "label": "Collations"},
     {"name": "huile de tournesol", "label": "Oils"},
@@ -51,6 +54,7 @@
     {"name": "marron au sirop", "pluralName": "marrons au sirop", "label": "Conserves"},
     {"name": "matcha", "label": "Boissons"},
     {"name": "miel", "label": "Condiments"},
+    {"name": "mouchoirs", "aliases": ["mouchoir"], "label": "Foyer"},
     {"name": "passata", "label": "Conserves"},
     {
       "name": "oignon grelot",
