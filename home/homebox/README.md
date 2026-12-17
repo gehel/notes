@@ -14,7 +14,22 @@ WireGuard). Install done and verified (steps 1-5): account created, registration
 photo upload works (fixed in step 5, verified 2026-12-17).
 
 **Claude access through the MCP works** (verified 2026-12-17, section below): user `claude`,
-read tools checked, writes not tested yet.
+read, write and photo upload all used.
+
+**To check (Guillaume):** `sudo grep -E 'TMPDIR|no_tmp_dir' /etc/homebox/homebox.env`. Step 5
+expects the `TMPDIR` line only; a legolas session wrote down `?no_tmp_dir=true` on the storage
+string without checking the Pi (changelog, "Photos attached"). Either works; record which is there.
+
+**Open: `Screws & nails` drawer, to check on site** (positions: see "Inventory conventions"; each
+item's photo in Homebox shows its bin). When one is answered, update the item, log it in
+`changelog.md`, and remove it here:
+- What is it: J7 (black plastic cylinders), F11 (thin pins with a round head), E10 (PC fan
+  screws?). G10: threaded at both ends (double-ended dowel screws)?
+- Thread size: J3, K3. Sticker hard to read: F8 (3x12 or 3x18?), bag in D11 (2x8?).
+- Sticker that does not match: H6 (says SX 8x40, holds 2 screws; are the plugs the ones in J8?).
+- No size at all: A9, A10, C11, E11.
+- A loose hook lies on the drawer front, outside the bins: probably from M9.
+- Sizes marked `~` are estimates.
 
 **Later (Guillaume):** move TLS to Let's Encrypt. Without a public name, that means DNS-01
 (a Gandi token on the Pi, rejected for signaire because it can change the whole `ledcom.fr`
@@ -345,25 +360,39 @@ from the keyring, `SSL_CERT_FILE` to this checkout, then the real binary in the 
 
 Decided 2026-12-17 (first inventory: the workshop parts cupboard).
 
-- **Parts drawers: row and column are their own levels** (Guillaume, 2026-12-17). Path
-  `Workshop / Parts cupboard / Drawer <n> / Row <r> / Column <c>`; a Gridfinity bin is a
-  `Column` location. Rows and columns are created only when something goes in them
-  (`import_csv` creates missing path levels by itself).
-- **`Row 1`, `Column 3`, ... repeat across drawers, so always give the full path** to the
-  MCP (`Workshop/Parts cupboard/Drawer 2/Row 1/Column 3`). The MCP refuses a name that
-  matches more than one location, so a short name fails loudly instead of picking a wrong
-  bin.
-- **Drawers so far:** 1 = metric screws (one row per thread size), 2 = ICs, 3 = electrolytic
-  capacitors. The first positions were made up by Claude (2026-12-17) and must be corrected to
-  the real ones.
-- **Quantity** = count in the bin.
-- **Tags:** `Electronics` > `Op-amp`, `Capacitor`; `Fastener` > `Screw`. Add a child tag per
-  new kind of part rather than a new top-level tag.
+- **The drawer is the last location level** (Guillaume, 2026-12-17): items sit directly in
+  `Workshop / Parts cupboard / <drawer>`. Rows and columns as locations were tried the same day
+  and dropped: too many clicks to browse.
+- **The position is the end of the item name:** `Wood screw 4x16 countersunk · D4`. In the name
+  because the name shows in both the card and the table views; the description shows only on cards,
+  and custom fields in neither (v0.27.1). Moving a part to another bin means renaming it.
+- **Position code:** letter = column, from left to right; number = row, from back to front, seen
+  from the front. `Screws & nails`: A to M, 1 to 11 (Gridfinity units of 42 mm). A large bin has
+  the code of its back-left cell.
+- **`Box` field = size of the Gridfinity box**, in cells, columns x rows (`1x1` = 42x42 mm, `2x2`,
+  `1x3`...), on every item, for reorganizing the boxes later (Guillaume, 2026-12-17). With the
+  position, it also gives the box's span (`E1` + `2x2` = E1 to F2). An empty box has no item: list
+  it in the drawer's description.
+- **Names start with the kind, then the size**, so that similar parts sort together:
+  `Wood screw 3x12 pan head`, `Nail 1.2x20`, `Wall plug ~6x30, grey`.
+- **In the MCP, use the asset ID or the full name with its position**: the same part can be in two
+  bins.
+- **Drawers so far:** `Screws & nails`, the lowest one (inventoried from photos, 2026-12-17). The
+  drawer above it is labelled "M screws", not inventoried yet. Use the drawer's name, not a
+  number.
+- **Quantity** = count in the bin, only when it was counted. `1` means **not counted**, unless
+  the notes or name say otherwise.
+- **Sizes:** from the bin's sticker, or estimated from the photo: then `~` in the name
+  (`Wood screw ~4x40 countersunk`) and `Size from` = `estimate`.
+- **Tags:** `Electronics` > `Op-amp`, `Capacitor`; `Fastener` > `Screw` (metric machine screws),
+  `Wood screw` (also self-tapping), `Nail`, `Wall plug`, `Dowel`, `Hook`, `Cable clip`;
+  `Plumbing`. Add a child tag per new kind of part rather than a new top-level tag.
 - **Custom fields:** `Package` (`DIP-8`, `Radial`, ...), `Rating` (capacitors: voltage, e.g.
-  `50V`), `Thread` (`M3`) and `Length (mm)` for screws. The model number field holds the part
+  `50V`), `Thread` (`M3`) and `Length (mm)` for screws, `Diameter (mm)` for wood screws, nails, plugs and dowels,
+  `Size from` (`sticker` or `estimate`), `Box` (box size). The model number field holds the part
   number (`TL072`).
-- **Item names:** what you would search for: `TL072 dual op-amp`,
-  `Electrolytic capacitor 10µF 25V`, `Screw M3x10 socket head`.
+- **Other name examples** (before the position): `Op-amp TL072 dual`,
+  `Capacitor electrolytic 10µF 25V`, `Screw M3x10 socket head`.
 
 ## Operations
 
@@ -380,6 +409,8 @@ Decided 2026-12-17 (first inventory: the workshop parts cupboard).
   filesystem** (2026-12-17). Homebox's file storage (Go CDK `fileblob`) writes to
   `os.TempDir()`, then renames into the bucket. On Debian 13, `/tmp` is a tmpfs, so the rename
   fails and every upload returns a 500 error. Fix: `TMPDIR` on the data filesystem (step 5).
+  Untested alternative: `?no_tmp_dir=true` on an absolute `HBOX_STORAGE_CONN_STRING` (Homebox adds
+  it only to its default relative path: `GetConnString`, `repo_item_attachments.go`, v0.27.1).
 
 - **`secret-tool search` prints the secret in clear.** Pasting its output leaks the token
   (2026-12-17: the first `homebox_token` leaked into a Claude session and had to be replaced).
@@ -391,3 +422,7 @@ Decided 2026-12-17 (first inventory: the workshop parts cupboard).
   `panic: auth.api_key_pepper must be set to at least 32 bytes`, and systemd gives up after 5
   quick restarts ("Start request repeated too quickly"). The install docs do not mention it;
   the check is in `backend/app/api/main.go` (2026-12-17).
+- **`delete_location` does not delete sub-locations**, whatever the MCP says (1.5.1, Homebox
+  0.27.1): they move to the top level, where `Row 1`, `Column 1`, ... become ambiguous and the MCP
+  cannot target them any more. Delete from the bottom up: items, columns, rows, then the drawer.
+  Compare `inventory_stats` before and after.

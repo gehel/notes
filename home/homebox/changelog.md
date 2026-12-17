@@ -179,6 +179,34 @@ desktop's setup is there, no `uv`, no nono, and the checkout is `~/notes`, not
 `homebox`, and `list_locations` returned the full tree (9 top-level locations, `Workshop / Parts
 cupboard / Drawer 1-3` with their rows and columns). The open item above is closed.
 
+## Real inventory: drawer "Screws & nails" (2026-12-17)
+
+Guillaume: delete the placeholder drawers and start the real inventory, from 13 photos of the
+lowest drawer (named "Screws & nails"). Counts do not matter for now.
+- **Deleted:** the 24 placeholder items and `Drawer 1` to `Drawer 3` with their rows and columns.
+- **Positions:** the overview photo, straightened onto the Gridfinity grid: 11 rows x 13 columns,
+  95 bins covering all 143 units. 93 hold something; R11C1 and R11C3 are empty.
+- **Created:** the location `Screws & nails`, tags `Wood screw`, `Nail`, `Wall plug`, `Dowel`,
+  `Hook`, `Cable clip` (under `Fastener`) and `Plumbing`, and 94 items by one `import_csv` (one
+  per bin, two in R3C8). Sizes: 37 from stickers, 34 estimated (from the 42 mm units), 23 without.
+- **Counted** on the photos, where the whole content is visible: R3C8 (2 screws, 2 SMD parts),
+  R6C2 (4), R6C7 (6), R6C8 (2), R7C6 (2), R7C7 (4), R9C6 (4), R10C7 (4). Elsewhere 1 = not counted.
+- Verified with `export_csv`: 94 items in 93 bins, all tagged, none outside the drawer.
+- **Failed:** attaching the labelled photo of the drawer to its location: HTTP 500, "invalid
+  cross-device link" (`/tmp` to `/var/lib/homebox`). No attachment left behind. This contradicts
+  the "an item with a photo works" check above. Cause and fix: entries "Photo upload broken" and
+  "Photo upload fixed" below (closed).
+- **Cleanup:** `delete_location` with `confirm_nonempty` deleted only the 3 drawers; Homebox moved
+  their 6 rows and 24 columns to the top level (count 144 instead of 114). Deleted by ID through the
+  API, after checking that they were exactly the 30 old ones and empty. Verified: top level back
+  to the 9 original locations, 114 locations and 94 items in total.
+- Positions to check on site: list in `README.md`, Status.
+
+**Answers from Guillaume (2026-12-17):** R3C12 shower curtain rings, R5C12 rubber seals for pipes,
+R6C9 Brio train connectors (tag `General` instead of `Dowel`), R11C11 hooks with clips: items renamed.
+R10C7 confirmed as long screws. R3C8: the 2 electronic parts are not inventoried, item deleted
+(93 items left).
+
 ## Photo upload broken: cause found, fix planned (2026-12-17)
 
 Guillaume: photo upload fails. Log on the Pi, `POST /api/v1/entities/<id>/attachments` ->
@@ -203,3 +231,41 @@ appended to `homebox.env`, Homebox restarted. Verified:
 - The `context canceled` pubsub errors at 22:40:57 come from the old process shutting down
   for the restart. They are not a problem.
 - Not pasted: the `findmnt` output (tmpfs `/tmp` taken from the error, not checked).
+
+**Photos attached (2026-12-17):** after Guillaume's "fix applied on the Pi", the labelled map was
+attached to the drawer and a close-up to 24 items. Verified: all 25 files downloaded again, SHA-256
+identical to the local ones. The zip and the extracted photos were then deleted. **Correction
+(later the same day):** this entry first said Guillaume had set
+`HBOX_STORAGE_CONN_STRING=...?no_tmp_dir=true`. That was the fix Claude (legolas session) had
+proposed, written down without checking the Pi. The fix on record is `TMPDIR` (README step 5,
+entry "Photo upload fixed" above). Which lines `homebox.env` holds: to check (README, Status).
+
+## Rows and columns dropped as locations (2026-12-17)
+
+Guillaume: rows and columns as locations are too convoluted. New scheme (README, "Inventory
+conventions"): items directly in the drawer, position code at the end of the name. R8C6 is now `F8`
+(column letter A-M from the left, row number 1-11 from the back); entries above use the old codes.
+- 93 items moved to `Screws & nails` and renamed (kind first, then size), `Bin` fields and
+  cross-references in notes converted, close-up photos retitled (`Bin F8`).
+- The 93 columns and 10 rows deleted from the bottom up, after checking that they were empty.
+- Drawer map relabelled A1 to M11 and replaced, position code explained in the drawer's description.
+- Verified against the CSV export taken just before: 93 items, 11 locations; only names,
+  locations, notes and `Bin` changed.
+
+## Second set of photos, box sizes (2026-12-17)
+
+Guillaume sent 23 more photos of `Screws & nails`, including a new overview, and asked to keep the
+size of each Gridfinity box.
+- New drawer map from the new overview, straightened to a 13 x 11 grid (230 px per cell) and
+  labelled A1 to M11; it replaced the old map. Description of the drawer updated.
+- One photo per item, primary, titled `Bin <position>`: a close-up crop, or the map's cell when
+  sharper. It replaced the 24 earlier close-ups; the 70 other items had none.
+- `Box` field (columns x rows) set on every item, `Bin` field removed (redundant with it).
+  64 `1x1`, 19 `1x2`, 8 `2x2`, 2 `1x3`, 1 `2x1`.
+- From the photos: H11 is `Nail 1x15`, I11 `Nail 2x23` (stickers), D7 sticker confirmed 3x16,
+  F11 holds about 7 thin round-head nails (not one screw), G10 looks double-ended (renamed
+  `Dowel screw`, to confirm), C11 is not empty: one screw, new item 000-136. Notes updated for
+  B8, B11, D11, E11, J8. From Guillaume: 3 flow sensors in J5 (quantity 3).
+- Verified against the export taken just before: 94 items, all in the drawer, 11 locations; box
+  cells add up to 142 + 1 empty box (A11) = 143; only the changes above differ; every item has
+  exactly 1 photo, primary, and each upload was downloaded again and is byte-identical.
