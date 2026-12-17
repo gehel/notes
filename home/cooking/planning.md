@@ -274,6 +274,20 @@ repas. Le bilan de chaque repas va dans l'`## Historique` de la recette.
   épinards, [riz](recipes/riz.md) pour les enfants. Guillaume seul avec les enfants ; France
   mange au travail.
 
+## 2026-12-16 mer
+
+- soir : le reste du [curry de butternut et tofu](recipes/curry-butternut-tofu.md) de mardi
+  *(restes)*.
+
+## 2026-12-17 jeu
+
+- midi : filet d'agneau, carottes en crudité.
+- soir : [ragoût de champignons, poireau et épinards](recipes/ragout-champignons.md) (pour 3 :
+  ~450 g de champignons, 2 petits poireaux, ~150 g d'épinards), avec des
+  [œufs au plat](recipes/oeufs-brunch.md) dessus (6 : 3 pour Guillaume, 2 pour Oscar, 1 pour
+  Augustin), [pâtes](recipes/pates.md) pour les enfants (~230 g). Guillaume seul avec les
+  enfants ; France n'est pas là.
+
 ## 2026-12-24 jeu
 
 - midi : [bœuf bourguignon](recipes/boeuf-bourguignon.md) (ajouté dans Mealie).

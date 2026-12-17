@@ -53,3 +53,6 @@
   [soupe de courge](soupe-courge.md).
 
 ## Historique
+
+- 2026-12-15 soir — avec du riz pour les enfants. Super bon ! Il en est resté pour le
+  lendemain soir.
