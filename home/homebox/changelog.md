@@ -176,3 +176,16 @@ desktop's setup is there, no `uv`, no nono, and the checkout is `~/notes`, not
 **Verified (2026-12-17):** token stored in the legolas keyring by Guillaume, `/mcp` reconnected
 `homebox`, and `list_locations` returned the full tree (9 top-level locations, `Workshop / Parts
 cupboard / Drawer 1-3` with their rows and columns). The open item above is closed.
+
+## Photo upload broken: cause found, fix planned (2026-12-17)
+
+Guillaume: photo upload fails. Log on the Pi, `POST /api/v1/entities/<id>/attachments` ->
+`status=500`, `failed to write file to bucket ... rename /tmp/<hash>.<n>.tmp
+/var/lib/homebox/data/<group>/documents/<hash>: invalid cross-device link`. Homebox's
+storage writes uploads to `os.TempDir()` (`/tmp`, a tmpfs on Debian 13), then renames them into
+`/var/lib/homebox/data`, on the SD card's filesystem. No OOM, memory fine (470 Mi available).
+The install note "photos work" (step 4) was wrong for uploads through the web UI, at least
+now; why the first test passed is not known.
+
+Fix planned: `TMPDIR=/var/lib/homebox/tmp` in `/etc/homebox/homebox.env`, restart (README step
+5). Not run yet.

@@ -10,8 +10,10 @@ their reasons, and the install procedure. Every change gets logged in
 ## Status
 
 **2026-12-17: Homebox v0.27.1 runs at `https://homebox.home.ledcom.fr:8443`** (LAN and
-WireGuard). Install done and verified (steps 1-4): account created, registration closed,
-photos work.
+WireGuard). Install done and verified (steps 1-4): account created, registration closed.
+
+**Photo upload broken (2026-12-17): fix in step 5, to run (Guillaume).** Every upload fails
+with a 500 error, `invalid cross-device link` (see the hard-won lessons).
 
 **Claude access through the MCP works** (verified 2026-12-17, section below): user `claude`,
 read tools checked, writes not tested yet.
@@ -65,6 +67,9 @@ System user and group `homebox`, home `/var/lib/homebox`. One systemd unit, `hom
   hashes. **Homebox refuses to start without it** (`main.go`, `run()`). It must stay the same
   across restarts: changing it invalidates every API key. Generated on the Pi
   (`openssl rand -base64 48`), never copied anywhere else.
+- `TMPDIR=/var/lib/homebox/tmp` (not an `HBOX_` setting: Go's `os.TempDir()` reads it):
+  the storage library writes each upload to a temporary file, then renames it into `data/`. The
+  rename works only on the same filesystem, and the default `/tmp` is a tmpfs on Debian 13.
 - `HBOX_OPTIONS_ALLOW_REGISTRATION`: `true` (the default) until the account is created in
   step 4, then `false`. Without that, anyone who reaches the page can create an account.
 
@@ -221,6 +226,32 @@ phone's hotspot, WireGuard off,
 `curl -skI --resolve homebox.home.ledcom.fr:8443:<WAN address> https://homebox.home.ledcom.fr:8443/`
 must fail.
 
+### Step 5: temporary directory on the data filesystem (photo upload fix)
+
+```
+findmnt -T /tmp; findmnt -T /var/lib/homebox
+sudo install -d -o homebox -g homebox -m 700 /var/lib/homebox/tmp
+sudo grep -c '^TMPDIR=' /etc/homebox/homebox.env
+```
+Continue only if the `grep -c` prints `0` (otherwise the line is already there):
+```
+echo "TMPDIR=/var/lib/homebox/tmp" | sudo tee -a /etc/homebox/homebox.env >/dev/null
+sudo systemctl restart homebox
+sleep 10
+systemctl is-active homebox
+sudo cat /proc/$(systemctl show -p MainPID --value homebox)/environ | tr '\0' '\n' | grep '^TMPDIR='
+ls /tmp/*.tmp 2>/dev/null
+```
+Expected: `/tmp` is a `tmpfs` and `/var/lib/homebox` is on `/` (the cause); `active`; the
+process has `TMPDIR=/var/lib/homebox/tmp`; no leftover `*.tmp` in `/tmp` (remove any).
+Then add a photo to an item in the browser, and check:
+```
+sudo journalctl -u homebox --since "-5 min" --no-pager | grep -E 'attachments|ERR'
+sudo ls -la /var/lib/homebox/tmp
+```
+Expected: the `POST .../attachments` finishes with `status=200` (or `201`), no `ERR`, and
+`tmp/` is empty.
+
 ## Claude access (MCP)
 
 Decided 2026-12-17 (Guillaume): Claude reaches Homebox through the community MCP server
@@ -344,6 +375,11 @@ Decided 2026-12-17 (first inventory: the workshop parts cupboard).
   remove the Pi-hole record.
 
 ## Hard-won lessons
+
+- **Uploads fail with `invalid cross-device link` when the temporary directory is on another
+  filesystem** (2026-12-17). Homebox's file storage (Go CDK `fileblob`) writes to
+  `os.TempDir()`, then renames into the bucket. On Debian 13, `/tmp` is a tmpfs, so the rename
+  fails and every upload returns a 500 error. Fix: `TMPDIR` on the data filesystem (step 5).
 
 - **`secret-tool search` prints the secret in clear.** Pasting its output leaks the token
   (2026-12-17: the first `homebox_token` leaked into a Claude session and had to be replaced).
