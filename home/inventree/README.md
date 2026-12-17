@@ -12,7 +12,8 @@ status, the decisions and their reasons, and the install procedure. Every change
 (no `arm64` package, see the changelog), so the plan is now a manual install. Step 1
 done (reported, output not pasted). Step 2 done and checked. Step 3 done (reported, checked through its files in step 4). Step 4 done and verified,
 memory fine at idle (swap 561 Mi used but `si`/`so` near 0). Step 5 done and verified.
-Next: step 6.
+**Step 6 (root certificate on the devices) deferred by Guillaume**: browsers warn until then.
+Next: step 7, with `curl -k` and a click-through in the browser.
 
 ## Decisions (Guillaume, 2026-12-17)
 

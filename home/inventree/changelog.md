@@ -124,3 +124,9 @@ another service (unlike signaire's case, where 443 was HA). Accepted: use the fu
 **Step 6 changed** in the README: `ssh host sudo cat ... > file` fails, because `sudo` asks
 for a password with no terminal. Now: copy the root certificate to `/tmp` with mode `644` on
 the Pi (`ssh -t`), then `scp` it.
+
+## Step 6 deferred (Guillaume, 2026-12-17)
+
+Caddy's root certificate is not installed on any device for now. Until it is, browsers warn on
+`https://inventree.home.ledcom.fr:8443` (click through), and `curl` needs `-k`. Step 7 runs that
+way.
