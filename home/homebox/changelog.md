@@ -69,3 +69,15 @@ Guillaume, on the Pi (pasted output): Caddyfile saved as `Caddyfile.before-homeb
 `homebox.home.ledcom.fr` and `signaire.ledcom.fr`; `certificate obtained successfully` for
 `homebox.home.ledcom.fr` (local CA). The "failed to install root certificate" error and the
 OCSP stapling warnings are the expected ones.
+
+## Step 4: account created, registration closed (2026-12-17)
+
+- From the desktop: `curl -skI https://homebox.home.ledcom.fr:8443/` -> `HTTP/2 200`. The name
+  resolved, so the Pi-hole record `homebox.home.ledcom.fr` exists (the desktop uses Pi-hole).
+- Guillaume registered his account in the browser.
+- On the Pi: `HBOX_OPTIONS_ALLOW_REGISTRATION=false` in `/etc/homebox/homebox.env`
+  (`grep` confirms), `systemctl restart homebox`.
+
+**Still open:** the login page without "Register" (the functional check of the closed
+registration); an item with a photo (attachments under `/var/lib/homebox/data`); the test from
+outside the LAN; the removal of the `inventree.home.ledcom.fr` Pi-hole record (not reported).

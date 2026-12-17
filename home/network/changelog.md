@@ -5677,3 +5677,11 @@ InvenTree now runs on the signaire Pi (`.20.70`), behind its Caddy on 8443 as a 
   Gandi record, so no Let's Encrypt; the certificate comes from Caddy's local CA.
 - **WAN 8443 still reaches the Pi** (signaire's dst-nat). Caddy closes non-private sources for
   this site (`remote_ip private_ranges`). Not yet tested from outside.
+
+## signaire Pi: InvenTree replaced by Homebox (2026-12-17)
+
+InvenTree removed from the Pi; Homebox runs instead, same pattern: Caddy site
+`https://homebox.home.ledcom.fr:8443`, local CA, non-private sources closed, Homebox itself on
+`127.0.0.1:7745`. Details: `home/homebox/`. **No router change.** DNS: Pi-hole record
+`homebox.home.ledcom.fr` -> `192.168.20.70` (resolves from the desktop); removal of
+`inventree.home.ledcom.fr` not reported yet.

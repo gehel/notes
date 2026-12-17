@@ -10,9 +10,15 @@ their reasons, and the install procedure. Every change gets logged in
 
 ## Status
 
-**2026-12-17: InvenTree removed (step 0), binary installed (step 1), Homebox running on
-`127.0.0.1:7745`** (step 2, after the pepper fix). Caddy site up (step 3). Next: step 4
-(account, close registration). Pi-hole record: not reported yet.
+**2026-12-17: Homebox v0.27.1 runs at `https://homebox.home.ledcom.fr:8443`** (LAN and
+WireGuard). Steps 0-3 done, step 4 mostly: Guillaume's account created, registration closed.
+
+**Open:**
+- Login page without "Register" after the restart: not reported.
+- An item with a photo (attachments): not reported.
+- Test from outside the LAN (Caddy's `remote_ip` check): not done.
+- Pi-hole: removal of `inventree.home.ledcom.fr` not reported.
+- Caddy's root certificate on the devices (InvenTree README, step 6): deferred, browsers warn.
 
 ## Decisions (Guillaume, 2026-12-17)
 
