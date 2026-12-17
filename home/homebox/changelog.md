@@ -269,3 +269,9 @@ size of each Gridfinity box.
 - Verified against the export taken just before: 94 items, all in the drawer, 11 locations; box
   cells add up to 142 + 1 empty box (A11) = 143; only the changes above differ; every item has
   exactly 1 photo, primary, and each upload was downloaded again and is byte-identical.
+
+## Position field (2026-12-17)
+
+Guillaume asked for the position in the drawer as a field. `Position` (text, e.g. `F8`) set on the
+94 items of `Screws & nails`, taken from the end of each name; the name keeps the code. Verified
+with an export: the field equals the name's code on all 94 items, and no other column changed.

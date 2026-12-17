@@ -365,7 +365,8 @@ Decided 2026-12-17 (first inventory: the workshop parts cupboard).
   and dropped: too many clicks to browse.
 - **The position is the end of the item name:** `Wood screw 4x16 countersunk · D4`. In the name
   because the name shows in both the card and the table views; the description shows only on cards,
-  and custom fields in neither (v0.27.1). Moving a part to another bin means renaming it.
+  and custom fields in neither (v0.27.1). The same code is also in the `Position` field
+  (Guillaume, 2026-12-17). Moving a part to another bin means changing both.
 - **Position code:** letter = column, from left to right; number = row, from back to front, seen
   from the front. `Screws & nails`: A to M, 1 to 11 (Gridfinity units of 42 mm). A large bin has
   the code of its back-left cell.
@@ -389,7 +390,7 @@ Decided 2026-12-17 (first inventory: the workshop parts cupboard).
   `Plumbing`. Add a child tag per new kind of part rather than a new top-level tag.
 - **Custom fields:** `Package` (`DIP-8`, `Radial`, ...), `Rating` (capacitors: voltage, e.g.
   `50V`), `Thread` (`M3`) and `Length (mm)` for screws, `Diameter (mm)` for wood screws, nails, plugs and dowels,
-  `Size from` (`sticker` or `estimate`), `Box` (box size). The model number field holds the part
+  `Size from` (`sticker` or `estimate`), `Position` (`F8`), `Box` (box size). The model number field holds the part
   number (`TL072`).
 - **Other name examples** (before the position): `Op-amp TL072 dual`,
   `Capacitor electrolytic 10µF 25V`, `Screw M3x10 socket head`.
