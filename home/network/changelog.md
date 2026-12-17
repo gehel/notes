@@ -5683,5 +5683,5 @@ InvenTree now runs on the signaire Pi (`.20.70`), behind its Caddy on 8443 as a 
 InvenTree removed from the Pi; Homebox runs instead, same pattern: Caddy site
 `https://homebox.home.ledcom.fr:8443`, local CA, non-private sources closed, Homebox itself on
 `127.0.0.1:7745`. Details: `home/homebox/`. **No router change.** DNS: Pi-hole record
-`homebox.home.ledcom.fr` -> `192.168.20.70` (resolves from the desktop); removal of
-`inventree.home.ledcom.fr` not reported yet.
+`homebox.home.ledcom.fr` -> `192.168.20.70` (resolves from the desktop); `inventree.home.ledcom.fr`
+removed (Guillaume).

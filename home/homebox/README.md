@@ -11,14 +11,15 @@ their reasons, and the install procedure. Every change gets logged in
 ## Status
 
 **2026-12-17: Homebox v0.27.1 runs at `https://homebox.home.ledcom.fr:8443`** (LAN and
-WireGuard). Steps 0-3 done, step 4 mostly: Guillaume's account created, registration closed.
+WireGuard). Install done and verified (steps 0-4): account created, registration closed,
+photos work.
 
-**Open:**
-- Login page without "Register" after the restart: not reported.
-- An item with a photo (attachments): not reported.
-- Test from outside the LAN (Caddy's `remote_ip` check): not done.
-- Pi-hole: removal of `inventree.home.ledcom.fr` not reported.
-- Caddy's root certificate on the devices (InvenTree README, step 6): deferred, browsers warn.
+**Later (Guillaume):** move TLS to Let's Encrypt. Without a public name, that means DNS-01
+(a Gandi token on the Pi, rejected for signaire because it can change the whole `ledcom.fr`
+zone) or a public name like `homebox.ledcom.fr` with HTTP-01 over WAN 80. To decide then. Until
+then, browsers warn (Caddy's local CA).
+
+**Not done, by choice:** the test from outside the LAN (Caddy's `remote_ip` check).
 
 ## Decisions (Guillaume, 2026-12-17)
 

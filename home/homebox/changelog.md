@@ -81,3 +81,13 @@ OCSP stapling warnings are the expected ones.
 **Still open:** the login page without "Register" (the functional check of the closed
 registration); an item with a photo (attachments under `/var/lib/homebox/data`); the test from
 outside the LAN; the removal of the `inventree.home.ledcom.fr` Pi-hole record (not reported).
+
+## Step 4 verified, open items settled (Guillaume, 2026-12-17)
+
+- Login page: "Register" is gone. Registration is closed (verified).
+- An item with a photo works: attachments under `/var/lib/homebox/data` (verified).
+- Pi-hole: `inventree.home.ledcom.fr` removed (reported).
+- Test from outside the LAN: **dropped** by Guillaume ("I don't care"). The site's closure to
+  the internet rests on no public DNS name plus Caddy's `remote_ip` check, not tested.
+- TLS: **move to Let's Encrypt at some point, not now** (Guillaume). Until then, Caddy's local
+  CA and browser warnings; installing the local root on the devices is no longer planned.
