@@ -10,10 +10,8 @@ their reasons, and the install procedure. Every change gets logged in
 ## Status
 
 **2026-12-17: Homebox v0.27.1 runs at `https://homebox.home.ledcom.fr:8443`** (LAN and
-WireGuard). Install done and verified (steps 1-4): account created, registration closed.
-
-**Photo upload broken (2026-12-17): fix in step 5, to run (Guillaume).** Every upload fails
-with a 500 error, `invalid cross-device link` (see the hard-won lessons).
+WireGuard). Install done and verified (steps 1-5): account created, registration closed,
+photo upload works (fixed in step 5, verified 2026-12-17).
 
 **Claude access through the MCP works** (verified 2026-12-17, section below): user `claude`,
 read tools checked, writes not tested yet.
@@ -226,7 +224,9 @@ phone's hotspot, WireGuard off,
 `curl -skI --resolve homebox.home.ledcom.fr:8443:<WAN address> https://homebox.home.ledcom.fr:8443/`
 must fail.
 
-### Step 5: temporary directory on the data filesystem (photo upload fix)
+### Step 5: temporary directory on the data filesystem (photo upload fix) — done 2026-12-17
+
+The `grep -c` guard makes it safe to run again.
 
 ```
 findmnt -T /tmp; findmnt -T /var/lib/homebox

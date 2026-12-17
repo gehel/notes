@@ -189,3 +189,15 @@ now; why the first test passed is not known.
 
 Fix planned: `TMPDIR=/var/lib/homebox/tmp` in `/etc/homebox/homebox.env`, restart (README step
 5). Not run yet.
+
+## Photo upload fixed (2026-12-17)
+
+Guillaume ran README step 5: `/var/lib/homebox/tmp` created (`homebox`, 0700), `TMPDIR` line
+appended to `homebox.env`, Homebox restarted. Verified:
+- `systemctl is-active homebox` -> `active`. The new process (PID 28031) has
+  `TMPDIR=/var/lib/homebox/tmp` in its environment. No leftover `*.tmp` in `/tmp`.
+- Photo upload from the browser, 22:41: `POST /api/v1/entities/<id>/attachments` ->
+  `status=201`, no `ERR`. `/var/lib/homebox/tmp` is empty afterwards.
+- The `context canceled` pubsub errors at 22:40:57 come from the old process shutting down
+  for the restart. They are not a problem.
+- Not pasted: the `findmnt` output (tmpfs `/tmp` taken from the error, not checked).
