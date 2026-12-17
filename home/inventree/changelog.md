@@ -76,3 +76,20 @@ Guillaume reported step 3 done: `pip install invoke`, `invoke install`,
 `which`/`echo` check, whether `invoke install` compiled anything, the frontend download, the
 migrations, the static collection. Step 4's `curl` to gunicorn and the browser login of step 7
 check the result: a missing frontend or failed migration shows up there.
+
+## Step 4 done and verified (2026-12-17 ~11:27)
+
+Guillaume, on the Pi (pasted output):
+- `inventree-web` and `inventree-worker` enabled, both `active (running)` since 11:25:54.
+- `ss -tlnp`: `gunicorn` (2 processes, master and the one worker) on `127.0.0.1:8000` only;
+  `caddy` on `*:80` and `*:8443`; `java` (Signaire) still on `[::ffff:127.0.0.1]:8080`.
+- `curl` to `127.0.0.1:8000` with `Host: inventree.home.ledcom.fr:8443` -> `HTTP/1.1 302 Found`,
+  `Server: gunicorn`. So the host is allowed (a bad `ALLOWED_HOSTS` gives `400`).
+- Step 3 checked through its files: `data/` holds `config.yaml`, `secret_key.txt`, `oidc.pem`,
+  `plugins.txt`, `database.sqlite3` (2 MB at 11:23, with `-wal`/`-shm`, so migrated),
+  `media/`, `static/`, `backup/`. `static/web/` holds the frontend (`index.html`, `assets/`,
+  pre-compressed `.br`/`.gz`). So the frontend download and the static collection worked.
+- **Memory:** `free -h`: 748 Mi used, 156 Mi available (311 Mi before InvenTree), **swap 549 Mi
+  used** of 903 Mi (6.6 Mi before). Part of that may be left over from step 3's `pip` and
+  `invoke` runs. Swap in use is not a problem by itself; constant swapping in and out is. To
+  check with `vmstat 5 6` once things are idle (`si`/`so` columns near 0).
