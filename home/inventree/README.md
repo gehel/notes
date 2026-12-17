@@ -81,6 +81,21 @@ ready-built from the release (`frontend-build.zip`, through `invoke frontend-dow
 `invoke update` would try to fetch it by commit and fail (GitHub refuses anonymous artifact
 downloads), so it runs with `--no-frontend`.
 
+**Differences from InvenTree's bare-metal docs**
+(https://docs.inventree.org/en/latest/start/install/ and `.../start/bare_prod/`, checked
+2026-12-17). The steps are the docs' steps (packages, user, `git clone` into `src`, venv,
+`invoke install`, `invoke update`, `invoke superuser`, gunicorn on `127.0.0.1:8000`), except:
+- Home in `/opt/inventree`, not `/home/inventree`. Debian 13 creates home directories `0700`,
+  and the `caddy` user must read `data/media`.
+- The release tag (`--branch 1.7.7`), not the `stable` branch, so `frontend-download --tag` has
+  a matching release.
+- No `python3-invoke` from apt: `invoke` comes from the venv. The docs warn that Debian's
+  `/usr/bin/invoke` causes "No module named 'django'".
+- systemd units instead of supervisor (the docs' `contrib/deploy/supervisord.conf`): the Pi
+  already runs everything under systemd, and supervisor would be one more daemon.
+- The docs do not cover the frontend or the proxy. Those parts come from `tasks.py` and the
+  package's nginx config (below).
+
 Sources, read 2026-12-17 from the `stable` branch (1.7.7): `tasks.py`, `Procfile`,
 `src/backend/InvenTree/gunicorn.conf.py`, `InvenTree/settings.py`, `InvenTree/config.py`,
 `InvenTree/urls.py`, `InvenTree/setting/worker.py`, `contrib/packager.io/*`; docs
@@ -102,7 +117,7 @@ Pi-hole: `inventree.home.ledcom.fr` → `192.168.20.70`. No Gandi record.
 sudo rm /etc/apt/sources.list.d/inventree.list /usr/share/keyrings/InvenTree.gpg
 sudo systemctl unmask nginx
 sudo apt-get update
-sudo apt-get install -y python3-dev python3-pip python3-venv git gcc g++ gettext poppler-utils libpango-1.0-0 libpangoft2-1.0-0 libjpeg-dev webp
+sudo apt-get install -y python3-dev python3-pip python3-venv git gcc g++ gettext gnupg poppler-utils libpango-1.0-0 libpangoft2-1.0-0 libjpeg-dev webp
 systemctl is-enabled nginx; dpkg -l nginx 2>/dev/null | tail -1
 ```
 Expected: `nginx` is not installed (it was never installed: the mask said "Unit nginx.service
