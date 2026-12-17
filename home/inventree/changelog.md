@@ -93,3 +93,9 @@ Guillaume, on the Pi (pasted output):
   used** of 903 Mi (6.6 Mi before). Part of that may be left over from step 3's `pip` and
   `invoke` runs. Swap in use is not a problem by itself; constant swapping in and out is. To
   check with `vmstat 5 6` once things are idle (`si`/`so` columns near 0).
+
+**Memory checked at idle** (Guillaume, `vmstat 5 6`): swap 561 Mi used, free 46 Mi, cache
+209 Mi. `si` 0-10 and `so` 0-1 (KiB/s), CPU 99-100 % idle, `wa` 0. So the swapped pages are
+idle ones (left over from step 3, or unused parts of the JVM and Python processes). The Pi is
+not thrashing. To check again under load (logins, uploads, Signaire in use): `si`/`so` that
+stay in the hundreds would mean the Pi is too small for both.
