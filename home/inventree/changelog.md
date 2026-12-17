@@ -19,3 +19,28 @@ masked before the install because port 80 belongs to Caddy, a second Caddy site
 The router needs no change. Read from InvenTree's `stable` sources (1.7.7), not tested yet.
 **Not checked:** whether packager.io publishes an `arm64` build for Debian 13 (step 1's
 `apt-cache policy` tells). The sandbox cannot reach packager.io.
+
+## Packaged install fails on `arm64`; plan changed to a manual install with Caddy's CA (2026-12-17)
+
+**DNS** (Guillaume): no public record, LAN and WireGuard only. Pi-hole local record
+`inventree.home.ledcom.fr`; `dig +short inventree.home.ledcom.fr @192.168.20.40` ->
+`192.168.20.70`. So the name is `inventree.home.ledcom.fr`, not `inventree.ledcom.fr`.
+
+**Step 1 of the packaged plan** (Guillaume, on the Pi):
+- `systemctl mask nginx`: "Unit nginx.service does not exist, proceeding anyway", symlink
+  `/etc/systemd/system/nginx.service` -> `/dev/null` created. nginx is not installed.
+- `/etc/apt/sources.list.d/inventree.list`:
+  `deb [signed-by=/usr/share/keyrings/InvenTree.gpg] https://go.packager.io/srv/deb/inventree/InvenTree/stable/debian/ 13 main`.
+- `apt-get update`: "Skipping acquire of configured file 'main/binary-arm64/Packages' as
+  repository ... doesn't support architecture 'arm64'" (same for `armhf`).
+  `apt-cache policy inventree`: "Unable to locate package inventree".
+- Confirmed from the sandbox: the 1.7.7 GitHub release ships only `amd64` `.deb` files, plus
+  `frontend-build.zip`. InvenTree's `docker.yaml` builds `linux/amd64,linux/arm64`.
+
+**Decided** (Guillaume): **manual install** (venv from the tag, ready-built frontend, two
+systemd units), not Docker. **TLS from Caddy's local CA** (`tls internal`) on 8443, not plain
+HTTP on a new port. Still no router change.
+
+**Plan** rewritten in `README.md` (steps 1-7). Step 1 removes the packager.io repository and the
+nginx mask. Without public DNS, the Let's Encrypt part of the first plan is gone. So is the
+explicit `http://` redirect site: port 80 on `.20.70` is not open from `users`.
