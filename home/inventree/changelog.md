@@ -64,3 +64,6 @@ Guillaume, on the Pi (pasted output):
   terminal copy may have mangled it, or the file may be missing or wrong. To check with
   `sudo cat /opt/inventree/.profile` before step 3: step 3 needs it to load the venv and the
   settings.
+
+**`.profile` verified** (Guillaume, `sudo cat /opt/inventree/.profile`): the 3 lines of the
+README, exactly. So the paste glitch was in the terminal copy only. Step 2 is complete.

@@ -10,7 +10,7 @@ status, the decisions and their reasons, and the install procedure. Every change
 
 **2026-12-17: planned, nothing installed.** DNS done (Pi-hole). The packaged install failed
 (no `arm64` package, see the changelog), so the plan is now a manual install. Step 1
-done (reported, output not pasted). Step 2 done (`.profile` to check). Next: step 3.
+done (reported, output not pasted). Step 2 done and checked. Next: step 3.
 
 ## Decisions (Guillaume, 2026-12-17)
 
