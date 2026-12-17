@@ -48,3 +48,15 @@ bytes. That is the only such check before startup. The setting is
 `Auth.APIKeyPepper` (`HBOX_AUTH_API_KEY_PEPPER`). **Fix** in `README.md` ("Step 2 fix"):
 append a pepper generated on the Pi, `reset-failed`, restart. Step 2 in the README now includes
 the pepper line.
+
+## Step 2 fix applied, Homebox running (2026-12-17 ~16:24)
+
+Guillaume, on the Pi (pasted output):
+- Pepper appended; `grep -c '^HBOX_AUTH_API_KEY_PEPPER=.\{64\}$'` -> `1` (value not printed).
+- `systemctl cat homebox`: `User=homebox`, `EnvironmentFile=/etc/homebox/homebox.env`,
+  `ExecStart=/usr/local/bin/homebox`. So the unit is complete despite the cut paste of step 2.
+- `homebox.service` `active (running)` since 16:23:59; listens on `127.0.0.1:7745` only;
+  `curl -sI http://127.0.0.1:7745/` -> `HTTP/1.1 200 OK`.
+- `/var/lib/homebox/data`: `homebox.db`, `-shm`, `-wal` (WAL mode, as set), owned by `homebox`.
+- Log: goose migrations up to `20260821000000`, "registering auth provider name=local",
+  "Server is running on 127.0.0.1:7745", no error.

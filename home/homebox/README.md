@@ -10,8 +10,9 @@ their reasons, and the install procedure. Every change gets logged in
 
 ## Status
 
-**2026-12-17: InvenTree removed (step 0), binary installed (step 1). Step 2 failed** on the
-missing API key pepper; fix below ("Step 2 fix"). Next: the fix, then step 3.
+**2026-12-17: InvenTree removed (step 0), binary installed (step 1), Homebox running on
+`127.0.0.1:7745`** (step 2, after the pepper fix). Next: Pi-hole record (not reported yet), then
+step 3 (Caddy site).
 
 ## Decisions (Guillaume, 2026-12-17)
 
