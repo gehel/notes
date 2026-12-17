@@ -77,7 +77,7 @@ https://github.com/sysadminsmedia/homebox/releases/tag/v0.27.1.
 Guillaume runs every step on the Pi and pastes the output back. Each result goes in
 `changelog.md` (step 0 also in `home/inventree/changelog.md`).
 
-### Step 0: remove InvenTree
+### Step 0: remove InvenTree — done 2026-12-17, do not run again
 
 ```
 sudo systemctl disable --now inventree-web inventree-worker
@@ -109,7 +109,7 @@ Also, by Guillaume: Pi-hole, remove `inventree.home.ledcom.fr` and add
 Optional: the build packages of InvenTree step 1 (`python3-dev`, `gcc`, `g++`, `libjpeg-dev`,
 ...) are now unused. They cost only disk (50 GB free), so they can stay.
 
-### Step 1: binary
+### Step 1: binary — done 2026-12-17 (rerun only to upgrade, see Operations)
 
 ```
 cd /tmp
@@ -126,7 +126,10 @@ sudo install -m 755 homebox-v0.27.1/homebox /usr/local/bin/homebox
 rm -r homebox-v0.27.1 homebox_Linux_arm64.tar.gz checksums.txt
 ```
 
-### Step 2: user, settings, service
+### Step 2: user, settings, service — done 2026-12-17, do not run again
+
+Running it again would overwrite the settings and append a second pepper (the later line wins,
+which invalidates every API key). Kept as the record of the install.
 
 ```
 sudo adduser --system --group --home /var/lib/homebox homebox
@@ -173,7 +176,9 @@ sudo journalctl -u homebox --since "-2 min" --no-pager | tail -20
 Expected: `active (running)`; `homebox` on `127.0.0.1:7745` only; a `200`; `homebox.db` (plus
 `-wal`/`-shm`) in `data/`; no error in the log.
 
-### Step 2 fix (2026-12-17): add the pepper, start again
+### Step 2 fix: add the pepper, start again — done 2026-12-17, do not run again
+
+Running it again appends a second pepper (see above).
 
 The first run of step 2 created everything but the pepper. The value is never printed: the
 `grep -c` only counts the line.
@@ -223,7 +228,7 @@ install root certificate" error is expected (see the InvenTree README, step 5).
    `curl -sI https://signaire.ledcom.fr:8443/ | head -1` -> still `200`.
 2. In a browser on `https://homebox.home.ledcom.fr:8443` (accept the warning while step 6 of
    InvenTree is deferred): register Guillaume's account. Other household members: invite them
-   from Homebox (group invitation), or register them now, before step 3.
+   from Homebox (group invitation), or register them now, before 3. below closes registration.
 3. Close registration on the Pi:
    ```
    sudo sed -i 's/^HBOX_OPTIONS_ALLOW_REGISTRATION=true$/HBOX_OPTIONS_ALLOW_REGISTRATION=false/' /etc/homebox/homebox.env
