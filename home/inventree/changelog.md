@@ -147,3 +147,9 @@ Guillaume, from the desktop (pasted output):
 - Not done: the test from outside the LAN (Caddy's `remote_ip` check). Until then the site's
   closure to the internet rests on no public DNS name plus an untested Caddy rule.
 - Step 6 (root certificate on the devices), deferred.
+
+## Retired, removal planned (2026-12-17)
+
+Guillaume: InvenTree is too complex for the use case; remove it and try Homebox. The removal
+procedure is step 0 of `home/homebox/README.md`. Not run yet. The open items of step 7 are
+dropped.

@@ -1,0 +1,226 @@
+# Homebox
+
+Self-hosting [Homebox](https://homebox.software) (home inventory: items, locations, labels,
+warranties) on the **signaire Raspberry Pi** (`192.168.20.70`, VLAN `services`; see
+`home/network/vlan.md` and the signaire entries of `home/network/changelog.md`). Started
+2026-12-17. It replaces InvenTree, which was installed the same day and judged too complex for
+the use case (see `home/inventree/`). Read this first: it holds the status, the decisions and
+their reasons, and the install procedure. Every change gets logged in
+[changelog.md](changelog.md) as it happens.
+
+## Status
+
+**2026-12-17: planned, nothing installed.** Next: step 0 (remove InvenTree).
+
+## Decisions (Guillaume, 2026-12-17)
+
+Same frame as InvenTree (`home/inventree/README.md`):
+- **Same Pi as signaire.** Raspberry Pi 3 Model B Plus, Debian 13, `arm64`, 904 MiB RAM.
+- **LAN and WireGuard only, no public DNS.** URL `https://homebox.home.ledcom.fr:8443`, name in
+  Pi-hole only.
+- **TLS from Caddy's local CA** (`tls internal`), the CA already created for InvenTree. Its
+  root certificate is the same, so step 6 of the InvenTree README (still deferred) applies
+  unchanged.
+- **SQLite** (Homebox's default). **No backup for now.**
+
+## Design
+
+**Homebox** is the maintained fork, `sysadminsmedia/homebox` (the original `hay-kot/homebox`
+is archived). Version **v0.27.1** (2026-10-23). The release ships a `homebox_Linux_arm64.tar.gz`:
+one Go binary, with the web UI built in. No Python, no worker process, no build.
+
+**The router needs no change**, for the same reasons as InvenTree: `users2services` already
+accepts TCP 8443 to `.20.70`, and the Pi's outbound HTTPS is open (for the download).
+
+**Layout.**
+
+| Path | What |
+|---|---|
+| `/usr/local/bin/homebox` | the binary |
+| `/etc/homebox/homebox.env` | settings (environment variables, prefix `HBOX_`) |
+| `/var/lib/homebox/data/` | `homebox.db` (SQLite) and the attachments |
+
+System user and group `homebox`, home `/var/lib/homebox`. One systemd unit, `homebox`.
+
+**Settings** (names from `backend/internal/sys/config/conf.go` at v0.27.1, prefix `HBOX`):
+- `HBOX_WEB_HOST=127.0.0.1`, `HBOX_WEB_PORT=7745`: loopback only; Caddy is the only way in.
+- `HBOX_MODE=production` (the default is `development`).
+- `HBOX_STORAGE_CONN_STRING=file:///var/lib/homebox`, `HBOX_STORAGE_PREFIX_PATH=data`:
+  attachments under `/var/lib/homebox/data`. The default (`file:///./` + `.data`) is relative
+  to the working directory.
+- `HBOX_DATABASE_SQLITE_PATH=/var/lib/homebox/data/homebox.db?...`: the default's pragmas
+  (`busy_timeout`, WAL, foreign keys, time format), with an absolute path.
+- `HBOX_OPTIONS_TRUST_PROXY=true`: required behind a reverse proxy (Homebox's proxy docs:
+  "labels and some other functionality may not work properly" without it).
+- `HBOX_OPTIONS_ALLOW_REGISTRATION`: `true` (the default) until the account is created in
+  step 4, then `false`. Without that, anyone who reaches the page can create an account.
+
+**Caddy.** One site, `homebox.home.ledcom.fr`, `tls internal`, the same LAN-only check as
+before (`remote_ip private_ranges`, because WAN 8443 reaches the Pi for signaire), then a plain
+`reverse_proxy`. Caddy passes WebSocket upgrades and sets `X-Forwarded-*` by itself, which is
+all Homebox's nginx example does. Homebox serves its attachments itself, behind its own login,
+so nothing like InvenTree's `/media/` block is needed.
+
+Sources, read 2026-12-17 at tag v0.27.1: `backend/internal/sys/config/conf.go`,
+`conf_database.go`, `backend/app/api/setup.go`, `docs/.../quick-start/configure/storage.mdx`,
+`.../configure/proxy.mdx`, `.../install.mdx`; the release assets of
+https://github.com/sysadminsmedia/homebox/releases/tag/v0.27.1.
+
+## Procedure
+
+Guillaume runs every step on the Pi and pastes the output back. Each result goes in
+`changelog.md` (step 0 also in `home/inventree/changelog.md`).
+
+### Step 0: remove InvenTree
+
+```
+sudo systemctl disable --now inventree-web inventree-worker
+sudo rm /etc/systemd/system/inventree-web.service /etc/systemd/system/inventree-worker.service
+sudo systemctl daemon-reload
+sudo gpasswd -d caddy inventree
+sudo deluser --remove-home inventree
+getent group inventree && sudo delgroup inventree
+sudo cp /etc/caddy/Caddyfile /etc/caddy/Caddyfile.with-inventree
+sudo cp /etc/caddy/Caddyfile.before-inventree /etc/caddy/Caddyfile
+sudo caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
+sudo systemctl restart caddy
+sudo ss -tlnp | grep -E ':(80|8000|8080|8443)\b'
+ls /opt; id inventree; free -h
+```
+`deluser --remove-home` deletes `/opt/inventree`, with the database and the uploads. The
+Caddyfile goes back to the copy taken before InvenTree's site was appended (signaire only).
+`Caddyfile.with-inventree` keeps the last version, just in case. `restart`, not `reload`:
+`caddy` left the `inventree` group. Caddy's local CA (`/var/lib/caddy/.../pki`) stays: Homebox
+uses it.
+
+Expected: nothing on 8000; `caddy` on 80 and 8443, `java` on `127.0.0.1:8080`; no `inventree`
+in `/opt`; `id: 'inventree': no such user`; more memory available than the 156 Mi of InvenTree
+step 4.
+
+Also, by Guillaume: Pi-hole, remove `inventree.home.ledcom.fr` and add
+`homebox.home.ledcom.fr` → `192.168.20.70`.
+
+Optional: the build packages of InvenTree step 1 (`python3-dev`, `gcc`, `g++`, `libjpeg-dev`,
+...) are now unused. They cost only disk (50 GB free), so they can stay.
+
+### Step 1: binary
+
+```
+cd /tmp
+curl -fLO https://github.com/sysadminsmedia/homebox/releases/download/v0.27.1/homebox_Linux_arm64.tar.gz
+curl -fLO https://github.com/sysadminsmedia/homebox/releases/download/v0.27.1/checksums.txt
+sha256sum --check --ignore-missing checksums.txt
+tar -tzf homebox_Linux_arm64.tar.gz
+```
+Expected: `homebox_Linux_arm64.tar.gz: OK`, and the archive list. Paste it: the next commands
+assume the binary is at the top level and named `homebox`.
+```
+mkdir homebox-v0.27.1 && tar -xzf homebox_Linux_arm64.tar.gz -C homebox-v0.27.1
+sudo install -m 755 homebox-v0.27.1/homebox /usr/local/bin/homebox
+rm -r homebox-v0.27.1 homebox_Linux_arm64.tar.gz checksums.txt
+```
+
+### Step 2: user, settings, service
+
+```
+sudo adduser --system --group --home /var/lib/homebox homebox
+sudo chmod 750 /var/lib/homebox
+sudo mkdir -p /etc/homebox
+sudo tee /etc/homebox/homebox.env >/dev/null <<'ENV'
+HBOX_MODE=production
+HBOX_WEB_HOST=127.0.0.1
+HBOX_WEB_PORT=7745
+HBOX_STORAGE_CONN_STRING=file:///var/lib/homebox
+HBOX_STORAGE_PREFIX_PATH=data
+HBOX_DATABASE_SQLITE_PATH="/var/lib/homebox/data/homebox.db?_pragma=busy_timeout=999&_pragma=journal_mode=WAL&_fk=1&_time_format=sqlite"
+HBOX_OPTIONS_TRUST_PROXY=true
+HBOX_OPTIONS_ALLOW_REGISTRATION=true
+ENV
+sudo chmod 640 /etc/homebox/homebox.env
+sudo chgrp homebox /etc/homebox/homebox.env
+sudo tee /etc/systemd/system/homebox.service >/dev/null <<'UNIT'
+[Unit]
+Description=Homebox home inventory
+After=network.target
+
+[Service]
+User=homebox
+Group=homebox
+EnvironmentFile=/etc/homebox/homebox.env
+WorkingDirectory=/var/lib/homebox
+ExecStart=/usr/local/bin/homebox
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
+UNIT
+sudo systemctl daemon-reload
+sudo systemctl enable --now homebox
+sleep 10
+systemctl --no-pager status homebox | grep -E '●|Active|Memory'
+sudo ss -tlnp | grep 7745
+curl -sI http://127.0.0.1:7745/ | head -3
+sudo ls -l /var/lib/homebox/data
+sudo journalctl -u homebox --since "-2 min" --no-pager | tail -20
+```
+Expected: `active (running)`; `homebox` on `127.0.0.1:7745` only; a `200`; `homebox.db` (plus
+`-wal`/`-shm`) in `data/`; no error in the log.
+
+### Step 3: Caddy site
+
+```
+sudo cp /etc/caddy/Caddyfile /etc/caddy/Caddyfile.before-homebox
+sudo tee -a /etc/caddy/Caddyfile >/dev/null <<'CADDY'
+
+homebox.home.ledcom.fr {
+	tls internal
+	route {
+		@outside not remote_ip private_ranges
+		abort @outside
+		reverse_proxy 127.0.0.1:7745
+	}
+}
+CADDY
+sudo caddy fmt --overwrite /etc/caddy/Caddyfile
+sudo caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
+sudo systemctl reload caddy
+sleep 5
+sudo journalctl -u caddy --since "-2 min" --no-pager | grep -iE 'homebox|error'
+```
+Expected: `certificate obtained successfully` for `homebox.home.ledcom.fr`. The "failed to
+install root certificate" error is expected (see the InvenTree README, step 5).
+
+### Step 4: account, then close registration
+
+1. From the desktop: `curl -skI https://homebox.home.ledcom.fr:8443/ | head -1` -> `200`.
+   `curl -sI https://signaire.ledcom.fr:8443/ | head -1` -> still `200`.
+2. In a browser on `https://homebox.home.ledcom.fr:8443` (accept the warning while step 6 of
+   InvenTree is deferred): register Guillaume's account. Other household members: invite them
+   from Homebox (group invitation), or register them now, before step 3.
+3. Close registration on the Pi:
+   ```
+   sudo sed -i 's/^HBOX_OPTIONS_ALLOW_REGISTRATION=true$/HBOX_OPTIONS_ALLOW_REGISTRATION=false/' /etc/homebox/homebox.env
+   sudo grep REGISTRATION /etc/homebox/homebox.env
+   sudo systemctl restart homebox
+   ```
+   Then log out in the browser: the login page must no longer offer "Register".
+4. Add an item with a photo, and open the photo: checks the attachments under
+   `/var/lib/homebox/data`.
+
+The test from outside the LAN (Caddy's `remote_ip` check) is the same as for InvenTree: from a
+laptop on the phone's hotspot, WireGuard off,
+`curl -skI --resolve homebox.home.ledcom.fr:8443:<WAN address> https://homebox.home.ledcom.fr:8443/`
+must fail.
+
+## Operations
+
+- Logs: `journalctl -u homebox`. Restart: `sudo systemctl restart homebox`.
+- Upgrade to version `X`: steps 1 with `X`, then `sudo systemctl restart homebox`. The database
+  migrations run at start (`goose.Up` in `setup.go`). Read the release notes first.
+- Undo: `sudo systemctl disable --now homebox`, remove the unit, `/usr/local/bin/homebox` and
+  `/etc/homebox`, `sudo deluser --remove-home homebox`, restore `Caddyfile.before-homebox`, and
+  remove the Pi-hole record.
+
+## Hard-won lessons
+
+(none yet)

@@ -8,16 +8,11 @@ status, the decisions and their reasons, and the install procedure. Every change
 
 ## Status
 
-**2026-12-17: InvenTree 1.7.7 runs on the signaire Pi** at
-`https://inventree.home.ledcom.fr:8443`, from the LAN. Steps 1-5 done, step 7 partly (`curl`
-and a browser login work). Memory fine at idle (swap 561 Mi used, `si`/`so` near 0); to check
-again under load.
-
-**Open:**
-- Step 6, Caddy's root certificate on the devices: **deferred by Guillaume**. Browsers warn
-  until then.
-- Step 7, the `/media/` check (upload, open, `403` after logout): not reported yet.
-- Step 7, the test from outside the LAN (Caddy's `remote_ip` check): not done.
+**2026-12-17: retired** (Guillaume: "too complex for my use case"), replaced by Homebox
+(`home/homebox/`). It ran 2026-12-17 at `https://inventree.home.ledcom.fr:8443`. The removal is
+step 0 of `home/homebox/README.md`, logged in this area's `changelog.md` too. The rest of this
+document is kept as the record of the install. Its lessons (packager.io is `amd64` only) and
+step 6 (trusting Caddy's local CA, which Homebox reuses) are still useful.
 
 ## Decisions (Guillaume, 2026-12-17)
 
