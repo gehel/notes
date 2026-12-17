@@ -134,3 +134,18 @@ keyring: the `homebox_token` store has to be redone there.
   9 locations, 6 tags. `list_locations`: Attic, Basement, Bathroom, Bedroom, Garage, Kitchen,
   Living Room, Office, Workshop (Homebox's defaults). So the MCP reads through `SSL_CERT_FILE`.
 - Not yet tested: a write through the MCP.
+
+## First inventory: workshop parts cupboard (2026-12-17)
+
+Through the MCP (user `claude`), at Guillaume's request, with **made-up positions**:
+- Tags created: `Op-amp` and `Capacitor` (children of `Electronics`), `Fastener`, `Screw`
+  (child of `Fastener`).
+- One `import_csv` of 24 items, which created `Workshop / Parts cupboard / Drawer 1-3` and one
+  location per used bin (`D<n> R<row>C<col>`):
+  - Drawer 1: 14 DIN 912 A2 socket head screws, M2.5 x 6/8/10/12 (row 1), M3 x 6/8/10/12/16/20
+    (row 2), M4 x 8/10/16/20 (row 3).
+  - Drawer 2: TL072 (R1C1, 10), TL074 (R1C2, 5), LM386 (R1C3, 4).
+  - Drawer 3: radial electrolytics 1, 2.2, 4.7 µF 50V, 10, 22, 47, 100 µF 25V (R1C1-R2C2).
+- Verified: `list_locations` shows the tree; `get_item` on TL072 (`000-024`), 2.2µF
+  (`000-028`) and M3x10 (`000-016`) shows the right path, quantity, tags and fields.
+- Conventions written in `README.md` ("Inventory conventions").

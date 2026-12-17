@@ -298,6 +298,27 @@ MCP (list locations).
 **Upgrade the MCP:** read the new release first, then
 `uv tool install --force homebox-mcp==<version>` and update the pin here.
 
+## Inventory conventions
+
+Decided 2026-12-17 (first inventory: the workshop parts cupboard).
+
+- **Parts drawers: one location per Gridfinity bin.** Path
+  `Workshop / Parts cupboard / Drawer <n> / D<n> R<row>C<col>`, e.g. `D2 R3C5` = drawer 2,
+  row 3, column 5. The drawer number is repeated in the bin name so that every bin name is
+  unique: the MCP resolves locations by name. Bins are created only when something goes in
+  them (`import_csv` creates missing path levels by itself).
+- **Drawers so far:** 1 = metric screws (one row per thread size), 2 = ICs, 3 = electrolytic
+  capacitors. The first positions were made up by Claude (2026-12-17) and must be corrected to
+  the real ones.
+- **Quantity** = count in the bin.
+- **Tags:** `Electronics` > `Op-amp`, `Capacitor`; `Fastener` > `Screw`. Add a child tag per
+  new kind of part rather than a new top-level tag.
+- **Custom fields:** `Package` (`DIP-8`, `Radial`, ...), `Rating` (capacitors: voltage, e.g.
+  `50V`), `Thread` (`M3`) and `Length (mm)` for screws. The model number field holds the part
+  number (`TL072`).
+- **Item names:** what you would search for: `TL072 dual op-amp`,
+  `Electrolytic capacitor 10µF 25V`, `Screw M3x10 socket head`.
+
 ## Operations
 
 - Logs: `journalctl -u homebox`. Restart: `sudo systemctl restart homebox`.
