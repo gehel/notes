@@ -40,6 +40,8 @@ document in the area:
 - `home/mealie/` — self-hosted Mealie on Infomaniak managed Kubernetes (Helm values,
   kustomize manifests, setup procedure). No `config-review.md`: open items live in its README.
   The kubeconfig stays in `~/.kube/`, never in the repo.
+- `home/inventree/` — InvenTree (inventory) on the signaire Raspberry Pi, LAN only, behind the
+  Pi's existing Caddy on port 8443. Packaged install with nginx masked (Caddy owns port 80).
 - `home/alphagrip/` — an AlphaGrip AG-5 handheld keyboard remapped with kanata for coding
   (Swiss French output, green/red shift layers) and the Klavaro files used to learn it. The
   config is installed to `/etc/kanata/`; edit it here, then copy and restart the service.
