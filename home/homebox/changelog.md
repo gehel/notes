@@ -60,3 +60,12 @@ Guillaume, on the Pi (pasted output):
 - `/var/lib/homebox/data`: `homebox.db`, `-shm`, `-wal` (WAL mode, as set), owned by `homebox`.
 - Log: goose migrations up to `20260821000000`, "registering auth provider name=local",
   "Server is running on 127.0.0.1:7745", no error.
+
+## Step 3 done and verified (2026-12-17 ~16:25)
+
+Guillaume, on the Pi (pasted output): Caddyfile saved as `Caddyfile.before-homebox`, the
+`homebox.home.ledcom.fr` site appended, `caddy validate` -> `Valid configuration`, `reload`
+(same Caddy process, pid 26700, so signaire was not cut). Log: automatic TLS for
+`homebox.home.ledcom.fr` and `signaire.ledcom.fr`; `certificate obtained successfully` for
+`homebox.home.ledcom.fr` (local CA). The "failed to install root certificate" error and the
+OCSP stapling warnings are the expected ones.

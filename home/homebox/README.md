@@ -11,8 +11,8 @@ their reasons, and the install procedure. Every change gets logged in
 ## Status
 
 **2026-12-17: InvenTree removed (step 0), binary installed (step 1), Homebox running on
-`127.0.0.1:7745`** (step 2, after the pepper fix). Next: Pi-hole record (not reported yet), then
-step 3 (Caddy site).
+`127.0.0.1:7745`** (step 2, after the pepper fix). Caddy site up (step 3). Next: step 4
+(account, close registration). Pi-hole record: not reported yet.
 
 ## Decisions (Guillaume, 2026-12-17)
 
@@ -198,7 +198,9 @@ sudo journalctl -u homebox --since "-2 min" --no-pager | tail -20
 Expected: the `grep -c` prints `1`; the unit shows the `ExecStart`, `EnvironmentFile` and `User`
 lines of step 2; then the same as step 2.
 
-### Step 3: Caddy site
+### Step 3: Caddy site — done 2026-12-17, do not run again
+
+Running it again would append the site a second time.
 
 ```
 sudo cp /etc/caddy/Caddyfile /etc/caddy/Caddyfile.before-homebox
