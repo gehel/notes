@@ -67,3 +67,12 @@ Guillaume, on the Pi (pasted output):
 
 **`.profile` verified** (Guillaume, `sudo cat /opt/inventree/.profile`): the 3 lines of the
 README, exactly. So the paste glitch was in the terminal copy only. Step 2 is complete.
+
+## Step 3 done (2026-12-17)
+
+Guillaume reported step 3 done: `pip install invoke`, `invoke install`,
+`invoke frontend-download --tag 1.7.7`, `invoke update --skip-backup --no-frontend`,
+`invoke superuser`. **Output not pasted**, so the result is as reported. Not seen: the
+`which`/`echo` check, whether `invoke install` compiled anything, the frontend download, the
+migrations, the static collection. Step 4's `curl` to gunicorn and the browser login of step 7
+check the result: a missing frontend or failed migration shows up there.
