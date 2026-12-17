@@ -51,3 +51,16 @@ Guillaume reported step 1 of `README.md` done: the packager.io repository and ke
 the nginx mask removed, the build packages installed. **Output not pasted**, so the result is
 as reported. Not seen: the `apt-get install` result and the last check (nginx not installed).
 Step 3's `invoke install` uses these packages, so a missing one shows up there.
+
+## Step 2 done (2026-12-17)
+
+Guillaume, on the Pi (pasted output):
+- `git clone --branch 1.7.7 --depth 1`: 2642 objects, 60.75 MiB, HEAD detached at
+  `49b7e8e7e005035307ce2aa4876d49f9483a3656`. That is the commit in the 1.7.7 release's `.deb`
+  names (`...49b7e8e...`). `git describe --tags` -> `1.7.7`.
+- `inventree.env` written with the 14 settings of the README, mode `640`.
+- **Not certain: `/opt/inventree/.profile`.** In the paste, the `.profile` heredoc is missing and
+  its end marker sits glued to the `git describe` line (`... describe --tags'PROFILE'`). The
+  terminal copy may have mangled it, or the file may be missing or wrong. To check with
+  `sudo cat /opt/inventree/.profile` before step 3: step 3 needs it to load the venv and the
+  settings.
