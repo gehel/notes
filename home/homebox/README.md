@@ -10,7 +10,8 @@ their reasons, and the install procedure. Every change gets logged in
 
 ## Status
 
-**2026-12-17: planned, nothing installed.** Next: step 0 (remove InvenTree).
+**2026-12-17: InvenTree removed (step 0), binary installed (step 1). Step 2 failed** on the
+missing API key pepper; fix below ("Step 2 fix"). Next: the fix, then step 3.
 
 ## Decisions (Guillaume, 2026-12-17)
 
@@ -52,6 +53,10 @@ System user and group `homebox`, home `/var/lib/homebox`. One systemd unit, `hom
   (`busy_timeout`, WAL, foreign keys, time format), with an absolute path.
 - `HBOX_OPTIONS_TRUST_PROXY=true`: required behind a reverse proxy (Homebox's proxy docs:
   "labels and some other functionality may not work properly" without it).
+- `HBOX_AUTH_API_KEY_PEPPER`: a secret of at least 32 bytes, keyed into the stored API key
+  hashes. **Homebox refuses to start without it** (`main.go`, `run()`). It must stay the same
+  across restarts: changing it invalidates every API key. Generated on the Pi
+  (`openssl rand -base64 48`), never copied anywhere else.
 - `HBOX_OPTIONS_ALLOW_REGISTRATION`: `true` (the default) until the account is created in
   step 4, then `false`. Without that, anyone who reaches the page can create an account.
 
@@ -136,6 +141,7 @@ HBOX_DATABASE_SQLITE_PATH="/var/lib/homebox/data/homebox.db?_pragma=busy_timeout
 HBOX_OPTIONS_TRUST_PROXY=true
 HBOX_OPTIONS_ALLOW_REGISTRATION=true
 ENV
+echo "HBOX_AUTH_API_KEY_PEPPER=$(openssl rand -base64 48)" | sudo tee -a /etc/homebox/homebox.env >/dev/null
 sudo chmod 640 /etc/homebox/homebox.env
 sudo chgrp homebox /etc/homebox/homebox.env
 sudo tee /etc/systemd/system/homebox.service >/dev/null <<'UNIT'
@@ -165,6 +171,26 @@ sudo journalctl -u homebox --since "-2 min" --no-pager | tail -20
 ```
 Expected: `active (running)`; `homebox` on `127.0.0.1:7745` only; a `200`; `homebox.db` (plus
 `-wal`/`-shm`) in `data/`; no error in the log.
+
+### Step 2 fix (2026-12-17): add the pepper, start again
+
+The first run of step 2 created everything but the pepper. The value is never printed: the
+`grep -c` only counts the line.
+```
+echo "HBOX_AUTH_API_KEY_PEPPER=$(openssl rand -base64 48)" | sudo tee -a /etc/homebox/homebox.env >/dev/null
+sudo grep -c '^HBOX_AUTH_API_KEY_PEPPER=.\{64\}$' /etc/homebox/homebox.env
+systemctl cat homebox --no-pager | grep -E 'ExecStart|EnvironmentFile|User'
+sudo systemctl reset-failed homebox
+sudo systemctl restart homebox
+sleep 10
+systemctl --no-pager status homebox | grep -E '●|Active|Memory'
+sudo ss -tlnp | grep 7745
+curl -sI http://127.0.0.1:7745/ | head -3
+sudo ls -l /var/lib/homebox/data
+sudo journalctl -u homebox --since "-2 min" --no-pager | tail -20
+```
+Expected: the `grep -c` prints `1`; the unit shows the `ExecStart`, `EnvironmentFile` and `User`
+lines of step 2; then the same as step 2.
 
 ### Step 3: Caddy site
 
@@ -223,4 +249,7 @@ must fail.
 
 ## Hard-won lessons
 
-(none yet)
+- **Homebox v0.27.1 does not start without `HBOX_AUTH_API_KEY_PEPPER`** (32 bytes or more):
+  `panic: auth.api_key_pepper must be set to at least 32 bytes`, and systemd gives up after 5
+  quick restarts ("Start request repeated too quickly"). The install docs do not mention it;
+  the check is in `backend/app/api/main.go` (2026-12-17).

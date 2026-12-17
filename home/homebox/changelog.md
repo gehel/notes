@@ -16,3 +16,35 @@ site, `caddy` out of the group); then the binary, a `homebox` system user, one s
 `127.0.0.1:7745`, a Caddy site `homebox.home.ledcom.fr` on 8443 with the same local CA and
 LAN-only check, and registration closed after the first account. No router change. Not tested
 yet.
+
+## Step 0: InvenTree removed (2026-12-17 ~15:21)
+
+Guillaume, on the Pi (pasted output): both InvenTree units disabled ("Removed
+.../multi-user.target.wants/inventree-{worker,web}.service"); "Removing user caddy from group
+inventree"; the Caddyfile restored from `Caddyfile.before-inventree`, `Valid configuration`,
+Caddy restarted. After: nothing on 8000, `caddy` on `*:80` and `*:8443`, `java` on
+`127.0.0.1:8080`; `id: 'inventree': no such user`. `free -h`: 360 Mi used, **544 Mi
+available** (156 Mi with InvenTree), swap 436 Mi used. The `ls /opt` output was not pasted.
+Pi-hole records: not reported yet.
+
+## Step 1: binary installed (2026-12-17)
+
+`homebox_Linux_arm64.tar.gz` (34.6 MB) and `checksums.txt` downloaded; `sha256sum --check`:
+`homebox_Linux_arm64.tar.gz: OK`. The archive holds one file, `homebox`. Installed as
+`/usr/local/bin/homebox` (mode 755), temporary files removed.
+
+## Step 2 failed: no API key pepper (2026-12-17 ~16:22)
+
+User `homebox`, `/etc/homebox/homebox.env` and the unit created, unit enabled. The paste of the
+command block is cut in the middle of the unit file (terminal copy); the unit started, so it
+exists, to check in the fix with `systemctl cat`. The service then failed 5 times in a row and
+systemd stopped trying ("Start request repeated too quickly"):
+`panic: auth.api_key_pepper must be set to at least 32 bytes; generate with openssl rand
+-base64 48 and provide via HBOX_AUTH_API_KEY_PEPPER`. So `/var/lib/homebox/data` was never
+created.
+
+Checked in the v0.27.1 source: `run()` in `backend/app/api/main.go` refuses to start below 32
+bytes. That is the only such check before startup. The setting is
+`Auth.APIKeyPepper` (`HBOX_AUTH_API_KEY_PEPPER`). **Fix** in `README.md` ("Step 2 fix"):
+append a pepper generated on the Pi, `reset-failed`, restart. Step 2 in the README now includes
+the pepper line.

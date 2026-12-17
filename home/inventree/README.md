@@ -9,8 +9,8 @@ status, the decisions and their reasons, and the install procedure. Every change
 ## Status
 
 **2026-12-17: retired** (Guillaume: "too complex for my use case"), replaced by Homebox
-(`home/homebox/`). It ran 2026-12-17 at `https://inventree.home.ledcom.fr:8443`. The removal is
-step 0 of `home/homebox/README.md`, logged in this area's `changelog.md` too. The rest of this
+(`home/homebox/`). It ran 2026-12-17 at `https://inventree.home.ledcom.fr:8443`. Removed from the Pi
+the same day (step 0 of `home/homebox/README.md`, verified; see `changelog.md`). The rest of this
 document is kept as the record of the install. Its lessons (packager.io is `amd64` only) and
 step 6 (trusting Caddy's local CA, which Homebox reuses) are still useful.
 

@@ -153,3 +153,10 @@ Guillaume, from the desktop (pasted output):
 Guillaume: InvenTree is too complex for the use case; remove it and try Homebox. The removal
 procedure is step 0 of `home/homebox/README.md`. Not run yet. The open items of step 7 are
 dropped.
+
+## Removed from the Pi (2026-12-17 ~15:21)
+
+Step 0 of `home/homebox/README.md`, verified: units disabled and removed, `caddy` out of the
+`inventree` group, user `inventree` and `/opt/inventree` deleted (`id: 'inventree': no such
+user`), Caddyfile back to signaire only (`Caddyfile.with-inventree` kept on the Pi), nothing on
+port 8000. Available memory back to 544 Mi. Details in `home/homebox/changelog.md`.
