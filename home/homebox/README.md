@@ -287,7 +287,9 @@ needs Homebox >= 0.26). There is no official one.
    secret-tool store --label="nono homebox_token" service nono username homebox_token
    secret-tool search --all service nono
    ```
-   The `homebox_token` entry must show a path like `[/20]`, not `[no path]`.
+   The `homebox_token` entry must show a path like `[/20]`, not `[no path]`. **Never paste the
+   `search` output anywhere:** it prints the secret in clear. To check only the path:
+   `secret-tool search --all service nono username homebox_token 2>&1 | grep -E '^\[|label'`.
 3. **nono profile:** expose the keyring entry `homebox_token` as `HOMEBOX_TOKEN`, as for
    `mealie_token`. Allow `homebox.home.ledcom.fr` port 8443, with GET *and*
    POST/PUT/PATCH/DELETE (the write tools).
@@ -295,9 +297,11 @@ needs Homebox >= 0.26). There is no official one.
    ```
    ssh -t 192.168.20.70 sudo install -m 644 /var/lib/caddy/.local/share/caddy/pki/authorities/local/root.crt /tmp/caddy-root.crt
    scp 192.168.20.70:/tmp/caddy-root.crt ~/wikimedia/notes-home/home/homebox/caddy-root.crt
-   ssh 192.168.20.70 rm /tmp/caddy-root.crt
+   ssh -t 192.168.20.70 sudo rm /tmp/caddy-root.crt
    openssl x509 -in ~/wikimedia/notes-home/home/homebox/caddy-root.crt -noout -subject -enddate -fingerprint -sha256
    ```
+   Done 2026-12-17: `CN = Caddy Local Authority - 2026 ECC Root`, valid until 2036-10-25,
+   SHA-256 `0A:C4:FB:E3:2A:92:D4:8B:48:30:63:62:79:EA:3D:73:BF:E8:C4:7C:1D:C7:3B:82:BF:11:43:25:13:2A:BC:A9`.
 5. **Binary**, outside the sandbox:
    ```
    uv tool install homebox-mcp==1.5.1
@@ -338,6 +342,12 @@ MCP (list locations).
   remove the Pi-hole record.
 
 ## Hard-won lessons
+
+- **`secret-tool search` prints the secret in clear.** Pasting its output leaks the token
+  (2026-12-17: the first `homebox_token` leaked into a Claude session and had to be replaced).
+  Check only the path line (setup step 2).
+- **A file `sudo install`ed into `/tmp` on the Pi is root's**: `/tmp` is sticky, so the plain
+  `ssh ... rm` fails ("Operation not permitted"). Remove it with `sudo` (setup step 4).
 
 - **Homebox v0.27.1 does not start without `HBOX_AUTH_API_KEY_PEPPER`** (32 bytes or more):
   `panic: auth.api_key_pepper must be set to at least 32 bytes`, and systemd gives up after 5

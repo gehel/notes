@@ -104,3 +104,27 @@ is, `uv`/`uvx` are in `~/.local/bin`.
 Claude's attempt to write `.mcp.json` itself was refused by the permission classifier (Claude
 registering its own MCP server). So Guillaume writes it (setup step 6). Setup steps 1-7 in
 `README.md`, "Claude access (MCP)". Not done yet.
+
+## Claude access: setup steps 2, 4, 5, 6 run (2026-12-17 ~16:35-16:41)
+
+- **Step 4, root certificate** copied to `home/homebox/caddy-root.crt` (committed; certificate
+  only, no `PRIVATE` block): `CN = Caddy Local Authority - 2026 ECC Root`, `notAfter=Oct 25
+  10:30:25 2036 GMT`, SHA-256
+  `0A:C4:FB:E3:2A:92:D4:8B:48:30:63:62:79:EA:3D:73:BF:E8:C4:7C:1D:C7:3B:82:BF:11:43:25:13:2A:BC:A9`.
+  The cleanup `ssh ... rm /tmp/caddy-root.crt` failed ("Operation not permitted": the file is
+  root's, `/tmp` is sticky); the copy is still on the Pi. README fixed to `sudo rm`.
+- **Step 5, binary:** `uv tool install homebox-mcp==1.5.1` installed 34 packages (`httpx`
+  0.29.0, `mcp` 2.3.0, ...); `~/.local/bin/homebox-mcp` -> `~/.local/share/uv/tools/...`.
+  Checked from the sandbox: `homebox_mcp.py` imports `httpx` (`httpx2` is only used by the MCP
+  SDK's client side), and httpx 0.29.0's `_config.py` builds its TLS context from
+  `SSL_CERT_FILE` when set. So the local CA is trusted that way.
+- **Step 6, `.mcp.json`:** written by Guillaume at the repo root, the content of the README
+  (read by Claude). Not committed yet: Guillaume's call.
+- **Step 2, token: two problems.**
+  - `secret-tool search` printed `[no path]`: the same failure as the Mealie token (stored
+    outside the GNOME `login` collection, so nono will not find it). The terminal of the
+    paste is probably the IDE's.
+  - The pasted `search` output showed the token in clear, so it is now in the Claude session
+    transcript. **It must be replaced:** delete that API key in Homebox, create a new one, and
+    store the new one from a normal terminal. The leaked value is not written in this repo.
+- Steps 1 (user `claude`), 3 (nono profile), 7 (restart): not reported yet.
