@@ -44,3 +44,10 @@ HTTP on a new port. Still no router change.
 **Plan** rewritten in `README.md` (steps 1-7). Step 1 removes the packager.io repository and the
 nginx mask. Without public DNS, the Let's Encrypt part of the first plan is gone. So is the
 explicit `http://` redirect site: port 80 on `.20.70` is not open from `users`.
+
+## Step 1 done (2026-12-17)
+
+Guillaume reported step 1 of `README.md` done: the packager.io repository and key removed,
+the nginx mask removed, the build packages installed. **Output not pasted**, so the result is
+as reported. Not seen: the `apt-get install` result and the last check (nginx not installed).
+Step 3's `invoke install` uses these packages, so a missing one shows up there.
