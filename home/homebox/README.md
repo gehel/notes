@@ -295,8 +295,20 @@ needs Homebox >= 0.26). There is no official one.
 $HOMEBOX_TOKEN" https://homebox.home.ledcom.fr:8443/api/v1/users/self`, then a read tool of the
 MCP (list locations).
 
+### On the laptop legolas
+
+No nono and no `uv` there, and the checkout is `~/notes`. `.mcp.json` is the same; what differs
+is handled by `~/.local/bin/homebox-mcp`, which on this machine is a launcher script: token
+from the keyring, `SSL_CERT_FILE` to this checkout, then the real binary in the venv
+`~/.local/share/homebox-mcp`.
+
+- **Token:** an API key of the user `claude`, stored from a normal terminal, not the IDE's:
+  `secret-tool store --label="homebox claude" service homebox username claude`.
+- **Status:** works, verified 2026-12-17 (`list_locations` from Claude Code on legolas).
+
 **Upgrade the MCP:** read the new release first, then
-`uv tool install --force homebox-mcp==<version>` and update the pin here.
+`uv tool install --force homebox-mcp==<version>` and update the pin here. On legolas:
+`~/.local/share/homebox-mcp/bin/pip install homebox-mcp==<version>`.
 
 ## Inventory conventions
 

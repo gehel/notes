@@ -158,3 +158,21 @@ moved under its row and renamed `Column <c>` (`set_location`, parent by full pat
 items followed without being touched. Verified with `location_contents` (recursive) on
 `Workshop/Parts cupboard`: all 24 items at `Drawer <n> → Row <r> → Column <c>`, matching the
 old bin codes. README conventions updated.
+
+## MCP on the laptop legolas: installed, token missing (2026-12-17)
+
+The MCP failed to start on `legolas` (`ENOENT` on `~/.local/bin/homebox-mcp`): nothing from the
+desktop's setup is there, no `uv`, no nono, and the checkout is `~/notes`, not
+`~/wikimedia/notes-home` as in `.mcp.json`. Done by Claude:
+- `homebox-mcp==1.5.1` installed with `pip` in a venv, `~/.local/share/homebox-mcp`
+  (`httpx` 0.29.0, `mcp` 2.3.0, as on the desktop).
+- `~/.local/bin/homebox-mcp` is a launcher script: it reads the token from the keyring
+  (`service homebox username claude`), points `SSL_CERT_FILE` to this checkout when the path in
+  `.mcp.json` does not exist, then starts the venv's binary. `.mcp.json` unchanged.
+- Tested with a dummy token, started from the `.mcp.json` values: 39 tools listed,
+  `GET /api/v1/status` -> 200 over TLS, `inventory_stats` -> 401 as expected.
+- **Open:** the keyring entry does not exist yet (Guillaume), so no authenticated call was made.
+
+**Verified (2026-12-17):** token stored in the legolas keyring by Guillaume, `/mcp` reconnected
+`homebox`, and `list_locations` returned the full tree (9 top-level locations, `Workshop / Parts
+cupboard / Drawer 1-3` with their rows and columns). The open item above is closed.
