@@ -128,3 +128,8 @@ registering its own MCP server). So Guillaume writes it (setup step 6). Setup st
     transcript. **It must be replaced:** delete that API key in Homebox, create a new one, and
     store the new one from a normal terminal. The leaked value is not written in this repo.
 - Steps 1 (user `claude`), 3 (nono profile), 7 (restart): not reported yet.
+
+**Step 1 done** (Guillaume): Homebox user `claude` created; the API key belongs to it.
+**Step 2, second try:** `secret-tool search ... username homebox_token` still `[no path]`.
+In a regular (desktop) terminal, `mealie_token` shows `[/19]`, so that terminal sees the real
+keyring: the `homebox_token` store has to be redone there.
