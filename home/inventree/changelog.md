@@ -130,3 +130,20 @@ the Pi (`ssh -t`), then `scp` it.
 Caddy's root certificate is not installed on any device for now. Until it is, browsers warn on
 `https://inventree.home.ledcom.fr:8443` (click through), and `curl` needs `-k`. Step 7 runs that
 way.
+
+## Step 7: InvenTree works on the LAN (2026-12-17)
+
+Guillaume, from the desktop (pasted output):
+- `curl -skI https://inventree.home.ledcom.fr:8443/` -> `HTTP/2 302`,
+  `location: /accounts/login/?next=/` (relative, so it stays on the host and port of the
+  request), no `strict-transport-security`.
+- `curl -sI https://signaire.ledcom.fr:8443/` -> `HTTP/2 200`: signaire is unaffected by the
+  second site.
+- Browser: "browser works" (Guillaume).
+
+**Still open:**
+- Not reported: the `/media/` check (image upload, opening it, `403` after logout). It is the
+  only test of the Caddy `forward_auth` block.
+- Not done: the test from outside the LAN (Caddy's `remote_ip` check). Until then the site's
+  closure to the internet rests on no public DNS name plus an untested Caddy rule.
+- Step 6 (root certificate on the devices), deferred.
