@@ -302,11 +302,14 @@ MCP (list locations).
 
 Decided 2026-12-17 (first inventory: the workshop parts cupboard).
 
-- **Parts drawers: one location per Gridfinity bin.** Path
-  `Workshop / Parts cupboard / Drawer <n> / D<n> R<row>C<col>`, e.g. `D2 R3C5` = drawer 2,
-  row 3, column 5. The drawer number is repeated in the bin name so that every bin name is
-  unique: the MCP resolves locations by name. Bins are created only when something goes in
-  them (`import_csv` creates missing path levels by itself).
+- **Parts drawers: row and column are their own levels** (Guillaume, 2026-12-17). Path
+  `Workshop / Parts cupboard / Drawer <n> / Row <r> / Column <c>`; a Gridfinity bin is a
+  `Column` location. Rows and columns are created only when something goes in them
+  (`import_csv` creates missing path levels by itself).
+- **`Row 1`, `Column 3`, ... repeat across drawers, so always give the full path** to the
+  MCP (`Workshop/Parts cupboard/Drawer 2/Row 1/Column 3`). The MCP refuses a name that
+  matches more than one location, so a short name fails loudly instead of picking a wrong
+  bin.
 - **Drawers so far:** 1 = metric screws (one row per thread size), 2 = ICs, 3 = electrolytic
   capacitors. The first positions were made up by Claude (2026-12-17) and must be corrected to
   the real ones.

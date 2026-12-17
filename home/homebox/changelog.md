@@ -149,3 +149,12 @@ Through the MCP (user `claude`), at Guillaume's request, with **made-up position
 - Verified: `list_locations` shows the tree; `get_item` on TL072 (`000-024`), 2.2µF
   (`000-028`) and M3x10 (`000-016`) shows the right path, quantity, tags and fields.
 - Conventions written in `README.md` ("Inventory conventions").
+
+## Rows and columns as separate levels (2026-12-17)
+
+Guillaume: rows and columns as their own levels. Created 6 `Row <r>` locations (Drawer 1:
+rows 1-3, Drawer 2: row 1, Drawer 3: rows 1-2). Each existing bin location (`D<n> R<r>C<c>`) was
+moved under its row and renamed `Column <c>` (`set_location`, parent by full path), so the
+items followed without being touched. Verified with `location_contents` (recursive) on
+`Workshop/Parts cupboard`: all 24 items at `Drawer <n> → Row <r> → Column <c>`, matching the
+old bin codes. README conventions updated.
