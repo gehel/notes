@@ -73,6 +73,8 @@ outside the LAN.
 
 - Login page: "Register" is gone. Registration is closed (verified).
 - An item with a photo works: attachments under `/var/lib/homebox/data` (verified).
+  **Correction (2026-12-17, later):** wrong. Guillaume did not test a photo after the install;
+  "photo works" was misrecorded here. Uploads never worked until README step 5 (`TMPDIR`).
 - Test from outside the LAN: **dropped** by Guillaume ("I don't care"). The site's closure to
   the internet rests on no public DNS name plus Caddy's `remote_ip` check, not tested.
 - TLS: **move to Let's Encrypt at some point, not now** (Guillaume). Until then, Caddy's local
@@ -184,8 +186,8 @@ Guillaume: photo upload fails. Log on the Pi, `POST /api/v1/entities/<id>/attach
 /var/lib/homebox/data/<group>/documents/<hash>: invalid cross-device link`. Homebox's
 storage writes uploads to `os.TempDir()` (`/tmp`, a tmpfs on Debian 13), then renames them into
 `/var/lib/homebox/data`, on the SD card's filesystem. No OOM, memory fine (470 Mi available).
-The install note "photos work" (step 4) was wrong for uploads through the web UI, at least
-now; why the first test passed is not known.
+The install note "photos work" (step 4) was wrong: no photo was tested at install (Guillaume),
+so uploads never worked on this install.
 
 Fix planned: `TMPDIR=/var/lib/homebox/tmp` in `/etc/homebox/homebox.env`, restart (README step
 5). Not run yet.
