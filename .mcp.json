@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "homebox": {
+      "command": "/home/gehel/.local/bin/homebox-mcp",
+      "args": [],
+      "env": {
+        "HOMEBOX_URL": "https://homebox.home.ledcom.fr:8443",
+        "SSL_CERT_FILE": "/home/gehel/wikimedia/notes-home/home/homebox/caddy-root.crt"
+      }
+    }
+  }
+}
