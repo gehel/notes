@@ -91,3 +91,16 @@ outside the LAN; the removal of the `inventree.home.ledcom.fr` Pi-hole record (n
   the internet rests on no public DNS name plus Caddy's `remote_ip` check, not tested.
 - TLS: **move to Let's Encrypt at some point, not now** (Guillaume). Until then, Caddy's local
   CA and browser warnings; installing the local root on the devices is no longer planned.
+
+## Claude access: MCP chosen, setup planned (2026-12-17)
+
+No official Homebox MCP. Guillaume chose the community server `dgahagan/homebox-mcp`, pinned to
+1.5.1 (README, `pyproject.toml` and `homebox_mcp.py` read from the sandbox: `httpx.Client` with
+default `trust_env`, so `SSL_CERT_FILE` applies; token in the `Authorization` header).
+Checked in the Homebox v0.27.1 source: an invitation (group token) registers a user even with
+registration closed. From the sandbox: `~/.config` is not readable, `~/.local/share/uv/tools`
+is, `uv`/`uvx` are in `~/.local/bin`.
+
+Claude's attempt to write `.mcp.json` itself was refused by the permission classifier (Claude
+registering its own MCP server). So Guillaume writes it (setup step 6). Setup steps 1-7 in
+`README.md`, "Claude access (MCP)". Not done yet.

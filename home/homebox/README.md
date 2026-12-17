@@ -14,6 +14,8 @@ their reasons, and the install procedure. Every change gets logged in
 WireGuard). Install done and verified (steps 0-4): account created, registration closed,
 photos work.
 
+**Next: Claude access through the MCP** (section below), setup steps 1-7 by Guillaume.
+
 **Later (Guillaume):** move TLS to Let's Encrypt. Without a public name, that means DNS-01
 (a Gandi token on the Pi, rejected for signaire because it can change the whole `ledcom.fr`
 zone) or a public name like `homebox.ledcom.fr` with HTTP-01 over WAN 80. To decide then. Until
@@ -252,6 +254,79 @@ The test from outside the LAN (Caddy's `remote_ip` check) is the same as for Inv
 laptop on the phone's hotspot, WireGuard off,
 `curl -skI --resolve homebox.home.ledcom.fr:8443:<WAN address> https://homebox.home.ledcom.fr:8443/`
 must fail.
+
+## Claude access (MCP)
+
+Decided 2026-12-17 (Guillaume): Claude reaches Homebox through the community MCP server
+[dgahagan/homebox-mcp](https://github.com/dgahagan/homebox-mcp), **pinned to 1.5.1** (read
+2026-12-17: one module, `httpx` client, ~39 tools, deletes gated by the exact target name;
+needs Homebox >= 0.26). There is no official one.
+
+**Pieces.**
+- **Config:** `.mcp.json` at the repo root (project scope), written by Guillaume: Claude may
+  not register its own MCP servers. No secret in it: the MCP process inherits `HOMEBOX_TOKEN`
+  from the sandbox environment.
+- **Token:** a Homebox API key (`hb_...`) of a user `claude`, in the keyring as
+  `service nono username homebox_token`, exposed as `HOMEBOX_TOKEN` (the Mealie pattern).
+- **TLS:** `httpx` honours `SSL_CERT_FILE`, set to `home/homebox/caddy-root.crt`, Caddy's local
+  root certificate. So this MCP trusts it, without adding it to the desktop's trust store. A
+  CA certificate is public; its key (`root.key`) never leaves the Pi. The file is in the repo
+  because the sandbox cannot read `~/.config`. Drop it when Homebox moves to Let's Encrypt.
+- **Binary:** installed with `uv tool install` outside the sandbox
+  (`~/.local/bin/homebox-mcp`), because the sandbox cannot reach PyPI.
+
+### Setup (Guillaume)
+
+1. **User `claude`.** In Homebox, logged in as Guillaume: create an invitation for the group
+   and open it in a private window to register `claude`. Registration is closed, but an
+   invitation still works (`v1_ctrl_user.go`: the check is skipped when a group token is
+   given). Its edits then show as `claude`'s.
+2. **API key.** Logged in as `claude`: Profile → API Keys → create. **In a normal terminal,
+   not the IDE's** (Mealie lesson):
+   ```
+   secret-tool store --label="nono homebox_token" service nono username homebox_token
+   secret-tool search --all service nono
+   ```
+   The `homebox_token` entry must show a path like `[/20]`, not `[no path]`.
+3. **nono profile:** expose the keyring entry `homebox_token` as `HOMEBOX_TOKEN`, as for
+   `mealie_token`. Allow `homebox.home.ledcom.fr` port 8443, with GET *and*
+   POST/PUT/PATCH/DELETE (the write tools).
+4. **Root certificate**, from the desktop, into the repo:
+   ```
+   ssh -t 192.168.20.70 sudo install -m 644 /var/lib/caddy/.local/share/caddy/pki/authorities/local/root.crt /tmp/caddy-root.crt
+   scp 192.168.20.70:/tmp/caddy-root.crt ~/wikimedia/notes-home/home/homebox/caddy-root.crt
+   ssh 192.168.20.70 rm /tmp/caddy-root.crt
+   openssl x509 -in ~/wikimedia/notes-home/home/homebox/caddy-root.crt -noout -subject -enddate -fingerprint -sha256
+   ```
+5. **Binary**, outside the sandbox:
+   ```
+   uv tool install homebox-mcp==1.5.1
+   ls -l ~/.local/bin/homebox-mcp
+   ```
+6. **MCP config:** create `~/wikimedia/notes-home/.mcp.json`:
+   ```json
+   {
+     "mcpServers": {
+       "homebox": {
+         "command": "/home/gehel/.local/bin/homebox-mcp",
+         "args": [],
+         "env": {
+           "HOMEBOX_URL": "https://homebox.home.ledcom.fr:8443",
+           "SSL_CERT_FILE": "/home/gehel/wikimedia/notes-home/home/homebox/caddy-root.crt"
+         }
+       }
+     }
+   }
+   ```
+7. **Restart Claude Code** (new nono profile and env), approve the project MCP server
+   `homebox` when asked, then `/mcp` must show it connected.
+
+**Check (Claude):** `curl --cacert home/homebox/caddy-root.crt -s -H "Authorization:
+$HOMEBOX_TOKEN" https://homebox.home.ledcom.fr:8443/api/v1/users/self`, then a read tool of the
+MCP (list locations).
+
+**Upgrade the MCP:** read the new release first, then
+`uv tool install --force homebox-mcp==<version>` and update the pin here.
 
 ## Operations
 
