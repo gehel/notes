@@ -133,3 +133,18 @@ registering its own MCP server). So Guillaume writes it (setup step 6). Setup st
 **Step 2, second try:** `secret-tool search ... username homebox_token` still `[no path]`.
 In a regular (desktop) terminal, `mealie_token` shows `[/19]`, so that terminal sees the real
 keyring: the `homebox_token` store has to be redone there.
+
+## Claude access verified (2026-12-17)
+
+- **Step 2 done:** `homebox_token` stored again from a regular desktop terminal:
+  `secret-tool search ... username homebox_token` -> `[/20]` (in the real keyring).
+- **Steps 3 and 7** (Guillaume): nono profile updated, Claude Code restarted.
+- From the sandbox: `HOMEBOX_TOKEN` is set (46 characters).
+  `curl --cacert home/homebox/caddy-root.crt -H "Authorization: $HOMEBOX_TOKEN"
+  https://homebox.home.ledcom.fr:8443/api/v1/users/self` -> `HTTP 200`, user `Claude`
+  (`guillaume.lederrey+claude@...`), `isSuperuser` false. So the token, the nono allowlist and
+  the local CA all work.
+- MCP `homebox` connected, its 39 tools loaded. `inventory_stats`: 2 users, 0 items,
+  9 locations, 6 tags. `list_locations`: Attic, Basement, Bathroom, Bedroom, Garage, Kitchen,
+  Living Room, Office, Workshop (Homebox's defaults). So the MCP reads through `SSL_CERT_FILE`.
+- Not yet tested: a write through the MCP.

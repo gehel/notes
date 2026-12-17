@@ -14,7 +14,8 @@ their reasons, and the install procedure. Every change gets logged in
 WireGuard). Install done and verified (steps 0-4): account created, registration closed,
 photos work.
 
-**Next: Claude access through the MCP** (section below), setup steps 1-7 by Guillaume.
+**Claude access through the MCP works** (verified 2026-12-17, section below): user `claude`,
+read tools checked, writes not tested yet.
 
 **Later (Guillaume):** move TLS to Let's Encrypt. Without a public name, that means DNS-01
 (a Gandi token on the Pi, rejected for signaire because it can change the whole `ledcom.fr`
