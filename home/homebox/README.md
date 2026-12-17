@@ -3,15 +3,14 @@
 Self-hosting [Homebox](https://homebox.software) (home inventory: items, locations, labels,
 warranties) on the **signaire Raspberry Pi** (`192.168.20.70`, VLAN `services`; see
 `home/network/vlan.md` and the signaire entries of `home/network/changelog.md`). Started
-2026-12-17. It replaces InvenTree, which was installed the same day and judged too complex for
-the use case (see `home/inventree/`). Read this first: it holds the status, the decisions and
+2026-12-17. Read this first: it holds the status, the decisions and
 their reasons, and the install procedure. Every change gets logged in
 [changelog.md](changelog.md) as it happens.
 
 ## Status
 
 **2026-12-17: Homebox v0.27.1 runs at `https://homebox.home.ledcom.fr:8443`** (LAN and
-WireGuard). Install done and verified (steps 0-4): account created, registration closed,
+WireGuard). Install done and verified (steps 1-4): account created, registration closed,
 photos work.
 
 **Claude access through the MCP works** (verified 2026-12-17, section below): user `claude`,
@@ -26,13 +25,11 @@ then, browsers warn (Caddy's local CA).
 
 ## Decisions (Guillaume, 2026-12-17)
 
-Same frame as InvenTree (`home/inventree/README.md`):
 - **Same Pi as signaire.** Raspberry Pi 3 Model B Plus, Debian 13, `arm64`, 904 MiB RAM.
 - **LAN and WireGuard only, no public DNS.** URL `https://homebox.home.ledcom.fr:8443`, name in
   Pi-hole only.
-- **TLS from Caddy's local CA** (`tls internal`), the CA already created for InvenTree. Its
-  root certificate is the same, so step 6 of the InvenTree README (still deferred) applies
-  unchanged.
+- **TLS from Caddy's local CA** (`tls internal`). Browsers warn, since no device trusts the
+  CA. Moving to Let's Encrypt is planned for later (Status).
 - **SQLite** (Homebox's default). **No backup for now.**
 
 ## Design
@@ -41,7 +38,7 @@ Same frame as InvenTree (`home/inventree/README.md`):
 is archived). Version **v0.27.1** (2026-10-23). The release ships a `homebox_Linux_arm64.tar.gz`:
 one Go binary, with the web UI built in. No Python, no worker process, no build.
 
-**The router needs no change**, for the same reasons as InvenTree: `users2services` already
+**The router needs no change**: `users2services` already
 accepts TCP 8443 to `.20.70`, and the Pi's outbound HTTPS is open (for the download).
 
 **Layout.**
@@ -75,7 +72,7 @@ System user and group `homebox`, home `/var/lib/homebox`. One systemd unit, `hom
 before (`remote_ip private_ranges`, because WAN 8443 reaches the Pi for signaire), then a plain
 `reverse_proxy`. Caddy passes WebSocket upgrades and sets `X-Forwarded-*` by itself, which is
 all Homebox's nginx example does. Homebox serves its attachments itself, behind its own login,
-so nothing like InvenTree's `/media/` block is needed.
+so Caddy needs nothing more.
 
 Sources, read 2026-12-17 at tag v0.27.1: `backend/internal/sys/config/conf.go`,
 `conf_database.go`, `backend/app/api/setup.go`, `docs/.../quick-start/configure/storage.mdx`,
@@ -85,39 +82,7 @@ https://github.com/sysadminsmedia/homebox/releases/tag/v0.27.1.
 ## Procedure
 
 Guillaume runs every step on the Pi and pastes the output back. Each result goes in
-`changelog.md` (step 0 also in `home/inventree/changelog.md`).
-
-### Step 0: remove InvenTree — done 2026-12-17, do not run again
-
-```
-sudo systemctl disable --now inventree-web inventree-worker
-sudo rm /etc/systemd/system/inventree-web.service /etc/systemd/system/inventree-worker.service
-sudo systemctl daemon-reload
-sudo gpasswd -d caddy inventree
-sudo deluser --remove-home inventree
-getent group inventree && sudo delgroup inventree
-sudo cp /etc/caddy/Caddyfile /etc/caddy/Caddyfile.with-inventree
-sudo cp /etc/caddy/Caddyfile.before-inventree /etc/caddy/Caddyfile
-sudo caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
-sudo systemctl restart caddy
-sudo ss -tlnp | grep -E ':(80|8000|8080|8443)\b'
-ls /opt; id inventree; free -h
-```
-`deluser --remove-home` deletes `/opt/inventree`, with the database and the uploads. The
-Caddyfile goes back to the copy taken before InvenTree's site was appended (signaire only).
-`Caddyfile.with-inventree` keeps the last version, just in case. `restart`, not `reload`:
-`caddy` left the `inventree` group. Caddy's local CA (`/var/lib/caddy/.../pki`) stays: Homebox
-uses it.
-
-Expected: nothing on 8000; `caddy` on 80 and 8443, `java` on `127.0.0.1:8080`; no `inventree`
-in `/opt`; `id: 'inventree': no such user`; more memory available than the 156 Mi of InvenTree
-step 4.
-
-Also, by Guillaume: Pi-hole, remove `inventree.home.ledcom.fr` and add
-`homebox.home.ledcom.fr` → `192.168.20.70`.
-
-Optional: the build packages of InvenTree step 1 (`python3-dev`, `gcc`, `g++`, `libjpeg-dev`,
-...) are now unused. They cost only disk (50 GB free), so they can stay.
+`changelog.md`.
 
 ### Step 1: binary — done 2026-12-17 (rerun only to upgrade, see Operations)
 
@@ -232,14 +197,14 @@ sleep 5
 sudo journalctl -u caddy --since "-2 min" --no-pager | grep -iE 'homebox|error'
 ```
 Expected: `certificate obtained successfully` for `homebox.home.ledcom.fr`. The "failed to
-install root certificate" error is expected (see the InvenTree README, step 5).
+install root certificate" error is expected: Caddy runs without root rights, so it cannot add
+its CA to the Pi's own trust store. Only clients would need it.
 
 ### Step 4: account, then close registration
 
 1. From the desktop: `curl -skI https://homebox.home.ledcom.fr:8443/ | head -1` -> `200`.
    `curl -sI https://signaire.ledcom.fr:8443/ | head -1` -> still `200`.
-2. In a browser on `https://homebox.home.ledcom.fr:8443` (accept the warning while step 6 of
-   InvenTree is deferred): register Guillaume's account. Other household members: invite them
+2. In a browser on `https://homebox.home.ledcom.fr:8443` (accept the certificate warning): register Guillaume's account. Other household members: invite them
    from Homebox (group invitation), or register them now, before 3. below closes registration.
 3. Close registration on the Pi:
    ```
@@ -251,8 +216,8 @@ install root certificate" error is expected (see the InvenTree README, step 5).
 4. Add an item with a photo, and open the photo: checks the attachments under
    `/var/lib/homebox/data`.
 
-The test from outside the LAN (Caddy's `remote_ip` check) is the same as for InvenTree: from a
-laptop on the phone's hotspot, WireGuard off,
+The test from outside the LAN (Caddy's `remote_ip` check), if ever wanted: from a laptop on the
+phone's hotspot, WireGuard off,
 `curl -skI --resolve homebox.home.ledcom.fr:8443:<WAN address> https://homebox.home.ledcom.fr:8443/`
 must fail.
 

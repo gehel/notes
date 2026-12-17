@@ -2,30 +2,17 @@
 
 Newest entries at the bottom. Every change gets logged here as it happens.
 
-## Planned on the signaire Pi, replacing InvenTree (2026-12-17)
+## Planned on the signaire Pi (2026-12-17)
 
-**Request** (Guillaume): remove InvenTree ("too complex for my use case") and try Homebox
-instead.
+**Request** (Guillaume): a home inventory on the signaire Pi, LAN only: Homebox.
 
 **Checked from the sandbox:** `sysadminsmedia/homebox` latest release v0.27.1
 (2026-10-23) ships `homebox_Linux_arm64.tar.gz` (36 MB) and `checksums.txt`. Settings read
 from the v0.27.1 sources (`conf.go`, `conf_database.go`, `setup.go`) and docs (storage, proxy).
 
-**Plan** in `README.md`: step 0 removes InvenTree (services, user and `/opt/inventree`, Caddy
-site, `caddy` out of the group); then the binary, a `homebox` system user, one systemd unit on
-`127.0.0.1:7745`, a Caddy site `homebox.home.ledcom.fr` on 8443 with the same local CA and
-LAN-only check, and registration closed after the first account. No router change. Not tested
-yet.
-
-## Step 0: InvenTree removed (2026-12-17 ~15:21)
-
-Guillaume, on the Pi (pasted output): both InvenTree units disabled ("Removed
-.../multi-user.target.wants/inventree-{worker,web}.service"); "Removing user caddy from group
-inventree"; the Caddyfile restored from `Caddyfile.before-inventree`, `Valid configuration`,
-Caddy restarted. After: nothing on 8000, `caddy` on `*:80` and `*:8443`, `java` on
-`127.0.0.1:8080`; `id: 'inventree': no such user`. `free -h`: 360 Mi used, **544 Mi
-available** (156 Mi with InvenTree), swap 436 Mi used. The `ls /opt` output was not pasted.
-Pi-hole records: not reported yet.
+**Plan** in `README.md`: the binary, a `homebox` system user, one systemd unit on
+`127.0.0.1:7745`, a Caddy site `homebox.home.ledcom.fr` on 8443 with Caddy's local CA and a
+LAN-only check, and registration closed after the first account. No router change.
 
 ## Step 1: binary installed (2026-12-17)
 
@@ -80,13 +67,12 @@ OCSP stapling warnings are the expected ones.
 
 **Still open:** the login page without "Register" (the functional check of the closed
 registration); an item with a photo (attachments under `/var/lib/homebox/data`); the test from
-outside the LAN; the removal of the `inventree.home.ledcom.fr` Pi-hole record (not reported).
+outside the LAN.
 
 ## Step 4 verified, open items settled (Guillaume, 2026-12-17)
 
 - Login page: "Register" is gone. Registration is closed (verified).
 - An item with a photo works: attachments under `/var/lib/homebox/data` (verified).
-- Pi-hole: `inventree.home.ledcom.fr` removed (reported).
 - Test from outside the LAN: **dropped** by Guillaume ("I don't care"). The site's closure to
   the internet rests on no public DNS name plus Caddy's `remote_ip` check, not tested.
 - TLS: **move to Let's Encrypt at some point, not now** (Guillaume). Until then, Caddy's local

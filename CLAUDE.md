@@ -42,8 +42,6 @@ document in the area:
   The kubeconfig stays in `~/.kube/`, never in the repo.
 - `home/homebox/` — Homebox (home inventory) on the signaire Raspberry Pi, LAN only, behind the
   Pi's existing Caddy on port 8443 with Caddy's local CA. Single Go binary, systemd unit.
-- `home/inventree/` — InvenTree on the same Pi, retired 2026-12-17 in favour of Homebox. Kept as
-  a record (and for the local-CA trust steps Homebox reuses).
 - `home/alphagrip/` — an AlphaGrip AG-5 handheld keyboard remapped with kanata for coding
   (Swiss French output, green/red shift layers) and the Klavaro files used to learn it. The
   config is installed to `/etc/kanata/`; edit it here, then copy and restart the service.

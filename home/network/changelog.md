@@ -5667,21 +5667,14 @@ from x1 itself. Not closed: Guillaume to confirm that x1's VPN has worked away f
 
 `peer1` in the same print: `last-handshake=5s` from `178.197.196.29`, `rx=7.4GiB tx=106.9GiB`.
 
-## InvenTree on the signaire Pi, LAN only (2026-12-17)
+## signaire Pi: Homebox, LAN only (2026-12-17)
 
-InvenTree now runs on the signaire Pi (`.20.70`), behind its Caddy on 8443 as a second site,
-`https://inventree.home.ledcom.fr:8443`. Details and the install log: `home/inventree/`.
+Homebox runs on the signaire Pi (`.20.70`), behind its Caddy on 8443 as a second site:
+`https://homebox.home.ledcom.fr:8443`, Homebox itself on `127.0.0.1:7745`. Details:
+`home/homebox/`.
 - **No router change.** It reuses `users2services: signaire HTTPS (8443)`, so it is open to
   every `users` host and the WireGuard peers.
-- **DNS:** Pi-hole local record `inventree.home.ledcom.fr` -> `192.168.20.70` (Guillaume). No
-  Gandi record, so no Let's Encrypt; the certificate comes from Caddy's local CA.
+- **DNS:** Pi-hole local record `homebox.home.ledcom.fr` -> `192.168.20.70` (resolves from the
+  desktop). No Gandi record, so no Let's Encrypt; the certificate comes from Caddy's local CA.
 - **WAN 8443 still reaches the Pi** (signaire's dst-nat). Caddy closes non-private sources for
-  this site (`remote_ip private_ranges`). Not yet tested from outside.
-
-## signaire Pi: InvenTree replaced by Homebox (2026-12-17)
-
-InvenTree removed from the Pi; Homebox runs instead, same pattern: Caddy site
-`https://homebox.home.ledcom.fr:8443`, local CA, non-private sources closed, Homebox itself on
-`127.0.0.1:7745`. Details: `home/homebox/`. **No router change.** DNS: Pi-hole record
-`homebox.home.ledcom.fr` -> `192.168.20.70` (resolves from the desktop); `inventree.home.ledcom.fr`
-removed (Guillaume).
+  this site (`remote_ip private_ranges`). Not tested from outside (Guillaume's choice).
