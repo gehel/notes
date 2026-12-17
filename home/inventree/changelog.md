@@ -99,3 +99,28 @@ Guillaume, on the Pi (pasted output):
 idle ones (left over from step 3, or unused parts of the JVM and Python processes). The Pi is
 not thrashing. To check again under load (logins, uploads, Signaire in use): `si`/`so` that
 stay in the hundreds would mean the Pi is too small for both.
+
+## Step 5 done and verified (2026-12-17 ~11:30)
+
+Guillaume, on the Pi (pasted output):
+- `caddy` added to the group `inventree`; Caddyfile saved as `Caddyfile.before-inventree`;
+  the `inventree.home.ledcom.fr` site appended; `caddy validate` -> `Valid configuration`.
+- Restart at 11:30:25. `pki.ca.local`: "failed to install root certificate ... failed to
+  execute sudo": expected, Caddy runs without root rights (see the README).
+- Automatic TLS for `inventree.home.ledcom.fr` and `signaire.ledcom.fr`;
+  `certificate obtained successfully` for `inventree.home.ledcom.fr` at once (local CA). The
+  OCSP stapling warnings are the same harmless ones as for signaire.
+- `sudo -u caddy ls /opt/inventree/data` lists the directory: the group access works.
+- Local CA directory: `root.crt`, `root.key`, `intermediate.crt`, `intermediate.key`, all
+  `-rw------- caddy caddy`. The keys are readable by `caddy` only.
+
+**Seen, not changed:** the validate output shows `enabling automatic HTTP->HTTPS redirects`
+for `srv1`. So on port 80, `http://inventree.home.ledcom.fr` redirects to
+`https://inventree.home.ledcom.fr/` without `:8443`, where nothing listens on the Pi. Only
+`mgmt` hosts reach port 80 on `.20.70`, and the redirect leads to "connection refused", not to
+another service (unlike signaire's case, where 443 was HA). Accepted: use the full
+`https://...:8443` URL.
+
+**Step 6 changed** in the README: `ssh host sudo cat ... > file` fails, because `sudo` asks
+for a password with no terminal. Now: copy the root certificate to `/tmp` with mode `644` on
+the Pi (`ssh -t`), then `scp` it.

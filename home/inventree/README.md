@@ -11,7 +11,8 @@ status, the decisions and their reasons, and the install procedure. Every change
 **2026-12-17: planned, nothing installed.** DNS done (Pi-hole). The packaged install failed
 (no `arm64` package, see the changelog), so the plan is now a manual install. Step 1
 done (reported, output not pasted). Step 2 done and checked. Step 3 done (reported, checked through its files in step 4). Step 4 done and verified,
-memory fine at idle (swap 561 Mi used but `si`/`so` near 0). Next: step 5.
+memory fine at idle (swap 561 Mi used but `si`/`so` near 0). Step 5 done and verified.
+Next: step 6.
 
 ## Decisions (Guillaume, 2026-12-17)
 
@@ -265,9 +266,13 @@ harmless: Caddy runs without root rights, and only the clients need the root.
 
 Root certificate: `/var/lib/caddy/.local/share/caddy/pki/authorities/local/root.crt` on the Pi.
 It is valid 10 years. Caddy renews the intermediate and the site certificates by itself. Copy it
-to the desktop:
+to the desktop. Only `caddy` can read it on the Pi (mode `600`), and `sudo` needs a terminal for
+its password, hence the copy to `/tmp` first. The certificate is public; `root.key` never
+leaves the Pi.
 ```
-ssh 192.168.20.70 sudo cat /var/lib/caddy/.local/share/caddy/pki/authorities/local/root.crt > ~/caddy-signaire-root.crt
+ssh -t 192.168.20.70 sudo install -m 644 /var/lib/caddy/.local/share/caddy/pki/authorities/local/root.crt /tmp/caddy-root.crt
+scp 192.168.20.70:/tmp/caddy-root.crt ~/caddy-signaire-root.crt
+ssh 192.168.20.70 rm /tmp/caddy-root.crt
 openssl x509 -in ~/caddy-signaire-root.crt -noout -subject -enddate -fingerprint -sha256
 ```
 - **Desktop (Linux):** `sudo cp ~/caddy-signaire-root.crt /usr/local/share/ca-certificates/ &&
