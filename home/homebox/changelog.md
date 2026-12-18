@@ -451,3 +451,36 @@ From `questions/questions.md`, `Screws & nails` (codes as they were before the r
 Verified with `get_item` on each: name, notes, fields, tags and quantity as intended.
 The 4 answered questions and their pictures were removed from `questions/` (35 left), at
 Guillaume's request.
+
+## Rows renumbered: row 1 is now the front (2026-12-18)
+
+Guillaume: number the rows from front to back instead of back to front; letters unchanged.
+**Codes in the entries above this one are the old ones.** Conversion: a cell in old row `r` is
+now in row `12 - r`. A box bigger than 1x1 now takes the code of its **front-left** cell (Claude's
+choice, so that the code stays its lowest letter and number), so for a box `h` rows deep the code's
+row goes from `r` to `13 - r - h` (old `M screws` M2, `1x2` -> M9). Letters, `Box` and asset IDs
+are unchanged.
+- Homebox, all three drawers (export before/after kept in the scratchpad only):
+  - 283 items: name suffix ` · <pos>` and `Position` field. The other 21 are in row 6, or in a box
+    centred on it (`M screws` J5, `1x3`), and keep their code.
+  - 33 notes that cite positions, by hand rather than by pattern, because `M screws` notes mix
+    position codes and threads (`M3`, `M2.5x16`, `A2/A4` steel). Box ranges keep their meaning
+    (`Box M2-M3` -> `Box M9-M10`).
+  - Each item's photo title, `Bin <pos>`.
+  - The three drawer descriptions: new rule, and new codes for the empty boxes (`Screws & nails`
+    A1, `M screws` J8 and empty baseplate C10-K11, L11, M11, `Connectors` E10).
+  - The maps: relabelled and uploaded as `<drawer> drawer map, A1 to M11 (row 1 at the front)`,
+    primary. The old maps were then deleted. `M screws` and `Connectors` were redrawn from their
+    overview photo with the same grid. `Screws & nails` has no source photo left (deleted
+    2026-12-17), so its old labels were painted over in place.
+- Verified:
+  - New export: 317 rows, same asset IDs. Changed columns are exactly name (283), `Position`
+    (283), notes (33) and description (the 3 drawers), each equal to the plan.
+  - Coverage from the new codes and `Box`: 143/123/143 cells, no overlap, nothing outside the grid.
+  - Every item has a single photo, titled with its new code.
+  - Each new map was downloaded back byte-identical, and is the drawer's only, primary photo.
+- `questions/`: the 35 pictures were regenerated with the new codes and texts, under new names.
+  Each was compared with its old version and frames the same physical box. In the drawer-map
+  views, a box's code is now drawn on its front-left cell. The loose hook close-up was cut out of
+  the previous `M9.jpg`, since `ask-sheet.jpg` was gone.
+- README: the position convention is rewritten; the examples now use the new codes.

@@ -438,13 +438,16 @@ Decided 2026-12-17 (first inventory: the workshop parts cupboard).
 - **The drawer is the last location level** (Guillaume, 2026-12-17): items sit directly in
   `Workshop / Parts cupboard / <drawer>`. Rows and columns as locations were tried the same day
   and dropped: too many clicks to browse.
-- **The position is the end of the item name:** `Wood screw 4x16 countersunk · D4`. In the name
+- **The position is the end of the item name:** `Wood screw 4x16 countersunk · D8`. In the name
   because the name shows in both the card and the table views; the description shows only on cards,
   and custom fields in neither (v0.27.1). The same code is also in the `Position` field
   (Guillaume, 2026-12-17). Moving a part to another bin means changing both.
-- **Position code:** letter = column, from left to right; number = row, from back to front, seen
-  from the front. `Screws & nails`: A to M, 1 to 11 (Gridfinity units of 42 mm). A large bin has
-  the code of its back-left cell.
+- **Position code:** letter = column, from left to right; number = row, from front to back (row 1
+  along the drawer's front), seen from the front (Guillaume, 2026-12-18). A to M, 1 to 11
+  (Gridfinity units of 42 mm). A large bin has the code of its front-left cell, so that the code
+  stays its lowest letter and number (Claude's choice, same day). Until 2026-12-18 rows ran from
+  back to front: changelog entries before "Rows renumbered" use the old codes, and that entry
+  gives the conversion.
 - **`Box` field = size of the Gridfinity box**, in cells, columns x rows (`1x1` = 42x42 mm, `2x2`,
   `1x3`...), on every item, for reorganizing the boxes later (Guillaume, 2026-12-17). With the
   position, it also gives the box's span (`E1` + `2x2` = E1 to F2). An empty box has no item: list
@@ -465,7 +468,7 @@ Decided 2026-12-17 (first inventory: the workshop parts cupboard).
   label) on the left of the frame. Turn the photos 90° counter-clockwise so that the front is at
   the bottom, then grid them.
 - **One item per kind of part:** where a box's compartments hold different parts, each part is
-  its own item, with the same position and box (`M screws` M2, M5, B8, I11).
+  its own item, with the same position and box (`M screws` M9, M6, B4, I1).
 - **Quantity** = count in the bin, only when it was counted. `1` means **not counted**, unless
   the notes or name say otherwise.
 - **Sizes:** from the bin's sticker, or estimated from the photo: then `~` in the name
