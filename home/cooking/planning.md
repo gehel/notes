@@ -292,7 +292,7 @@ repas. Le bilan de chaque repas va dans l'`## Historique` de la recette.
 
 - midi : [risotto au citron](recipes/risotto-au-citron.md),
   [escalopes de poulet](recipes/escalopes-de-poulet.md),
-  [choux de Bruxelles rôtis](recipes/choux-de-bruxelles-rotis.md) (~800 g pour 4 : seul
+  [choux de Bruxelles rôtis](recipes/choux-de-bruxelles-rotis.md) (~1 kg pour 4 : seul
   légume du repas).
 - soir : [halloumi poêlé](recipes/halloumi-poele.md) (~450 g),
   [betteraves rouges poêlées](recipes/betteraves-poelees.md) (~4 crues),
