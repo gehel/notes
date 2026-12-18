@@ -31,8 +31,8 @@ item's photo in Homebox shows its bin). When one is answered, update the item, l
 - A loose hook lies on the drawer front, outside the bins: probably from M9.
 - Sizes marked `~` are estimates.
 
-**In progress (2026-12-18): TLS moves to Let's Encrypt.** Certificate obtained (step 6b);
-checks from the desktop (6c) and the MCP change (6d) still to do.
+**2026-12-18: TLS is Let's Encrypt** (step 6, verified from the desktop). The MCP change (6d)
+is in progress: `.mcp.json` done, restart and legolas still to do.
 
 **Not done, by choice:** the test from outside the LAN (Caddy's `remote_ip` check).
 
@@ -282,7 +282,7 @@ sudo ls -la /var/lib/homebox/tmp
 Expected: the `POST .../attachments` finishes with `status=200` (or `201`), no `ERR`, and
 `tmp/` is empty.
 
-### Step 6: Let's Encrypt certificate — 6a and 6b done 2026-12-18, 6c and 6d to do
+### Step 6: Let's Encrypt certificate — 6a-6c done 2026-12-18, 6d in progress
 
 No router change: WAN 80 already goes to the Pi's Caddy (signaire), and the Pi's outbound HTTPS
 is open.

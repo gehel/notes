@@ -311,3 +311,16 @@ any CA may issue.
 - No error.
 
 Not checked yet: what clients see on 8443 (step 6c), and the MCP (6d).
+
+## Step 6c verified, 6d started (2026-12-18)
+
+**6c** (Guillaume, from the desktop): `curl -sI https://homebox.home.ledcom.fr:8443/` without
+`-k` -> `HTTP/2 200`. Certificate issuer `C = US, O = Let's Encrypt, CN = YE1`, `notAfter=Mar 18
+12:37:51 2027 GMT`. `https://signaire.ledcom.fr:8443/` -> still `HTTP/2 200`.
+
+**6d** (Guillaume): `SSL_CERT_FILE` removed from `.mcp.json` (read back by Claude: only
+`HOMEBOX_URL` left in `env`). Checked by Claude from the sandbox: `GET /api/v1/users/self` with
+the token and no `--cacert` -> `200`, verify result `0`. The MCP of the running session still
+fails (`CERTIFICATE_VERIFY_FAILED`), as expected: it started with the old `.mcp.json`.
+**Open:** restart Claude Code and check the MCP; the legolas launcher; then remove
+`caddy-root.crt`.
