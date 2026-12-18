@@ -31,10 +31,8 @@ item's photo in Homebox shows its bin). When one is answered, update the item, l
 - A loose hook lies on the drawer front, outside the bins: probably from M9.
 - Sizes marked `~` are estimates.
 
-**Later (Guillaume):** move TLS to Let's Encrypt. Without a public name, that means DNS-01
-(a Gandi token on the Pi, rejected for signaire because it can change the whole `ledcom.fr`
-zone) or a public name like `homebox.ledcom.fr` with HTTP-01 over WAN 80. To decide then. Until
-then, browsers warn (Caddy's local CA).
+**In progress (2026-12-18): TLS moves to Let's Encrypt** (step 6, not run yet). Until it is
+done, browsers warn (Caddy's local CA).
 
 **Not done, by choice:** the test from outside the LAN (Caddy's `remote_ip` check).
 
@@ -44,7 +42,23 @@ then, browsers warn (Caddy's local CA).
 - **LAN and WireGuard only, no public DNS.** URL `https://homebox.home.ledcom.fr:8443`, name in
   Pi-hole only.
 - **TLS from Caddy's local CA** (`tls internal`). Browsers warn, since no device trusts the
-  CA. Moving to Let's Encrypt is planned for later (Status).
+  CA. Replaced by Let's Encrypt, see below.
+
+## Decisions (Guillaume, 2026-12-18): Let's Encrypt
+
+- **HTTP-01 over WAN 80**, as for signaire, with **the same name**,
+  `homebox.home.ledcom.fr`: URLs, `.mcp.json`'s URL and the nono allowlist stay the same.
+  DNS-01 stays rejected (a Gandi token on the Pi can change the whole `ledcom.fr` zone).
+- **Public record: a CNAME `homebox.home.ledcom.fr` -> `home.ledcom.fr`** (Claude's
+  proposal), so it follows the WAN address with nothing more to update by hand. Pi-hole's
+  local record (`192.168.20.70`) stays, so the LAN never uses the public answer.
+- **Still LAN and WireGuard only.** The name is now public (it is in Certificate Transparency
+  logs anyway); Caddy's `remote_ip` check still closes the site to the internet. The challenge
+  comes in on port 80, which that check does not cover, so it does not block it.
+- **Dependencies:** renewal (every ~60 days, by Caddy) needs signaire's WAN 80 dst-nat
+  (`signaire - ACME HTTP-01 (80)`) and a correct `home.ledcom.fr` (finding 25 of
+  `home/network/config-review.md`). Removing the WAN 80 forward breaks renewal, and the
+  certificate expires up to 30 days later.
 - **SQLite** (Homebox's default). **No backup for now.**
 
 ## Design
@@ -86,7 +100,8 @@ System user and group `homebox`, home `/var/lib/homebox`. One systemd unit, `hom
 - `HBOX_OPTIONS_ALLOW_REGISTRATION`: `true` (the default) until the account is created in
   step 4, then `false`. Without that, anyone who reaches the page can create an account.
 
-**Caddy.** One site, `homebox.home.ledcom.fr`, `tls internal`, the same LAN-only check as
+**Caddy.** One site, `homebox.home.ledcom.fr`, `tls internal` (Let's Encrypt after step 6, with
+TLS-ALPN off as for signaire: WAN 443 is HA's), the same LAN-only check as
 before (`remote_ip private_ranges`, because WAN 8443 reaches the Pi for signaire), then a plain
 `reverse_proxy`. Caddy passes WebSocket upgrades and sets `X-Forwarded-*` by itself, which is
 all Homebox's nginx example does. Homebox serves its attachments itself, behind its own login,
@@ -266,6 +281,66 @@ sudo ls -la /var/lib/homebox/tmp
 ```
 Expected: the `POST .../attachments` finishes with `status=200` (or `201`), no `ERR`, and
 `tmp/` is empty.
+
+### Step 6: Let's Encrypt certificate — planned 2026-12-18, not run
+
+No router change: WAN 80 already goes to the Pi's Caddy (signaire), and the Pi's outbound HTTPS
+is open.
+
+**6a. Public DNS (Guillaume, Gandi).** In the `ledcom.fr` zone: `homebox.home` `CNAME`
+`home.ledcom.fr.` (TTL 300 is enough). Check from the desktop, on a public resolver (Pi-hole
+gives the LAN answer):
+```
+dig +short homebox.home.ledcom.fr @1.1.1.1
+dig +short home.ledcom.fr @1.1.1.1
+dig +short signaire.ledcom.fr @1.1.1.1
+dig +short CAA ledcom.fr @1.1.1.1
+```
+Expected: the first prints `home.ledcom.fr.` and then the WAN address; the second and third
+print that same address. CAA: nothing, or a list that has `letsencrypt.org` (signaire's
+certificate shows it does). Wait for this before 6b: a failed challenge counts against the Let's
+Encrypt limits (5 failures per name per hour).
+
+**6b. Caddy (Guillaume, on the Pi).** Replace `tls internal` with the same `tls` block as
+signaire's site. The `grep -c` must print `1` before the `sed`.
+```
+sudo cp /etc/caddy/Caddyfile /etc/caddy/Caddyfile.before-letsencrypt
+sudo grep -c 'tls internal' /etc/caddy/Caddyfile
+sudo sed -i 's/^\ttls internal$/\ttls {\n\t\tissuer acme {\n\t\t\tdisable_tlsalpn_challenge\n\t\t}\n\t}/' /etc/caddy/Caddyfile
+sudo caddy fmt --overwrite /etc/caddy/Caddyfile
+sudo caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
+sudo grep -A12 '^homebox' /etc/caddy/Caddyfile
+sudo systemctl reload caddy
+sleep 30
+sudo journalctl -u caddy --since "-2 min" --no-pager | grep -iE 'homebox|error'
+```
+Expected: the config is valid; the `homebox.home.ledcom.fr` site has `tls { issuer acme {
+disable_tlsalpn_challenge } }`, then the `route` as before; the log has `certificate obtained
+successfully` for `homebox.home.ledcom.fr`, from `acme-v02.api.letsencrypt.org`.
+If it fails, paste the log, and go back with
+`sudo cp /etc/caddy/Caddyfile.before-letsencrypt /etc/caddy/Caddyfile && sudo systemctl reload caddy`.
+
+**6c. Checks (from the desktop).**
+```
+curl -sI https://homebox.home.ledcom.fr:8443/ | head -1
+echo | openssl s_client -connect homebox.home.ledcom.fr:8443 -servername homebox.home.ledcom.fr 2>/dev/null | openssl x509 -noout -issuer -enddate
+curl -sI https://signaire.ledcom.fr:8443/ | head -1
+```
+Expected: `200` without `-k`; issuer `C = US, O = Let's Encrypt, CN = ...`; signaire still
+`200`. If the issuer is still `Caddy Local Authority`, `sudo systemctl restart caddy` on the Pi
+and check again. Then a browser on the desktop and on a phone (wifi): no warning.
+
+**6d. MCP: stop pinning the local CA.** With `SSL_CERT_FILE` set to `caddy-root.crt`, `httpx`
+trusts only Caddy's local CA, so the MCP fails until this is done.
+- Desktop (Guillaume, Claude may not edit it): remove the `"SSL_CERT_FILE"` line from
+  `~/wikimedia/notes-home/.mcp.json` (and the comma after `HOMEBOX_URL`'s line).
+- legolas: remove the `SSL_CERT_FILE` lines from the launcher `~/.local/bin/homebox-mcp`.
+- Restart Claude Code on both, `/mcp` must show `homebox` connected. Claude then checks
+  `curl -s -H "Authorization: $HOMEBOX_TOKEN" https://homebox.home.ledcom.fr:8443/api/v1/users/self`
+  (no `--cacert`) and a read tool, and removes `caddy-root.crt` from the repo.
+
+**Optional, more useful now that the name is public:** the outside test of step 4 (WireGuard
+off, phone hotspot) must fail.
 
 ## Claude access (MCP)
 

@@ -275,3 +275,17 @@ size of each Gridfinity box.
 Guillaume asked for the position in the drawer as a field. `Position` (text, e.g. `F8`) set on the
 94 items of `Screws & nails`, taken from the end of each name; the name keeps the code. Verified
 with an export: the field equals the name's code on all 94 items, and no other column changed.
+
+## Let's Encrypt planned (2026-12-18)
+
+**Request** (Guillaume): Let's Encrypt on the signaire Pi's Caddy. `signaire.ledcom.fr` has had
+a Let's Encrypt certificate since 2026-12-08 (`home/network/changelog.md`), so the work is
+for the Homebox site, the only one still on Caddy's local CA.
+
+**Decided** (Guillaume): HTTP-01 over the existing WAN 80 forward, same name
+`homebox.home.ledcom.fr`. Claude proposed a public CNAME to `home.ledcom.fr` instead of an A
+record, so it follows the WAN address. Details and dependencies in `README.md` (Decisions
+2026-12-18), procedure in step 6. No router change.
+
+Not checked from the sandbox: public DNS (UDP 53 to a public resolver is blocked here), so the
+current public answer for `home.ledcom.fr` and the CAA records are left to step 6a.
