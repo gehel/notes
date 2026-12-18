@@ -436,3 +436,6 @@ picture per question.
 - Photo zips (Guillaume: keep them for now, do not commit): moved to `photos/` and renamed after
   their drawer, `m-screws.zip` (was `Photos-1-001.zip`) and `connectors.zip`. New
   `home/homebox/.gitignore` ignores `photos/`. `git check-ignore` confirms it.
+- The three old question sheets (`ask-sheet.jpg`, `ask-sheet-m-screws.jpg`,
+  `ask-sheet-connectors.jpg`, never committed) were deleted at Guillaume's request, since
+  `questions/` replaces them.
