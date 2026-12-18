@@ -545,3 +545,7 @@ is checked from legolas with ordinary queries to Pi-hole, then tested on a local
     reloaded since before the change.
   - legolas: `resolvectl flush-caches`, then `getent hosts` -> still `192.168.20.60`.
   - Other names unchanged: `home` `.20.60`, `signaire` `.20.70`, `vpn` public.
+- Guillaume, after that: the web UI refuses `misc.dnsmasq_lines`. "This config option can only
+  be set in pihole.toml, through an environment variable or using pihole-FTL --config, not via
+  the API". So the change was never saved, which matches the checks above. The README's web UI
+  path is removed; it now gives only the `pihole-FTL --config` commands on the Pi-hole host.

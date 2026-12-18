@@ -43,12 +43,14 @@ legolas this blocks the MCP, even after the launcher fix.
 (Guillaume; "updated" 2026-12-18, but not in effect when checked, see changelog):** one dnsmasq line, `local=/homebox.home.ledcom.fr/`. Pi-hole then answers every
 query for this name itself, from its local record: A -> `.20.70`, any other type -> an empty
 answer, never forwarded. The public CNAME stays as it is (Let's Encrypt keeps following the WAN
-address). Pi-hole v6.9, so in `misc.dnsmasq_lines`:
-- Web UI: Settings -> All settings (Expert mode) -> Miscellaneous -> `misc.dnsmasq_lines`: add
-  the line, Save & Apply.
-- Or on the Pi-hole host. First `sudo pihole-FTL --config misc.dnsmasq_lines`: the next command
-  replaces the whole list, so keep any line it shows. Then
+address). Pi-hole v6.9, so in `misc.dnsmasq_lines`, **on the Pi-hole host**: the web UI refuses
+this option ("can only be set in pihole.toml, through an environment variable or using
+pihole-FTL --config, not via the API").
+- First `sudo pihole-FTL --config misc.dnsmasq_lines`: the next command replaces the whole list,
+  so keep any line it shows. Then
   `sudo pihole-FTL --config misc.dnsmasq_lines '["local=/homebox.home.ledcom.fr/"]'`.
+- If the lookups have not changed a few seconds later: `sudo systemctl restart pihole-FTL`
+  (a few seconds without DNS for the household).
 
 Then Claude checks from legolas: `dig AAAA` and `dig HTTPS` on the name via Pi-hole give
 `NOERROR` with no answer and the `aa` flag, `dig A` still gives `.20.70`, and after
