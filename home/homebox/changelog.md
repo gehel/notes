@@ -289,3 +289,25 @@ record, so it follows the WAN address. Details and dependencies in `README.md` (
 
 Not checked from the sandbox: public DNS (UDP 53 to a public resolver is blocked here), so the
 current public answer for `home.ledcom.fr` and the CAA records are left to step 6a.
+
+## Step 6a and 6b: CNAME and Let's Encrypt certificate (2026-12-18)
+
+**6a** (Guillaume, Gandi): `homebox.home` CNAME `home.ledcom.fr.` added. From the desktop, on
+1.1.1.1 (14:34): `homebox.home.ledcom.fr` -> `home.ledcom.fr.` -> the WAN address;
+`home.ledcom.fr` and `signaire.ledcom.fr` -> the same address. No CAA record on `ledcom.fr`, so
+any CA may issue.
+
+**6b** (Guillaume, on the Pi, 14:36): backup `/etc/caddy/Caddyfile.before-letsencrypt`;
+`grep -c 'tls internal'` -> `1`; after the `sed` and `caddy fmt`, `Valid configuration`, and the
+`homebox.home.ledcom.fr` site has `tls { issuer acme { disable_tlsalpn_challenge } }` then the
+`route` unchanged. Caddy log after the reload:
+- `enabling automatic TLS certificate management` for `signaire.ledcom.fr` and
+  `homebox.home.ledcom.fr`.
+- `trying to solve challenge` `http-01` (CA `acme-v02.api.letsencrypt.org`), `served key
+  authentication` to 7 Let's Encrypt validation addresses in about 0.6 s, then `certificate
+  obtained successfully` for `homebox.home.ledcom.fr` at 14:36:23. So WAN 80 -> Caddy works for
+  this name, and the `remote_ip` check does not block the challenge (port 80).
+- `stapling OCSP ... no OCSP server specified`: the same harmless warning as signaire's.
+- No error.
+
+Not checked yet: what clients see on 8443 (step 6c), and the MCP (6d).
