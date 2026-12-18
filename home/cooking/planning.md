@@ -288,6 +288,19 @@ repas. Le bilan de chaque repas va dans l'`## Historique` de la recette.
   Augustin), [pâtes](recipes/pates.md) pour les enfants (~230 g). Guillaume seul avec les
   enfants ; France n'est pas là.
 
+## 2026-12-18 ven
+
+- midi : [risotto au citron](recipes/risotto-au-citron.md),
+  [escalopes de poulet](recipes/escalopes-de-poulet.md),
+  [choux de Bruxelles rôtis](recipes/choux-de-bruxelles-rotis.md) (~800 g pour 4 : seul
+  légume du repas).
+- soir : [halloumi poêlé](recipes/halloumi-poele.md) (~450 g),
+  [betteraves rouges poêlées](recipes/betteraves-poelees.md) (~4 crues),
+  [courge rôtie](recipes/courge-rotie.md) (une Hokkaido),
+  [pommes de terre rôties](recipes/pommes-de-terre-roties.md) pour France et les enfants.
+  Pas de volaille, de choux ni de riz après le repas de midi. La courge et les pommes de terre
+  cuisent ensemble à 200 °C ; le halloumi se poêle en dernier.
+
 ## 2026-12-24 jeu
 
 - midi : [bœuf bourguignon](recipes/boeuf-bourguignon.md) (ajouté dans Mealie).

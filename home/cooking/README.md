@@ -156,6 +156,8 @@ constraint yet.
 | [Pâte à pizza](recipes/pate-a-pizza.md) | No — dough (lunch dish) | Swissmilk recipe |
 | [Endives au jambon, béchamel au gruyère](recipes/endives-au-jambon.md) | Yes (light béchamel, without the spätzli) | Baseline |
 | [Curry de butternut et tofu, tomate et coco](recipes/curry-butternut-tofu.md) | Yes (without the rice) | Baseline |
+| [Risotto au citron](recipes/risotto-au-citron.md) | No — rice (lunch dish) | Baseline |
+| [Escalopes de poulet](recipes/escalopes-de-poulet.md) | Yes | Baseline |
 
 ## Conventions
 

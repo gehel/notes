@@ -5,7 +5,7 @@
     "canned tomato": {"name": "tomates en conserve", "pluralName": null},
     "polente": {"name": "polenta"}
   },
-  "aliases": {"Betterave rouge": "betterave", "Cèleri-rave": "céleri-rave", "Épinards": "épinard", "Farine de blé complète": "farine de blé entier", "Filet de poulet": "poitrine de poulet", "Filet mignon de porc": "filet de porc", "Gingembre": "racine de gingembre", "Halloumi": "fromage halloumi", "Huile": "huile végétale", "Laurier": "feuille de laurier", "Poulet": "poulet entier", "Sésame": "graine de sésame", "Tomates en morceaux": "tomates en conserve", "Yaourt nature": "yaourt"},
+  "aliases": {"Betterave rouge": "betterave", "Cèleri-rave": "céleri-rave", "Épinards": "épinard", "Farine de blé complète": "farine de blé entier", "Filet de poulet": "poitrine de poulet", "Filet mignon de porc": "filet de porc", "Gingembre": "racine de gingembre", "Halloumi": "fromage halloumi", "Huile": "huile végétale", "Laurier": "feuille de laurier", "Poulet": "poulet entier", "Riz arborio": "riz risotto", "Sésame": "graine de sésame", "Tomates en morceaux": "tomates en conserve", "Yaourt nature": "yaourt"},
   "foods": [
     {"name": "amandes effilées", "label": "Baking"},
     {"name": "amidon de maïs", "label": "Baking"},
