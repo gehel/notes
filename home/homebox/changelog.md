@@ -526,3 +526,22 @@ is checked from legolas with ordinary queries to Pi-hole, then tested on a local
     none forwarded. The other names under the domain are still forwarded as before.
 - **Chosen over a Gandi A record:** no upkeep, and the CNAME keeps Let's Encrypt following the
   WAN address. Steps and checks: README, Status. **Not applied yet.**
+
+## legolas launcher: `SSL_CERT_FILE` removed; Pi-hole change not active yet (2026-12-18)
+
+- **Launcher** `~/.local/bin/homebox-mcp` (Guillaume: "yes, remove the SSL_CERT_FILE lines"): the
+  block that set `SSL_CERT_FILE` to the deleted `caddy-root.crt` is removed, and the header comment
+  now says why. `bash -n` OK, still executable. `.mcp.json` sets only `HOMEBOX_URL`, so nothing
+  else sets the variable. The old copy is in the session scratchpad only. The session's
+  workaround already ran without `SSL_CERT_FILE` against Let's Encrypt. The MCP itself is checked
+  once DNS is fixed.
+- **Pi-hole** (Guillaume: "pihole settings updated"): checked from legolas a few minutes later,
+  then again 20 s after that. The line is not in effect:
+  - A answers `.20.70` with `aa`, while AAAA, HTTPS, MX, TXT and SRV still return
+    `CNAME home.ledcom.fr.`. The never-asked types (MX, TXT, SRV) come with TTL 10800, i.e.
+    forwarded fresh.
+  - AAAA came back at TTL 7463, a CNAME cached about 55 minutes earlier. Applying
+    `misc.dnsmasq_lines` reloads the resolver, which empties that cache, so the resolver had not
+    reloaded since before the change.
+  - legolas: `resolvectl flush-caches`, then `getent hosts` -> still `192.168.20.60`.
+  - Other names unchanged: `home` `.20.60`, `signaire` `.20.70`, `vpn` public.

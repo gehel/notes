@@ -29,8 +29,9 @@ its picture.
 (DIP-28 sockets, flat pins, probably the same part).
 
 **2026-12-18: TLS is Let's Encrypt** (step 6, verified): no more browser warning, and the MCP
-works without a pinned CA on the desktop. `caddy-root.crt` removed from the repo. **Open
-(Guillaume):** legolas's launcher still sets `SSL_CERT_FILE` (step 6d), so the MCP fails there.
+works without a pinned CA on the desktop. `caddy-root.crt` removed from the repo. legolas's
+launcher no longer sets `SSL_CERT_FILE` (step 6d, 2026-12-18); the MCP there now waits on DNS
+(below).
 
 **Open (Guillaume): on the LAN, the name can resolve to Home Assistant** (found 2026-12-18,
 changelog "legolas: two things block the MCP"). Pi-hole answers A locally (`.20.70`) but forwards
@@ -39,7 +40,7 @@ systemd-resolved then follows the CNAME for the whole lookup and returns HA's `.
 legolas this blocks the MCP, even after the launcher fix.
 
 **Fix, prepared and tested 2026-12-18 (changelog "DNS fix prepared"), to apply on Pi-hole
-(Guillaume):** one dnsmasq line, `local=/homebox.home.ledcom.fr/`. Pi-hole then answers every
+(Guillaume; "updated" 2026-12-18, but not in effect when checked, see changelog):** one dnsmasq line, `local=/homebox.home.ledcom.fr/`. Pi-hole then answers every
 query for this name itself, from its local record: A -> `.20.70`, any other type -> an empty
 answer, never forwarded. The public CNAME stays as it is (Let's Encrypt keeps following the WAN
 address). Pi-hole v6.9, so in `misc.dnsmasq_lines`:
