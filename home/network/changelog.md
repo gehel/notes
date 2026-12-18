@@ -5703,3 +5703,11 @@ CNAME for the whole lookup, so `getent hosts` -> `192.168.20.60` (HA, Pi-hole's 
 `vpn.ledcom.fr` (2026-10-30): a public CNAME to `home.ledcom.fr`, which Pi-hole resolves
 locally. Nothing changed. Details and the two options (Pi-hole answers the AAAA locally, or a
 plain A record at Gandi): `home/homebox/README.md`, Status, and `home/homebox/changelog.md`.
+
+## Pi-hole: `local=` line prepared for `homebox.home.ledcom.fr` (2026-12-18)
+
+The fix for the AAAA leak of 2026-12-18 (entry above) is one dnsmasq line in Pi-hole (v6.9,
+dnsmasq 2.93), `local=/homebox.home.ledcom.fr/`, in `misc.dnsmasq_lines`. The leak also
+covers HTTPS records, not only AAAA. Tested on a local dnsmasq, **not applied yet** (Pi-hole is
+Guillaume's). Steps, checks and test: `home/homebox/README.md` (Status) and
+`home/homebox/changelog.md`. New lesson in this README.

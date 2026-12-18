@@ -550,3 +550,12 @@ one accept each in `users2services`/`iot2services`. IPv6 has no such chains yet.
   cache flush cannot catch this. Wait past the TTL and query again. Clients use `vpn.ledcom.fr`,
   a plain A record at Gandi. The phone's app resolves once, at tunnel start, so the phone works
   with either name (2026-10-30).
+- **A Pi-hole local record answers only its own type; every other type for that name is
+  forwarded.** If the name also has a public CNAME, AAAA and HTTPS queries bring it back.
+  systemd-resolved then follows the CNAME for the whole lookup, so a CNAME to `home.ledcom.fr`
+  lands on HA (`192.168.20.60`). `dig A` looks right, while `getent hosts` shows what clients
+  really get (`homebox.home.ledcom.fr`, 2026-12-18). Fix: `local=/<name>/` in Pi-hole's
+  `misc.dnsmasq_lines`. Pi-hole then answers every type for that name from its local record, and
+  the types it has no record for get an empty answer. Tested on dnsmasq 2.92 (see
+  `home/homebox/changelog.md`). Any new public name that also gets a Pi-hole local record needs
+  the same line.

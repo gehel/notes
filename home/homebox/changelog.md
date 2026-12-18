@@ -506,3 +506,23 @@ name, notes and fields as intended; position, tags, quantity and the other field
   <colour>`; plug or socket comes from the photos, not confirmed. The notes also say "Maerklin",
   for searching.
 - `questions/`: the 6 answered questions and their pictures are removed, H11 is reduced; 29 left.
+
+## DNS fix prepared and tested: `local=` for the name in Pi-hole (2026-12-18)
+
+Guillaume: "let's address the DNS issues". Claude has no access to Pi-hole (Guillaume's), so this
+is checked from legolas with ordinary queries to Pi-hole, then tested on a local dnsmasq.
+- **Pi-hole** answers `version.bind` `dnsmasq-pi-hole-v2.93+42`, `version.FTL` `v6.9`.
+- **The leak is wider than AAAA.** Via Pi-hole: `A` -> `192.168.20.70` (TTL 0, local). `AAAA`
+  and `HTTPS` -> `CNAME home.ledcom.fr.` (TTL 10800). Browsers ask for HTTPS records too.
+  `getent hosts` on legolas still gives `192.168.20.60` (HA).
+- **No other name is affected.** `signaire.ledcom.fr`: A local `.20.70`, AAAA and HTTPS empty
+  (its public record is not a CNAME). `getent` gives `.20.70`, the shape the fix aims for.
+  `vpn.ledcom.fr`: public A, AAAA empty.
+- **Tested** on legolas with dnsmasq 2.92, run by hand on 127.0.0.1 with two instances: a fake
+  public server (`homebox` CNAME to `home`) and a Pi-hole stand-in (the local record, plus a
+  `server=` for the domain like Pi-hole's conditional forwarding).
+  - Without the line: A local, while AAAA, HTTPS and MX all get the CNAME, which is the bug.
+  - With `--local=/homebox.home.example/`: A local, AAAA `NODATA-IPv6`, HTTPS and MX `NODATA`,
+    none forwarded. The other names under the domain are still forwarded as before.
+- **Chosen over a Gandi A record:** no upkeep, and the CNAME keeps Let's Encrypt following the
+  WAN address. Steps and checks: README, Status. **Not applied yet.**

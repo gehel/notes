@@ -34,16 +34,28 @@ works without a pinned CA on the desktop. `caddy-root.crt` removed from the repo
 
 **Open (Guillaume): on the LAN, the name can resolve to Home Assistant** (found 2026-12-18,
 changelog "legolas: two things block the MCP"). Pi-hole answers A locally (`.20.70`) but forwards
-AAAA, which gets the public CNAME to `home.ledcom.fr`. systemd-resolved then follows the CNAME
-for the whole lookup and returns HA's `.20.60`. On legolas this blocks the MCP, even after the
-launcher fix. Options:
-- **Pi-hole answers this name's AAAA locally, with an empty answer** (proposed). The public
-  CNAME then never reaches the LAN, which is what the 2026-12-18 decision assumed. The exact
-  Pi-hole/dnsmasq setting is to be checked for the installed version.
-- **A plain A record at Gandi instead of the CNAME**, as done for `vpn.ledcom.fr` on 2026-10-30
-  (`home/network/changelog.md`). Proven, but kept by hand when the WAN address changes.
-After either change, the CNAME stays cached up to 3 h (TTL 10800): flush Pi-hole, then check
-from legolas that `getent hosts homebox.home.ledcom.fr` returns `192.168.20.70`.
+every other type (AAAA, HTTPS, ...), which gets the public CNAME to `home.ledcom.fr`.
+systemd-resolved then follows the CNAME for the whole lookup and returns HA's `.20.60`. On
+legolas this blocks the MCP, even after the launcher fix.
+
+**Fix, prepared and tested 2026-12-18 (changelog "DNS fix prepared"), to apply on Pi-hole
+(Guillaume):** one dnsmasq line, `local=/homebox.home.ledcom.fr/`. Pi-hole then answers every
+query for this name itself, from its local record: A -> `.20.70`, any other type -> an empty
+answer, never forwarded. The public CNAME stays as it is (Let's Encrypt keeps following the WAN
+address). Pi-hole v6.9, so in `misc.dnsmasq_lines`:
+- Web UI: Settings -> All settings (Expert mode) -> Miscellaneous -> `misc.dnsmasq_lines`: add
+  the line, Save & Apply.
+- Or on the Pi-hole host. First `sudo pihole-FTL --config misc.dnsmasq_lines`: the next command
+  replaces the whole list, so keep any line it shows. Then
+  `sudo pihole-FTL --config misc.dnsmasq_lines '["local=/homebox.home.ledcom.fr/"]'`.
+
+Then Claude checks from legolas: `dig AAAA` and `dig HTTPS` on the name via Pi-hole give
+`NOERROR` with no answer and the `aa` flag, `dig A` still gives `.20.70`, and after
+`resolvectl flush-caches`, `getent hosts homebox.home.ledcom.fr` gives `192.168.20.70`.
+The line answers from the local record, so the two go together: if the local record is renamed
+or removed, change or remove the line too. Fallback, not needed if this works: a plain A record
+at Gandi instead of the CNAME, as for `vpn.ledcom.fr` (kept by hand when the WAN address
+changes).
 
 **Not done, by choice:** the test from outside the LAN (Caddy's `remote_ip` check).
 
@@ -525,11 +537,12 @@ Decided 2026-12-17 (first inventory: the workshop parts cupboard).
 - **Pass custom-field values as strings in the MCP** (2026-12-18). `create_item` and `set_fields`
   pick the field type from the JSON type, so `{"Length (mm)": 16}` makes a *number* field, while
   the existing ones are text. The CSV export then shows an empty cell. Use `"16"`.
-- **Pi-hole's local record covers A only; AAAA goes upstream** (2026-12-18). With a public CNAME on
-  the same name, systemd-resolved follows it and lands on Pi-hole's local `home.ledcom.fr` (HA,
-  `.20.60`). `dig A` looks right, while `getent hosts` shows the address clients really use. This
-  is the second time (see `vpn.ledcom.fr`, `home/network/changelog.md` 2026-10-30). Status has the
-  open item.
+- **Pi-hole's local record covers A only; every other type goes upstream** (2026-12-18): AAAA,
+  HTTPS, MX... With a public CNAME on the same name, systemd-resolved follows it and lands on
+  Pi-hole's local `home.ledcom.fr` (HA, `.20.60`). `dig A` looks right, while `getent hosts`
+  shows the address clients really use. This is the second time (see `vpn.ledcom.fr`,
+  `home/network/changelog.md` 2026-10-30). The fix is `local=/<name>/` in Pi-hole's
+  `misc.dnsmasq_lines` (Status).
 - **When the MCP cannot connect, its functions still work from a script** (2026-12-18): import
   `homebox_mcp` from `~/.local/share/homebox-mcp` (legolas) with `HOMEBOX_URL` and `HOMEBOX_TOKEN`
   set, and call `create_item`, `attach_document`, `export_csv`... as plain functions. The API in
