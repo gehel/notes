@@ -32,7 +32,7 @@ item's photo in Homebox shows its bin). When one is answered, update the item, l
 - Sizes marked `~` are estimates.
 
 **2026-12-18: TLS is Let's Encrypt** (step 6, verified from the desktop). The MCP change (6d)
-is in progress: `.mcp.json` done, restart and legolas still to do.
+works on the desktop (verified); legolas's launcher still to do, then `caddy-root.crt` goes.
 
 **Not done, by choice:** the test from outside the LAN (Caddy's `remote_ip` check).
 

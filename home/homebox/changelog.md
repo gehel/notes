@@ -324,3 +324,10 @@ the token and no `--cacert` -> `200`, verify result `0`. The MCP of the running 
 fails (`CERTIFICATE_VERIFY_FAILED`), as expected: it started with the old `.mcp.json`.
 **Open:** restart Claude Code and check the MCP; the legolas launcher; then remove
 `caddy-root.crt`.
+
+## Step 6d: MCP on the desktop verified (2026-12-18)
+
+Claude Code restarted by Guillaume. The MCP, now without `SSL_CERT_FILE`, connects over Let's
+Encrypt: `inventory_stats` -> 2 users, 94 items, 11 locations, 17 tags. **Open:** the legolas
+launcher (`SSL_CERT_FILE` lines), then remove `caddy-root.crt` from the repo. The file stays
+until then: the legolas launcher still points to it.
