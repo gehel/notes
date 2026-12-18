@@ -5692,3 +5692,14 @@ signaire's WAN 80 dst-nat. **No router change.** Details: `home/homebox/` (step 
   breaks Homebox's renewal; its certificate then expires within ~30 days. Also depends on
   `home.ledcom.fr` following the WAN address (finding 25).
 - Still LAN and WireGuard only: Caddy's `remote_ip private_ranges` check on 8443 is unchanged.
+
+## `homebox.home.ledcom.fr`: the public CNAME reaches LAN clients through AAAA (2026-12-18)
+
+The entry above says Pi-hole's local record (`.20.70`) still answers on the LAN. That is true
+for A only. Checked from legolas: `dig AAAA homebox.home.ledcom.fr @192.168.20.40` -> `CNAME
+home.ledcom.fr.` (TTL 10800, no `aa`, so forwarded upstream). systemd-resolved follows that
+CNAME for the whole lookup, so `getent hosts` -> `192.168.20.60` (HA, Pi-hole's local
+`home.ledcom.fr`). `resolvectl query -t A` alone gives `.20.70`. Same cause as
+`vpn.ledcom.fr` (2026-10-30): a public CNAME to `home.ledcom.fr`, which Pi-hole resolves
+locally. Nothing changed. Details and the two options (Pi-hole answers the AAAA locally, or a
+plain A record at Gandi): `home/homebox/README.md`, Status, and `home/homebox/changelog.md`.

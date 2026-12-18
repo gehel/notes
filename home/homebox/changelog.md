@@ -338,3 +338,57 @@ Guillaume: remove it now, legolas later. `git rm home/homebox/caddy-root.crt`; R
 section updated (TLS bullet, setup step 4, `.mcp.json` example, check without `--cacert`).
 Network docs updated (`vlan.md` signaire row, network changelog entry with the WAN 80
 dependency). **Open:** legolas launcher still sets `SSL_CERT_FILE` to the removed file.
+
+## `M screws` drawer inventoried (2026-12-18)
+
+Guillaume sent 38 photos of the drawer above `Screws & nails` (`Photos-1-001.zip`, one overview and
+37 close-ups) and asked for its contents, with questions on one image.
+- **Orientation:** the overview was shot from the drawer's left side; the close-ups were shot from
+  the front, and the stickers read from it. The overview was turned 90° so that the front is at the
+  bottom: 13 x 11 cells, as in `Screws & nails`, coded the same way.
+- **New location** `Workshop / Parts cupboard / M screws` (000-137). Its description holds the grid,
+  the cells with no box (C1 to K2, L1, M1: bare baseplate along the back) and the empty box J4.
+  Map photo attached as primary: the turned overview with the A1-M11 grid.
+- **New tags** under `Fastener`: `Nut`, `Washer`, `Standoff`, `Threaded insert`.
+- **109 items** (000-138 to 000-246), in 104 boxes plus the empty J4: 88 `1x1`, 13 `1x2`, 3 `2x1`,
+  1 `1x3`. The boxes cover 123 cells, plus the 20 bare cells, for 143 in all. Where a box's
+  compartments hold different parts, there is one item per part, all with the same position (M2,
+  M5, B8, I11). Fields: `Position`, `Box`, `Thread`, `Length (mm)`, `Size from`. 81 sizes come
+  from stickers, 27 are estimates, and the gauge has none.
+- **Photos:** one primary photo per item, titled `Bin <position>`: the box cropped from the
+  overview. The crops are re-encoded with no EXIF (the originals carry GPS).
+- **Fixed during the work:** with numeric values, the MCP's `create_item` makes `Length (mm)` a
+  *number* field. `Screws & nails` stores it as text, and the CSV export shows only text values.
+  Set again as text on the 63 items that have it.
+- **Verified:** a CSV export taken before and one after. Rows went from 105 to 215, and none of the
+  105 old rows changed. The 110 new rows match the intended table on name, `Position`, `Box`,
+  `Thread`, `Length (mm)`, `Size from`, tags, notes, location and quantity. Each item has exactly
+  1 photo, primary. All 109 photos and the map were downloaded again, and each is byte-identical
+  (SHA-256). `inventory_stats`: 203 items, 12 locations, 21 tags.
+- **Done without the MCP**, which fails on legolas (next entry). A script called the installed
+  `homebox_mcp` module's functions, with the name pinned to `192.168.20.70`.
+- **Questions** for Guillaume: `ask-sheet-m-screws.jpg` (one tile per box, not committed). The
+  list is in README, Status.
+
+## legolas: two things block the MCP, the launcher and DNS (2026-12-18)
+
+At the start of the `M screws` session on legolas, the MCP tools failed: `list_locations` got
+`Connection refused`, and `list_tags` and `list_custom_fields` got `CERTIFICATE_VERIFY_FAILED`.
+Two causes, each confirmed from the MCP's own venv (`httpx`):
+- **Launcher:** `~/.local/bin/homebox-mcp` still sets `SSL_CERT_FILE` to `caddy-root.crt`,
+  which is gone from the repo. With it set: `FileNotFoundError`, before any request. Without it, and
+  with the name pinned to `.20.70`, the request returns `200`.
+- **DNS:** on legolas the name resolves to **Home Assistant, `192.168.20.60`**. `getent hosts
+  homebox.home.ledcom.fr` -> `192.168.20.60 home.ledcom.fr homebox.home.ledcom.fr`.
+  `resolvectl query -t A` -> `.20.70`. `-t AAAA` -> "Name 'home.ledcom.fr' does not have any RR
+  of the requested type". `dig AAAA @192.168.20.40` -> `CNAME home.ledcom.fr.`, TTL 10800, with no
+  `aa`: Pi-hole's local record covers A only, so it forwards the AAAA query, and the public
+  CNAME of step 6a comes back. systemd-resolved asks A and AAAA together, follows the CNAME, and
+  ends at Pi-hole's local `home.ledcom.fr` (HA). Without the pin, the request gets
+  `ConnectError: Connection refused`. Same cause as the `vpn.ledcom.fr` CNAME in `home/network/changelog.md` (2026-10-30): a
+  public CNAME to `home.ledcom.fr`, which Pi-hole resolves locally to HA. It started with the public CNAME (step 6a).
+  Any client that resolves the same way is affected, browsers included. The desktop's MCP worked
+  after 6a (step 6d entry); whether it still does was not checked.
+
+Nothing changed, it's Guillaume's call. Options are in README, Status. Workaround used meanwhile:
+`curl --resolve homebox.home.ledcom.fr:8443:192.168.20.70`, and the module pinned the same way.

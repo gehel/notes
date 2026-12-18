@@ -35,6 +35,31 @@ item's photo in Homebox shows its bin). When one is answered, update the item, l
 works without a pinned CA on the desktop. `caddy-root.crt` removed from the repo. **Open
 (Guillaume):** legolas's launcher still sets `SSL_CERT_FILE` (step 6d), so the MCP fails there.
 
+**Open (Guillaume): on the LAN, the name can resolve to Home Assistant** (found 2026-12-18,
+changelog "legolas: two things block the MCP"). Pi-hole answers A locally (`.20.70`) but forwards
+AAAA, which gets the public CNAME to `home.ledcom.fr`. systemd-resolved then follows the CNAME
+for the whole lookup and returns HA's `.20.60`. On legolas this blocks the MCP, even after the
+launcher fix. Options:
+- **Pi-hole answers this name's AAAA locally, with an empty answer** (proposed). The public
+  CNAME then never reaches the LAN, which is what the 2026-12-18 decision assumed. The exact
+  Pi-hole/dnsmasq setting is to be checked for the installed version.
+- **A plain A record at Gandi instead of the CNAME**, as done for `vpn.ledcom.fr` on 2026-10-30
+  (`home/network/changelog.md`). Proven, but kept by hand when the WAN address changes.
+After either change, the CNAME stays cached up to 3 h (TTL 10800): flush Pi-hole, then check
+from legolas that `getent hosts homebox.home.ledcom.fr` returns `192.168.20.70`.
+
+**Open: `M screws` drawer, questions** (2026-12-18; one image with a tile per box:
+`ask-sheet-m-screws.jpg`, not committed). When one is answered, update the item, log it in
+`changelog.md`, and remove it here:
+- No sticker, what is it: E3 (pan heads, one reddish button head; leftovers?), G3 (domed screw,
+  two small brass screws), H3 (self-tapping for plastic? size), I3 (large bolts, M8-M12?), L6
+  (black wide flat heads), L8 (computer-case screws: 6-32 or M3?).
+- No sticker, size only: C7, D5 (nuts, M6?), B6 (nylock, M4?), K5 (thumb screws, M3?), L7 (M3?),
+  L9 (M3x40?), M8 (brass standoffs, M3x50?), M10 (length).
+- A7: sticker hidden in every photo.
+- K3, L3, M4, L5, M11: the stickers give only the length; thread assumed M3.
+- H5 read as `M5x60` (the 6 is odd; the screws look about as long as the M4x50 next to them).
+
 **Not done, by choice:** the test from outside the LAN (Caddy's `remote_ip` check).
 
 ## Decisions (Guillaume, 2026-12-17)
@@ -446,19 +471,24 @@ Decided 2026-12-17 (first inventory: the workshop parts cupboard).
   `Wood screw 3x12 pan head`, `Nail 1.2x20`, `Wall plug ~6x30, grey`.
 - **In the MCP, use the asset ID or the full name with its position**: the same part can be in two
   bins.
-- **Drawers so far:** `Screws & nails`, the lowest one (inventoried from photos, 2026-12-17). The
-  drawer above it is labelled "M screws", not inventoried yet. Use the drawer's name, not a
-  number.
+- **Drawers so far:** `Screws & nails`, the lowest one (inventoried from photos, 2026-12-17), and
+  `M screws` just above it (metric screws, nuts, washers, standoffs, inserts; 2026-12-18). Both
+  are 13 x 11. Use the drawer's name, not a number.
+- **One item per kind of part:** where a box's compartments hold different parts, each part is
+  its own item, with the same position and box (`M screws` M2, M5, B8, I11).
 - **Quantity** = count in the bin, only when it was counted. `1` means **not counted**, unless
   the notes or name say otherwise.
 - **Sizes:** from the bin's sticker, or estimated from the photo: then `~` in the name
   (`Wood screw ~4x40 countersunk`) and `Size from` = `estimate`.
 - **Tags:** `Electronics` > `Op-amp`, `Capacitor`; `Fastener` > `Screw` (metric machine screws),
-  `Wood screw` (also self-tapping), `Nail`, `Wall plug`, `Dowel`, `Hook`, `Cable clip`;
-  `Plumbing`. Add a child tag per new kind of part rather than a new top-level tag.
+  `Wood screw` (also self-tapping), `Nail`, `Wall plug`, `Dowel`, `Hook`, `Cable clip`, `Nut`,
+  `Washer`, `Standoff`, `Threaded insert`; `Plumbing`; `General`. Add a child tag per new kind of
+  part rather than a new top-level tag.
 - **Custom fields:** `Package` (`DIP-8`, `Radial`, ...), `Rating` (capacitors: voltage, e.g.
-  `50V`), `Thread` (`M3`) and `Length (mm)` for screws, `Diameter (mm)` for wood screws, nails, plugs and dowels,
-  `Size from` (`sticker` or `estimate`), `Position` (`F8`), `Box` (box size). The model number field holds the part
+  `50V`), `Thread` (`M3`, also on nuts, washers, standoffs and inserts) and `Length (mm)` for
+  screws and standoffs, `Diameter (mm)` for wood screws, nails, plugs and dowels,
+  `Size from` (`sticker` or `estimate`), `Position` (`F8`), `Box` (box size). All are **text**
+  fields, numbers included (see Hard-won lessons). The model number field holds the part
   number (`TL072`).
 - **Other name examples** (before the position): `Op-amp TL072 dual`,
   `Capacitor electrolytic 10µF 25V`, `Screw M3x10 socket head`.
@@ -495,3 +525,15 @@ Decided 2026-12-17 (first inventory: the workshop parts cupboard).
   0.27.1): they move to the top level, where `Row 1`, `Column 1`, ... become ambiguous and the MCP
   cannot target them any more. Delete from the bottom up: items, columns, rows, then the drawer.
   Compare `inventory_stats` before and after.
+- **Pass custom-field values as strings in the MCP** (2026-12-18). `create_item` and `set_fields`
+  pick the field type from the JSON type, so `{"Length (mm)": 16}` makes a *number* field, while
+  the existing ones are text. The CSV export then shows an empty cell. Use `"16"`.
+- **Pi-hole's local record covers A only; AAAA goes upstream** (2026-12-18). With a public CNAME on
+  the same name, systemd-resolved follows it and lands on Pi-hole's local `home.ledcom.fr` (HA,
+  `.20.60`). `dig A` looks right, while `getent hosts` shows the address clients really use. This
+  is the second time (see `vpn.ledcom.fr`, `home/network/changelog.md` 2026-10-30). Status has the
+  open item.
+- **When the MCP cannot connect, its functions still work from a script** (2026-12-18): import
+  `homebox_mcp` from `~/.local/share/homebox-mcp` (legolas) with `HOMEBOX_URL` and `HOMEBOX_TOKEN`
+  set, and call `create_item`, `attach_document`, `export_csv`... as plain functions. The API in
+  v0.27 is `/api/v1/entities` (`/locations/tree` is a 404; it is `/entities/tree`).
