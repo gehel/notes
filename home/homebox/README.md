@@ -31,8 +31,9 @@ item's photo in Homebox shows its bin). When one is answered, update the item, l
 - A loose hook lies on the drawer front, outside the bins: probably from M9.
 - Sizes marked `~` are estimates.
 
-**2026-12-18: TLS is Let's Encrypt** (step 6, verified from the desktop). The MCP change (6d)
-works on the desktop (verified); legolas's launcher still to do, then `caddy-root.crt` goes.
+**2026-12-18: TLS is Let's Encrypt** (step 6, verified): no more browser warning, and the MCP
+works without a pinned CA on the desktop. `caddy-root.crt` removed from the repo. **Open
+(Guillaume):** legolas's launcher still sets `SSL_CERT_FILE` (step 6d), so the MCP fails there.
 
 **Not done, by choice:** the test from outside the LAN (Caddy's `remote_ip` check).
 
@@ -100,8 +101,8 @@ System user and group `homebox`, home `/var/lib/homebox`. One systemd unit, `hom
 - `HBOX_OPTIONS_ALLOW_REGISTRATION`: `true` (the default) until the account is created in
   step 4, then `false`. Without that, anyone who reaches the page can create an account.
 
-**Caddy.** One site, `homebox.home.ledcom.fr`, `tls internal` (Let's Encrypt after step 6, with
-TLS-ALPN off as for signaire: WAN 443 is HA's), the same LAN-only check as
+**Caddy.** One site, `homebox.home.ledcom.fr`, Let's Encrypt over HTTP-01 since step 6 (TLS-ALPN
+off as for signaire: WAN 443 is HA's; `tls internal` before), the same LAN-only check as
 before (`remote_ip private_ranges`, because WAN 8443 reaches the Pi for signaire), then a plain
 `reverse_proxy`. Caddy passes WebSocket upgrades and sets `X-Forwarded-*` by itself, which is
 all Homebox's nginx example does. Homebox serves its attachments itself, behind its own login,
@@ -282,7 +283,7 @@ sudo ls -la /var/lib/homebox/tmp
 Expected: the `POST .../attachments` finishes with `status=200` (or `201`), no `ERR`, and
 `tmp/` is empty.
 
-### Step 6: Let's Encrypt certificate — 6a-6c done 2026-12-18, 6d in progress
+### Step 6: Let's Encrypt certificate — done 2026-12-18 (6d: legolas still to do)
 
 No router change: WAN 80 already goes to the Pi's Caddy (signaire), and the Pi's outbound HTTPS
 is open.
@@ -355,10 +356,9 @@ needs Homebox >= 0.26). There is no official one.
   from the sandbox environment.
 - **Token:** a Homebox API key (`hb_...`) of a user `claude`, in the keyring as
   `service nono username homebox_token`, exposed as `HOMEBOX_TOKEN` (the Mealie pattern).
-- **TLS:** `httpx` honours `SSL_CERT_FILE`, set to `home/homebox/caddy-root.crt`, Caddy's local
-  root certificate. So this MCP trusts it, without adding it to the desktop's trust store. A
-  CA certificate is public; its key (`root.key`) never leaves the Pi. The file is in the repo
-  because the sandbox cannot read `~/.config`. Drop it when Homebox moves to Let's Encrypt.
+- **TLS:** Let's Encrypt since 2026-12-18 (step 6), trusted by `httpx`'s default bundle, so no
+  `SSL_CERT_FILE`. Until then it pointed to Caddy's local root certificate, kept in the repo as
+  `caddy-root.crt` (removed 2026-12-18, see git history).
 - **Binary:** installed with `uv tool install` outside the sandbox
   (`~/.local/bin/homebox-mcp`), because the sandbox cannot reach PyPI.
 
@@ -380,15 +380,8 @@ needs Homebox >= 0.26). There is no official one.
 3. **nono profile:** expose the keyring entry `homebox_token` as `HOMEBOX_TOKEN`, as for
    `mealie_token`. Allow `homebox.home.ledcom.fr` port 8443, with GET *and*
    POST/PUT/PATCH/DELETE (the write tools).
-4. **Root certificate**, from the desktop, into the repo:
-   ```
-   ssh -t 192.168.20.70 sudo install -m 644 /var/lib/caddy/.local/share/caddy/pki/authorities/local/root.crt /tmp/caddy-root.crt
-   scp 192.168.20.70:/tmp/caddy-root.crt ~/wikimedia/notes-home/home/homebox/caddy-root.crt
-   ssh -t 192.168.20.70 sudo rm /tmp/caddy-root.crt
-   openssl x509 -in ~/wikimedia/notes-home/home/homebox/caddy-root.crt -noout -subject -enddate -fingerprint -sha256
-   ```
-   Done 2026-12-17: `CN = Caddy Local Authority - 2026 ECC Root`, valid until 2036-10-25,
-   SHA-256 `0A:C4:FB:E3:2A:92:D4:8B:48:30:63:62:79:EA:3D:73:BF:E8:C4:7C:1D:C7:3B:82:BF:11:43:25:13:2A:BC:A9`.
+4. **Root certificate:** not needed since Let's Encrypt (step 6). Done 2026-12-17 for Caddy's
+   local CA, removed 2026-12-18.
 5. **Binary**, outside the sandbox:
    ```
    uv tool install homebox-mcp==1.5.1
@@ -402,8 +395,7 @@ needs Homebox >= 0.26). There is no official one.
          "command": "/home/gehel/.local/bin/homebox-mcp",
          "args": [],
          "env": {
-           "HOMEBOX_URL": "https://homebox.home.ledcom.fr:8443",
-           "SSL_CERT_FILE": "/home/gehel/wikimedia/notes-home/home/homebox/caddy-root.crt"
+           "HOMEBOX_URL": "https://homebox.home.ledcom.fr:8443"
          }
        }
      }
@@ -412,7 +404,7 @@ needs Homebox >= 0.26). There is no official one.
 7. **Restart Claude Code** (new nono profile and env), approve the project MCP server
    `homebox` when asked, then `/mcp` must show it connected.
 
-**Check (Claude):** `curl --cacert home/homebox/caddy-root.crt -s -H "Authorization:
+**Check (Claude):** `curl -s -H "Authorization:
 $HOMEBOX_TOKEN" https://homebox.home.ledcom.fr:8443/api/v1/users/self`, then a read tool of the
 MCP (list locations).
 
@@ -420,8 +412,9 @@ MCP (list locations).
 
 No nono and no `uv` there, and the checkout is `~/notes`. `.mcp.json` is the same; what differs
 is handled by `~/.local/bin/homebox-mcp`, which on this machine is a launcher script: token
-from the keyring, `SSL_CERT_FILE` to this checkout, then the real binary in the venv
-`~/.local/share/homebox-mcp`.
+from the keyring, then the real binary in the venv `~/.local/share/homebox-mcp`. It also sets
+`SSL_CERT_FILE` to `caddy-root.crt` until Guillaume removes those lines (step 6d); the file is
+gone from the repo, so the MCP fails there until then.
 
 - **Token:** an API key of the user `claude`, stored from a normal terminal, not the IDE's:
   `secret-tool store --label="homebox claude" service homebox username claude`.

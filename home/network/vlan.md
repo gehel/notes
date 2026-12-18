@@ -139,7 +139,7 @@ Host numbers are preserved across the renumber (`.40` stays `.40` on every VLAN)
 |---|---|---|---|
 | Pi-hole | `.20.40` | switch-main `ether23` | |
 | Home Assistant | `.20.60` | switch-main `ether21` | |
-| signaire (Raspberry Pi, `B8:27:EB:94:F6:12`) | `.20.70` | switch-main `ether3` | added 2026-12-08, temporary; wifi off (`disable-wifi`). Signaire web app behind Caddy: `https://signaire.ledcom.fr:8443` from `users` and the internet, WAN 80 for Let's Encrypt HTTP-01. Not in HA's path. See `changelog.md`. Since 2026-12-17 also Homebox, LAN only: `https://homebox.home.ledcom.fr:8443` (Pi-hole record only, Caddy local CA), see `home/homebox/` |
+| signaire (Raspberry Pi, `B8:27:EB:94:F6:12`) | `.20.70` | switch-main `ether3` | added 2026-12-08, temporary; wifi off (`disable-wifi`). Signaire web app behind Caddy: `https://signaire.ledcom.fr:8443` from `users` and the internet, WAN 80 for Let's Encrypt HTTP-01. Not in HA's path. See `changelog.md`. Since 2026-12-17 also Homebox, LAN only: `https://homebox.home.ledcom.fr:8443` (Pi-hole record on the LAN; public CNAME to `home.ledcom.fr` since 2026-12-18 for its Let's Encrypt HTTP-01, still LAN only), see `home/homebox/` |
 
 ### iot — VLAN 30, 192.168.30.0/24
 

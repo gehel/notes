@@ -331,3 +331,10 @@ Claude Code restarted by Guillaume. The MCP, now without `SSL_CERT_FILE`, connec
 Encrypt: `inventory_stats` -> 2 users, 94 items, 11 locations, 17 tags. **Open:** the legolas
 launcher (`SSL_CERT_FILE` lines), then remove `caddy-root.crt` from the repo. The file stays
 until then: the legolas launcher still points to it.
+
+## `caddy-root.crt` removed (2026-12-18)
+
+Guillaume: remove it now, legolas later. `git rm home/homebox/caddy-root.crt`; README's MCP
+section updated (TLS bullet, setup step 4, `.mcp.json` example, check without `--cacert`).
+Network docs updated (`vlan.md` signaire row, network changelog entry with the WAN 80
+dependency). **Open:** legolas launcher still sets `SSL_CERT_FILE` to the removed file.

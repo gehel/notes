@@ -5678,3 +5678,17 @@ Homebox runs on the signaire Pi (`.20.70`), behind its Caddy on 8443 as a second
   desktop). No Gandi record, so no Let's Encrypt; the certificate comes from Caddy's local CA.
 - **WAN 8443 still reaches the Pi** (signaire's dst-nat). Caddy closes non-private sources for
   this site (`remote_ip private_ranges`). Not tested from outside (Guillaume's choice).
+
+## signaire Pi: Homebox on Let's Encrypt (2026-12-18)
+
+Homebox (`homebox.home.ledcom.fr`) moved from Caddy's local CA to Let's Encrypt, HTTP-01, over
+signaire's WAN 80 dst-nat. **No router change.** Details: `home/homebox/` (step 6).
+- **Public DNS:** Gandi CNAME `homebox.home.ledcom.fr` -> `home.ledcom.fr`, so it follows the
+  WAN address. Pi-hole's local record (`.20.70`) still answers on the LAN.
+- **Certificate obtained** 2026-12-18 14:36 (7 validation requests on WAN 80, all answered);
+  `curl` from the desktop without `-k` -> 200, issuer Let's Encrypt `YE1`.
+- **New dependency:** `signaire - ACME HTTP-01 (80)` (NAT) and `internet2services: signaire
+  ACME HTTP-01 (80)` now also serve Homebox's renewals. Removing them when signaire goes
+  breaks Homebox's renewal; its certificate then expires within ~30 days. Also depends on
+  `home.ledcom.fr` following the WAN address (finding 25).
+- Still LAN and WireGuard only: Caddy's `remote_ip private_ranges` check on 8443 is unchanged.
