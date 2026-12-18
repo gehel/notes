@@ -578,6 +578,7 @@ Guillaume reconnected the server (`/mcp`). The new process (started 22:38:56) ha
 `SSL_CERT_FILE` in its environment. Through the MCP tools themselves, `inventory_stats` gives 304
 items, 13 locations and 25 tags, and `get_item 000-169` gives `Screw M5x60 pan head, slotted ·
 H6` with today's notes. Both blockers found earlier that day (launcher, DNS) are closed. An older
-`homebox-mcp` process from 20:58 is still running, with the old variable. It was not started by
-this session and was left alone. It may belong to another Claude Code session on legolas,
-which would need its own reconnect.
+`homebox-mcp` process (from 20:58, with the old variable) was still running. Its parent turned
+out to be this session's own `claude` process, the same as the new server's, so it was the stale
+copy left behind by the reconnect, not another session's. Stopped with `kill` at Guillaume's
+request; afterwards only the new server remained, and `inventory_stats` still answered.
