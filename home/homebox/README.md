@@ -38,10 +38,9 @@ option). It answers every query for the name from its local record: A `.20.70`, 
 empty. LAN clients no longer see the public CNAME. If the local record is renamed or removed,
 change or remove the line too. Details: changelog "DNS fixed".
 
-**Open: restart the MCP on legolas** (`/mcp`, then reconnect `homebox`). The server still running
-there started before the launcher fix and keeps the old `SSL_CERT_FILE`. A fresh start with the
-launcher's environment works (changelog). Then the session workaround (`hbmcp.py`) is no longer
-needed.
+**2026-12-18: the MCP works on legolas (verified)** after the launcher fix, the Pi-hole line and a
+reconnect (`/mcp`): `inventory_stats` and `get_item` answer through the MCP itself, with no
+workaround.
 
 **Not done, by choice:** the test from outside the LAN (Caddy's `remote_ip` check).
 
