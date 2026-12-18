@@ -209,4 +209,7 @@ constraint yet.
 
 ## Lessons
 
-*(Empty so far — things learned the hard way about cooking for this family go here.)*
+- **Don't edit a `Courses` item through the API to change its quantity** (2026-12-18). A
+  `PUT` on the choux de Bruxelles item (500 g → 1 kg, with a longer note) dropped its link
+  to the recipe, and the app showed it as "bruxelles" (cause unclear: the API's `display`
+  was right). Fix the recipe instead, delete the item, and re-run `shop` on that recipe.
