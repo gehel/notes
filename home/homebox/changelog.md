@@ -392,3 +392,31 @@ Two causes, each confirmed from the MCP's own venv (`httpx`):
 
 Nothing changed, it's Guillaume's call. Options are in README, Status. Workaround used meanwhile:
 `curl --resolve homebox.home.ledcom.fr:8443:192.168.20.70`, and the module pinned the same way.
+
+## `Connectors` drawer inventoried (2026-12-18)
+
+Guillaume sent 26 photos of the drawer labelled "Connectors" (`connectors.zip`: one overview and
+25 close-ups) and asked for its contents, with questions on one image. Same method as `M screws`.
+- **Orientation:** the overview and close-ups were shot from the drawer's side, with the front (the
+  label) on the left. They were turned 90° so that the front is at the bottom: 13 x 11 cells, coded
+  as in the other drawers.
+- **New location** `Workshop / Parts cupboard / Connectors` (000-247). Its description holds the grid
+  and the empty box E2 (sticker `15`). The map is attached as primary: the turned overview with the
+  A1-M11 grid.
+- **New tags** under `Electronics`: `Connector` (plugs, sockets, headers, terminal blocks, crimp
+  terminals), `IC socket`, `Fuse holder`, `LED holder`.
+- **101 items** (000-248 to 000-348), in 100 boxes plus the empty E2: 71 `1x1`, 20 `1x2`, 4 `2x2`,
+  3 `3x1`, 2 `2x1`, 1 `1x3`, for 143 cells. M7 has two compartments, so it has two items. Fields:
+  `Position`, `Box`, and `Size from` where there is a size: 18 from stickers (IC sockets and
+  headers), 40 estimates (`~`). Kinds still to confirm are noted "To identify" on the item.
+- **Photos:** one primary photo per item, titled `Bin <position>`: the box cropped from the
+  overview, re-encoded with no EXIF.
+- **Verified:** CSV export before and after. Rows went from 215 to 317, and none of the old rows
+  changed. The 102 new rows match the intended table on name, `Position`, `Box`, `Size from`, tags,
+  notes, location and quantity. Each item has exactly 1 photo, primary. All 101 photos and the map
+  were downloaded again, and each is byte-identical. `inventory_stats`: 304 items, 13 locations,
+  25 tags. The 4 new tags have `Electronics` as parent.
+- **Still without the MCP on legolas** (launcher and DNS unchanged, `getent hosts` still gives
+  `.20.60`). Same pinned-module workaround.
+- **Questions** for Guillaume: `ask-sheet-connectors.jpg` (11 tiles, not committed). The list is in
+  README, Status.

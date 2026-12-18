@@ -60,6 +60,19 @@ from legolas that `getent hosts homebox.home.ledcom.fr` returns `192.168.20.70`.
 - K3, L3, M4, L5, M11: the stickers give only the length; thread assumed M3.
 - H5 read as `M5x60` (the 6 is odd; the screws look about as long as the M4x50 next to them).
 
+**Open: `Connectors` drawer, questions** (2026-12-18; `ask-sheet-connectors.jpg`, not committed).
+Same rule as above:
+- What is it: A2 to D2 (single-row strips, stickers 12, 8, 10, 15: kind, pin count?), B3 (black
+  right-angle blocks with gold blades: Deans?), H1 (XLR? male or female, pins), H10 (grey clips),
+  C7 (chrome rings and nuts).
+- Three boxes say DIP 28 (B4, D3, E3): what differs?
+- I4, H5 to I7: 2.5 mm model railway plugs and sockets, or 2 mm banana?
+- L7: the 2x4 and 2x5 female headers of M7 (nearly empty)?
+- Sizes: A7 and D7 (2 or 4 mm sockets), F11 and G11 (insulated 4 mm?), F2 and L5 (5x20 and
+  6.3x32 fuses?).
+- E4 and G9 panel connectors: which types (USB-A, HDMI, USB-C?).
+- E2 is empty but labelled `15`, like D2.
+
 **Not done, by choice:** the test from outside the LAN (Caddy's `remote_ip` check).
 
 ## Decisions (Guillaume, 2026-12-17)
@@ -471,16 +484,20 @@ Decided 2026-12-17 (first inventory: the workshop parts cupboard).
   `Wood screw 3x12 pan head`, `Nail 1.2x20`, `Wall plug ~6x30, grey`.
 - **In the MCP, use the asset ID or the full name with its position**: the same part can be in two
   bins.
-- **Drawers so far:** `Screws & nails`, the lowest one (inventoried from photos, 2026-12-17), and
-  `M screws` just above it (metric screws, nuts, washers, standoffs, inserts; 2026-12-18). Both
-  are 13 x 11. Use the drawer's name, not a number.
+- **Drawers so far:** `Screws & nails`, the lowest one (inventoried from photos, 2026-12-17),
+  `M screws` just above it (metric screws, nuts, washers, standoffs, inserts; 2026-12-18), and
+  `Connectors` (2026-12-18). All three are 13 x 11. Use the drawer's name, not a number.
+- **Photos shot from the side:** both later drawers were photographed with the front (the drawer's
+  label) on the left of the frame. Turn the photos 90° counter-clockwise so that the front is at
+  the bottom, then grid them.
 - **One item per kind of part:** where a box's compartments hold different parts, each part is
   its own item, with the same position and box (`M screws` M2, M5, B8, I11).
 - **Quantity** = count in the bin, only when it was counted. `1` means **not counted**, unless
   the notes or name say otherwise.
 - **Sizes:** from the bin's sticker, or estimated from the photo: then `~` in the name
   (`Wood screw ~4x40 countersunk`) and `Size from` = `estimate`.
-- **Tags:** `Electronics` > `Op-amp`, `Capacitor`; `Fastener` > `Screw` (metric machine screws),
+- **Tags:** `Electronics` > `Op-amp`, `Capacitor`, `Connector`, `IC socket`, `Fuse holder`,
+  `LED holder`; `Fastener` > `Screw` (metric machine screws),
   `Wood screw` (also self-tapping), `Nail`, `Wall plug`, `Dowel`, `Hook`, `Cable clip`, `Nut`,
   `Washer`, `Standoff`, `Threaded insert`; `Plumbing`; `General`. Add a child tag per new kind of
   part rather than a new top-level tag.
