@@ -30,35 +30,18 @@ its picture.
 
 **2026-12-18: TLS is Let's Encrypt** (step 6, verified): no more browser warning, and the MCP
 works without a pinned CA on the desktop. `caddy-root.crt` removed from the repo. legolas's
-launcher no longer sets `SSL_CERT_FILE` (step 6d, 2026-12-18); the MCP there now waits on DNS
-(below).
+launcher no longer sets `SSL_CERT_FILE` (step 6d, 2026-12-18).
 
-**Open (Guillaume): on the LAN, the name can resolve to Home Assistant** (found 2026-12-18,
-changelog "legolas: two things block the MCP"). Pi-hole answers A locally (`.20.70`) but forwards
-every other type (AAAA, HTTPS, ...), which gets the public CNAME to `home.ledcom.fr`.
-systemd-resolved then follows the CNAME for the whole lookup and returns HA's `.20.60`. On
-legolas this blocks the MCP, even after the launcher fix.
+**2026-12-18: DNS fixed (verified).** Pi-hole has `local=/homebox.home.ledcom.fr/` in
+`misc.dnsmasq_lines` (set on its host with `pihole-FTL --config`; the web UI refuses this
+option). It answers every query for the name from its local record: A `.20.70`, other types
+empty. LAN clients no longer see the public CNAME. If the local record is renamed or removed,
+change or remove the line too. Details: changelog "DNS fixed".
 
-**Fix, prepared and tested 2026-12-18 (changelog "DNS fix prepared"), to apply on Pi-hole
-(Guillaume; "updated" 2026-12-18, but not in effect when checked, see changelog):** one dnsmasq line, `local=/homebox.home.ledcom.fr/`. Pi-hole then answers every
-query for this name itself, from its local record: A -> `.20.70`, any other type -> an empty
-answer, never forwarded. The public CNAME stays as it is (Let's Encrypt keeps following the WAN
-address). Pi-hole v6.9, so in `misc.dnsmasq_lines`, **on the Pi-hole host**: the web UI refuses
-this option ("can only be set in pihole.toml, through an environment variable or using
-pihole-FTL --config, not via the API").
-- First `sudo pihole-FTL --config misc.dnsmasq_lines`: the next command replaces the whole list,
-  so keep any line it shows. Then
-  `sudo pihole-FTL --config misc.dnsmasq_lines '["local=/homebox.home.ledcom.fr/"]'`.
-- If the lookups have not changed a few seconds later: `sudo systemctl restart pihole-FTL`
-  (a few seconds without DNS for the household).
-
-Then Claude checks from legolas: `dig AAAA` and `dig HTTPS` on the name via Pi-hole give
-`NOERROR` with no answer and the `aa` flag, `dig A` still gives `.20.70`, and after
-`resolvectl flush-caches`, `getent hosts homebox.home.ledcom.fr` gives `192.168.20.70`.
-The line answers from the local record, so the two go together: if the local record is renamed
-or removed, change or remove the line too. Fallback, not needed if this works: a plain A record
-at Gandi instead of the CNAME, as for `vpn.ledcom.fr` (kept by hand when the WAN address
-changes).
+**Open: restart the MCP on legolas** (`/mcp`, then reconnect `homebox`). The server still running
+there started before the launcher fix and keeps the old `SSL_CERT_FILE`. A fresh start with the
+launcher's environment works (changelog). Then the session workaround (`hbmcp.py`) is no longer
+needed.
 
 **Not done, by choice:** the test from outside the LAN (Caddy's `remote_ip` check).
 
@@ -545,7 +528,7 @@ Decided 2026-12-17 (first inventory: the workshop parts cupboard).
   Pi-hole's local `home.ledcom.fr` (HA, `.20.60`). `dig A` looks right, while `getent hosts`
   shows the address clients really use. This is the second time (see `vpn.ledcom.fr`,
   `home/network/changelog.md` 2026-10-30). The fix is `local=/<name>/` in Pi-hole's
-  `misc.dnsmasq_lines` (Status).
+  `misc.dnsmasq_lines`, set on the Pi-hole host (`pihole-FTL --config`); the web UI refuses it.
 - **When the MCP cannot connect, its functions still work from a script** (2026-12-18): import
   `homebox_mcp` from `~/.local/share/homebox-mcp` (legolas) with `HOMEBOX_URL` and `HOMEBOX_TOKEN`
   set, and call `create_item`, `attach_document`, `export_csv`... as plain functions. The API in

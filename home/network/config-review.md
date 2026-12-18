@@ -228,6 +228,31 @@ before 7.17, when every device was on `advanced` (formerly `enterprise`), and ap
 sniffer captures on the night of 2026-10-06 (`changelog.md`, S17). `/system/device-mode/print` was added to `dump-configs.sh` on 2026-10-30,
 so the next dump shows all five.
 
+### 45. Pi-hole sends forward lookups under `home.ledcom.fr` to public DNS, not to the router (low, found 2026-12-18)
+
+Found 2026-12-18, while checking the `homebox` `local=` line (`changelog.md`). From legolas
+(`192.168.10.94`):
+- `dig -x 192.168.10.94 @192.168.20.40` -> `legolas.home.ledcom.fr.`, so reverse lookups do
+  reach the router.
+- `dig A legolas.home.ledcom.fr @192.168.20.40` -> `NXDOMAIN`, authority `ledcom.fr SOA
+  ns1.gandi.net`, so the forward lookup went to public DNS.
+- `dig A legolas.home.ledcom.fr @192.168.10.1` -> `192.168.10.94`: the router has the lease name.
+- Names kept as Pi-hole local records (`router`, `switch-main`, `tv`) resolve.
+
+So the lease-script names can be reached only by reverse lookup, or by asking the router. The
+README's "DNS and NTP are self-contained" paragraph says otherwise, and so does its lesson on
+WireGuard endpoints ("forwards everything under it to the router, never to Gandi"). The likely
+cause is that Pi-hole's conditional forwarding (`dns.revServers`, v6 format
+`<enabled>,<cidr>,<server>[,<domain>]`) has no domain: only the domain part forwards names, the
+CIDR covers only reverse lookups. Not confirmed, since Pi-hole's config is not readable from
+here (`sudo pihole-FTL --config dns.revServers` on its host shows it). Side effect: every lookup
+of a lease name also goes out to Gandi.
+
+**Before adding the domain:** check the router's own upstream (`/ip/dns/print`, `servers=`). It
+was repointed to Pi-hole in Phase 3 (2026-09-08). If it is still Pi-hole, a name that neither
+knows would loop between the two. Nothing seems to rely on forward lookups of lease names, so
+this is not urgent.
+
 ### S22. ap-main's log reaches back less than a day (low, found 2026-10-28, fix applied 2026-10-28, to verify)
 
 ap-main's log uses the default 1000-line buffer. On 2026-10-28 at 17:40 it reached back only to

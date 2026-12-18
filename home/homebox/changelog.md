@@ -549,3 +549,25 @@ is checked from legolas with ordinary queries to Pi-hole, then tested on a local
   be set in pihole.toml, through an environment variable or using pihole-FTL --config, not via
   the API". So the change was never saved, which matches the checks above. The README's web UI
   path is removed; it now gives only the `pihole-FTL --config` commands on the Pi-hole host.
+
+## DNS fixed: Pi-hole answers `homebox.home.ledcom.fr` locally (2026-12-18)
+
+Guillaume set `misc.dnsmasq_lines` to `["local=/homebox.home.ledcom.fr/"]` with
+`pihole-FTL --config` on the Pi-hole host. Verified from legolas:
+- Via Pi-hole: A -> `192.168.20.70` (`aa`, TTL 0). AAAA, HTTPS, MX and TXT -> `NOERROR`, empty,
+  with no CNAME any more. The empty answers carry no `aa` flag, unlike what the README said to
+  expect; the README is corrected.
+- legolas: `resolvectl flush-caches`, then `getent hosts` and `resolvectl query` both give
+  `192.168.20.70`. They gave `.20.60` before.
+- Nothing else changed: `home` `.20.60`, `signaire` `.20.70`, `vpn` public, a public name
+  resolves.
+- End to end, no workaround: the MCP library from the legolas venv, with the launcher's
+  environment (no `SSL_CERT_FILE`) and the system resolver. The name resolves to `.20.70`, TLS
+  verifies against Let's Encrypt, and `inventory_stats` (304 items) and `get_item 000-169`
+  answer.
+- The session's MCP server still fails, with `CERTIFICATE_VERIFY_FAILED`. Its process started
+  at 20:58, before the launcher fix, and still has `SSL_CERT_FILE` set to the deleted
+  `caddy-root.crt`. It needs a restart (`/mcp`); that is open in README, Status.
+- Seen while checking: Pi-hole sends forward lookups of DHCP lease names to public DNS, not to
+  the router (`legolas.home.ledcom.fr` -> NXDOMAIN from Gandi's SOA; the router answers it).
+  Not caused by this line, which matches only `homebox`. Recorded as `home/network` finding 45.

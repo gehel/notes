@@ -5711,3 +5711,12 @@ dnsmasq 2.93), `local=/homebox.home.ledcom.fr/`, in `misc.dnsmasq_lines`. The le
 covers HTTPS records, not only AAAA. Tested on a local dnsmasq, **not applied yet** (Pi-hole is
 Guillaume's). Steps, checks and test: `home/homebox/README.md` (Status) and
 `home/homebox/changelog.md`. New lesson in this README.
+
+## Pi-hole: `local=/homebox.home.ledcom.fr/` applied and verified; finding 45 opened (2026-12-18)
+
+- Guillaume added the line with `pihole-FTL --config misc.dnsmasq_lines` on the Pi-hole host;
+  the web UI refuses this option. Verified from legolas: A `.20.70`, every other type empty, no
+  CNAME, and `getent hosts` gives `.20.70` after a cache flush. Other names are unchanged.
+  Details: `home/homebox/changelog.md`.
+- New finding 45 (`config-review.md`): Pi-hole sends forward lookups of DHCP lease names to
+  public DNS. Only reverse lookups reach the router. The README's DNS paragraph now points to it.
