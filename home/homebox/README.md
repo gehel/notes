@@ -20,16 +20,10 @@ read, write and photo upload all used.
 expects the `TMPDIR` line only; a legolas session wrote down `?no_tmp_dir=true` on the storage
 string without checking the Pi (changelog, "Photos attached"). Either works; record which is there.
 
-**Open: `Screws & nails` drawer, to check on site** (positions: see "Inventory conventions"; each
-item's photo in Homebox shows its bin). When one is answered, update the item, log it in
-`changelog.md`, and remove it here:
-- What is it: J7 (black plastic cylinders), F11 (thin pins with a round head), E10 (PC fan
-  screws?). G10: threaded at both ends (double-ended dowel screws)?
-- Thread size: J3, K3. Sticker hard to read: F8 (3x12 or 3x18?), bag in D11 (2x8?).
-- Sticker that does not match: H6 (says SX 8x40, holds 2 screws; are the plugs the ones in J8?).
-- No size at all: A9, A10, C11, E11.
-- A loose hook lies on the drawer front, outside the bins: probably from M9.
-- Sizes marked `~` are estimates.
+**Open: questions on the drawers (Guillaume)**, in [questions/questions.md](questions/questions.md):
+39 questions (`Screws & nails`, `M screws`, `Connectors`), one picture each, answered inline. When
+one is answered, Claude updates the item, logs it in `changelog.md`, and removes the question and
+its picture.
 
 **2026-12-18: TLS is Let's Encrypt** (step 6, verified): no more browser warning, and the MCP
 works without a pinned CA on the desktop. `caddy-root.crt` removed from the repo. **Open
@@ -47,31 +41,6 @@ launcher fix. Options:
   (`home/network/changelog.md`). Proven, but kept by hand when the WAN address changes.
 After either change, the CNAME stays cached up to 3 h (TTL 10800): flush Pi-hole, then check
 from legolas that `getent hosts homebox.home.ledcom.fr` returns `192.168.20.70`.
-
-**Open: `M screws` drawer, questions** (2026-12-18; one image with a tile per box:
-`ask-sheet-m-screws.jpg`, not committed). When one is answered, update the item, log it in
-`changelog.md`, and remove it here:
-- No sticker, what is it: E3 (pan heads, one reddish button head; leftovers?), G3 (domed screw,
-  two small brass screws), H3 (self-tapping for plastic? size), I3 (large bolts, M8-M12?), L6
-  (black wide flat heads), L8 (computer-case screws: 6-32 or M3?).
-- No sticker, size only: C7, D5 (nuts, M6?), B6 (nylock, M4?), K5 (thumb screws, M3?), L7 (M3?),
-  L9 (M3x40?), M8 (brass standoffs, M3x50?), M10 (length).
-- A7: sticker hidden in every photo.
-- K3, L3, M4, L5, M11: the stickers give only the length; thread assumed M3.
-- H5 read as `M5x60` (the 6 is odd; the screws look about as long as the M4x50 next to them).
-
-**Open: `Connectors` drawer, questions** (2026-12-18; `ask-sheet-connectors.jpg`, not committed).
-Same rule as above:
-- What is it: A2 to D2 (single-row strips, stickers 12, 8, 10, 15: kind, pin count?), B3 (black
-  right-angle blocks with gold blades: Deans?), H1 (XLR? male or female, pins), H10 (grey clips),
-  C7 (chrome rings and nuts).
-- Three boxes say DIP 28 (B4, D3, E3): what differs?
-- I4, H5 to I7: 2.5 mm model railway plugs and sockets, or 2 mm banana?
-- L7: the 2x4 and 2x5 female headers of M7 (nearly empty)?
-- Sizes: A7 and D7 (2 or 4 mm sockets), F11 and G11 (insulated 4 mm?), F2 and L5 (5x20 and
-  6.3x32 fuses?).
-- E4 and G9 panel connectors: which types (USB-A, HDMI, USB-C?).
-- E2 is empty but labelled `15`, like D2.
 
 **Not done, by choice:** the test from outside the LAN (Caddy's `remote_ip` check).
 
@@ -487,6 +456,11 @@ Decided 2026-12-17 (first inventory: the workshop parts cupboard).
 - **Drawers so far:** `Screws & nails`, the lowest one (inventoried from photos, 2026-12-17),
   `M screws` just above it (metric screws, nuts, washers, standoffs, inserts; 2026-12-18), and
   `Connectors` (2026-12-18). All three are 13 x 11. Use the drawer's name, not a number.
+- **Photos from Guillaume** (zips from the phone) go in `photos/`, which is gitignored: the
+  originals carry GPS EXIF. Only re-encoded crops are uploaded or committed.
+- **Questions on the inventory** go in `questions/questions.md`: one section per question, one
+  picture in `questions/<drawer>/` (map crop with the box framed in red, plus close-ups), and an
+  **Answer:** line that Guillaume fills in.
 - **Photos shot from the side:** both later drawers were photographed with the front (the drawer's
   label) on the left of the frame. Turn the photos 90° counter-clockwise so that the front is at
   the bottom, then grid them.

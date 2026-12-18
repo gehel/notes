@@ -420,3 +420,19 @@ Guillaume sent 26 photos of the drawer labelled "Connectors" (`connectors.zip`: 
   `.20.60`). Same pinned-module workaround.
 - **Questions** for Guillaume: `ask-sheet-connectors.jpg` (11 tiles, not committed). The list is in
   README, Status.
+
+## Drawer questions moved to `questions/`, photo zips to `photos/` (2026-12-18)
+
+Guillaume asked for a directory for the questions, with one `.md` file to answer inline and one
+picture per question.
+- `questions/questions.md`: 39 questions (14 `Screws & nails`, 14 `M screws`, 11 `Connectors`),
+  each with an **Answer:** line. They replace the three lists in README, Status, which now points
+  there. `M screws` H5 (`M5x60` or `M5x80`) became a question.
+- One picture per question in `questions/<drawer>/`, named after its positions. Each has the
+  drawer map cropped around the box, framed in red, then close-ups. For `Screws & nails`, the
+  original photos were deleted on 2026-12-17. Its pictures use the saved map, each item's photo
+  downloaded from Homebox, and two crops of the old `ask-sheet.jpg`: F8's sticker and the loose
+  hook. 39 JPEGs, 3 MB, none with EXIF.
+- Photo zips (Guillaume: keep them for now, do not commit): moved to `photos/` and renamed after
+  their drawer, `m-screws.zip` (was `Photos-1-001.zip`) and `connectors.zip`. New
+  `home/homebox/.gitignore` ignores `photos/`. `git check-ignore` confirms it.
