@@ -484,3 +484,25 @@ are unchanged.
   views, a box's code is now drawn on its front-left cell. The loose hook close-up was cut out of
   the previous `M9.jpg`, since `ask-sheet.jpg` was gone.
 - README: the position convention is rewritten; the examples now use the new codes.
+
+## Answers from Guillaume, second batch (2026-12-18)
+
+From `questions/questions.md` (new codes). Each item checked with `get_item` after the change:
+name, notes and fields as intended; position, tags, quantity and the other fields unchanged.
+- `M screws` K8, L8, M8, L7, M1: all M3. `Thread` = `M3` set, and the names now say M3
+  (`Standoff M3x40 nylon, white, female-female`, ...).
+- `M screws` H6: the sticker says M5x60, as already entered; notes updated.
+- `Connectors` A8, B10, C10, D10: 2.54 mm female headers, the sticker number is the pin count.
+  Renamed `Female header 1x12, 2.54 mm, black` and so on.
+- `Connectors` B9: HDMI adapters. Renamed `HDMI adapter, right-angle`.
+- `Connectors` DIP-28: D9 has round (turned) pins, the others are flat. Renamed with
+  `round pin` / `flat pin`. Guillaume: two of them "are probably the same and can be merged" at
+  the next reorg; keep notes. He wrote "D8 and E9", but D8 holds DIP-24 sockets and D9 is the
+  odd one out, so Claude read it as **B8** and E9. Noted on both items and in README, Status.
+- `Connectors` H11: XLR, male and female. Renamed `XLR connector, metal, male and female`.
+  Which is which and the pin count are still open (Guillaume will check), so the question stays
+  with only that part.
+- `Connectors` H5 to I7, I8: Märklin model train connectors. Renamed `Märklin connector, plug?,
+  <colour>`; plug or socket comes from the photos, not confirmed. The notes also say "Maerklin",
+  for searching.
+- `questions/`: the 6 answered questions and their pictures are removed, H11 is reduced; 29 left.

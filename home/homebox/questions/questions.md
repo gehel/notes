@@ -190,71 +190,14 @@ No stickers. Box M3 (1x2): long brass standoffs, M3x50? Box L3: long black butto
 
 **Answer:**
 
-### M screws: K8, L8, M8, L7, M1
-
-The stickers give only the length (40mm, 30mm, 30mm, 12mm; box M1 is 5mm). I assumed all M3: right?
-
-![K8, L8, M8, L7, M1](m-screws/K8-L8-M8-L7-M1.jpg)
-
-**Answer:**
-all M3
-
-### M screws: H6 (1x2)
-
-Sticker read as M5x60, but the 6 is drawn oddly. The screws look about as long as the M4x50 in G6 next to them. M5x60 or M5x80?
-
-![H6 (1x2)](m-screws/H6.jpg)
-
-**Answer:**
-
-M5x60
-
 ## Connectors
-
-### Connectors: A8, B10, C10, D10
-
-Single-row strips, stickers 12, 8, 10, 15 (E10 also says 15 and is empty). Female headers, SIL sockets? Is the number the pin count?
-
-![A8, B10, C10, D10](connectors/A8-B10-C10-D10.jpg)
-
-**Answer:**
-female header 2.54mm, number is the pin count
-
-### Connectors: B9 (2x1)
-
-Black right-angle blocks with flat gold contacts, one white. Which connector: Deans T-plug?
-
-![B9 (2x1)](connectors/B9.jpg)
-
-**Answer:**
-
-HDMI adapters
-
-### Connectors: B8, D9, E9
-
-Three boxes say DIP 28. What is the difference: narrow or wide, turned pin?
-
-![B8, D9, E9](connectors/B8-D9-E9.jpg)
-
-**Answer:**
-
-D8 and E9 are probably the same and can be merged (we'll do a reorg at some point, keep notes)
-
-
 
 ### Connectors: H11 (3x1)
 
-Long metal connectors with black strain relief. XLR? Male or female, how many pins?
+XLR, male and female (your answer, 2026-12-18; already in Homebox). Still open, for when you
+check: which are male, which female, and how many pins?
 
 ![H11 (3x1)](connectors/H11.jpg)
-
-**Answer:**
-
-### Connectors: H5 to I7, I8
-
-Small coloured plugs with a cross hole, and sleeves. 2.5 mm model railway connectors, or 2 mm banana? Which are plugs, which sockets?
-
-![H5 to I7, I8](connectors/H5-I7-I8.jpg)
 
 **Answer:**
 

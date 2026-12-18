@@ -21,9 +21,12 @@ expects the `TMPDIR` line only; a legolas session wrote down `?no_tmp_dir=true` 
 string without checking the Pi (changelog, "Photos attached"). Either works; record which is there.
 
 **Open: questions on the drawers (Guillaume)**, in [questions/questions.md](questions/questions.md):
-35 questions (`Screws & nails`, `M screws`, `Connectors`), one picture each, answered inline. When
+29 questions (`Screws & nails`, `M screws`, `Connectors`), one picture each, answered inline. When
 one is answered, Claude updates the item, logs it in `changelog.md`, and removes the question and
 its picture.
+
+**For the next reorg of the drawers (Guillaume, 2026-12-18):** merge `Connectors` B8 and E9
+(DIP-28 sockets, flat pins, probably the same part).
 
 **2026-12-18: TLS is Let's Encrypt** (step 6, verified): no more browser warning, and the MCP
 works without a pinned CA on the desktop. `caddy-root.crt` removed from the repo. **Open
