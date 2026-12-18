@@ -439,3 +439,15 @@ picture per question.
 - The three old question sheets (`ask-sheet.jpg`, `ask-sheet-m-screws.jpg`,
   `ask-sheet-connectors.jpg`, never committed) were deleted at Guillaume's request, since
   `questions/` replaces them.
+
+## Answers from Guillaume, first batch (2026-12-18)
+
+From `questions/questions.md`, `Screws & nails` (codes as they were before the renumbering below):
+- F11 (000-128): nails for hanging pictures or frames. Renamed `Nail ~20 mm picture-hanging pin,
+  round head`, with the answer in the notes.
+- E10 (000-120): PC fan screws. Renamed `Screw PC fan ~5x10, black`.
+- G10 (000-121): double-ended dowel screws, confirmed. Notes updated; the size stays an estimate.
+- F8 (000-098): the sticker says 3x12. Notes updated; the name already said 3x12.
+Verified with `get_item` on each: name, notes, fields, tags and quantity as intended.
+The 4 answered questions and their pictures were removed from `questions/` (35 left), at
+Guillaume's request.

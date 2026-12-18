@@ -21,7 +21,7 @@ expects the `TMPDIR` line only; a legolas session wrote down `?no_tmp_dir=true` 
 string without checking the Pi (changelog, "Photos attached"). Either works; record which is there.
 
 **Open: questions on the drawers (Guillaume)**, in [questions/questions.md](questions/questions.md):
-39 questions (`Screws & nails`, `M screws`, `Connectors`), one picture each, answered inline. When
+35 questions (`Screws & nails`, `M screws`, `Connectors`), one picture each, answered inline. When
 one is answered, Claude updates the item, logs it in `changelog.md`, and removes the question and
 its picture.
 

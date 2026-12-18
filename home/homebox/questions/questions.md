@@ -19,30 +19,6 @@ Short, thick-walled black plastic cylinders. What are they?
 
 **Answer:**
 
-### Screws & nails: F11
-
-About 7 thin pins with a round head, about 20 mm. Nails, or something else?
-
-![F11](screws-and-nails/F11.jpg)
-
-**Answer:**
-
-### Screws & nails: E10
-
-About 5 black screws with a coarse thread, about 5x10. PC fan screws?
-
-![E10](screws-and-nails/E10.jpg)
-
-**Answer:**
-
-### Screws & nails: G10 (1x2)
-
-No head: wood thread and a point at both ends. Double-ended dowel screws (hanger bolts), about 7x70?
-
-![G10 (1x2)](screws-and-nails/G10.jpg)
-
-**Answer:**
-
 ### Screws & nails: J3 (1x2)
 
 Female pipe couplings, brass hex and round steel. Thread size?
@@ -56,14 +32,6 @@ Female pipe couplings, brass hex and round steel. Thread size?
 Male hex nipples. Thread size?
 
 ![K3 (1x2)](screws-and-nails/K3.jpg)
-
-**Answer:**
-
-### Screws & nails: F8
-
-The sticker was corrected by hand: 3x12 or 3x18?
-
-![F8](screws-and-nails/F8.jpg)
 
 **Answer:**
 
