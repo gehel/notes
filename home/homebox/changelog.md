@@ -582,3 +582,67 @@ H6` with today's notes. Both blockers found earlier that day (launcher, DNS) are
 out to be this session's own `claude` process, the same as the new server's, so it was the stale
 copy left behind by the reconnect, not another session's. Stopped with `kill` at Guillaume's
 request; afterwards only the new server remained, and `inventory_stats` still answered.
+
+## `Electronics`, `Switches` and `Tools & Batteries` photos received (2026-12-19)
+
+Guillaume added `electronics.zip` (33 photos) and `switches.zip` (26 photos) to `home/homebox/`,
+then `tools-batteries.zip` (27 photos, drawer "Tools & Batteries") and `ics-components.zip` (52
+photos, drawer "ICs & Components"). Moved to `photos/` (gitignored, `git check-ignore` confirms all
+four), names unchanged since they already name the drawer. Extracted to the session scratchpad
+only.
+
+## `Electronics` drawer created in Homebox (2026-12-19)
+
+From `electronics.zip` (one overview and 32 close-ups). Same method as `Connectors`. CSV export
+taken first: 317 rows.
+- **Orientation:** the overview was shot with the front (the label) on the left and turned 90°.
+  The close-ups already have the front at the bottom.
+- **New location** `Workshop / Parts cupboard / Electronics`. Its description holds the grid, the
+  empty boxes A8, B8 (sticker `Dallas 18B20`) and L4 (sticker `Green`), and the two things lying
+  loose on the drawer front. The map is attached as primary.
+- **New tags** under `Electronics`: `Dev board`, `Module`, `Sensor`, `Display`, `LED`, `Relay`,
+  `Switch`, `Potentiometer`, `Audio`, `Cable`, `Crystal`, `Resistor`, `Antenna`, `Motor`,
+  `Heatsink`, `Fuse`, `Power`. Under `General`: `RC model`. (Some are only used by `Switches`.)
+- **90 items** (000-350 to 000-439) in 87 boxes plus the 3 empty ones: 51 `1x1`, 19 `1x2`, 6 `2x1`,
+  5 `2x2`, 5 `1x3`, 1 `1x4`, for 143 cells. C1, J1 and L1 each hold two different things, so they
+  have two items each. Part numbers from stickers and board markings are in the model field.
+  Quantities only where the photos allow a count (Pico W 5, Pico 3, Pi Zero 4, lasers 2, 2 stray
+  LEDs). 24 items are "To identify" or "To confirm".
+- **Photos:** one primary photo per item, titled `Bin <position>`, cropped from the turned
+  overview and re-encoded with no EXIF.
+
+## `Switches` drawer created in Homebox (2026-12-19)
+
+From `switches.zip` (one overview and 25 close-ups), same method. Overview and close-ups were
+shot with the front on the left, and both were turned 90°.
+- **New location** `Workshop / Parts cupboard / Switches` (000-440). Its description holds the grid,
+  the cells with no box (A11-D11, G4-G5, H10-I11 with a loose coil of copper wire, K10-L10, L6,
+  M5, M7, M11), and a warning: at the back right (columns J-M, rows 8-11) and for E7 and F9 the
+  boxes are not seated on the grid and stick out behind it, so codes there are approximate. On
+  the map and in the crops, those boxes are framed where they really are, not on their cells.
+- **72 items** (000-441 to 000-512) in 71 boxes: 39 `1x1`, 13 `1x2`, 6 `1x3`, 5 `3x1`, 3 `2x1`,
+  2 `2x2`, 1 each of `4x1`, `1x5`, `2x3`. A2 holds two kinds (slide switches; bags of nuts and
+  washers), so two items. Tags: 31 `Switch`, 16 `Connector` (headers, XT60, JST, jacks, screw
+  terminals), 8 `RC model` (RC car and plane parts), plus `Nut`/`Washer` for the panel hardware.
+  `Size from`: 7 stickers (header pin counts, tactile switch heights 15/20/25 mm), 2 estimates.
+  14 items are "To identify" or "To confirm".
+- **One API error:** the update for the first A2 item (000-454) got an HTTP 500 (`Unknown Error`),
+  after the entity was created but before its fields were set, which stopped the run. GET
+  showed the entity with only its name and parent. The same PUT, run again by hand, succeeded,
+  so the error was transient. The photo was then attached and the run resumed. The script now
+  retries a failed PUT up to 3 times, since PUT is idempotent. No other error.
+- **Verified (both drawers):** CSV export after. Rows went from 317 to 481, and none of the old
+  rows changed. The 164 new rows (2 locations, 162 items) match the planned tables on name,
+  notes, model, location, tag, quantity, `Position`, `Box` and `Size from`. Each item has exactly
+  1 photo, primary, titled `Bin <position>`. All 162 photos and both maps were downloaded again,
+  and each is byte-identical to the uploaded file. None of the 160 local crops has EXIF.
+  `inventory_stats`: 466 items, 15 locations, 43 tags. `list_tags`: the 17 new tags have
+  `Electronics` as parent, `RC model` has `General`. The Electronics location is 000-349.
+
+## Questions for `Electronics` and `Switches` (2026-12-19)
+
+26 new questions in `questions/questions.md` (17 `Electronics`, 9 `Switches`), which now holds 55.
+They cover every item marked "To identify". Pictures in `questions/electronics/` and
+`questions/switches/` (26 JPEGs, 2.8 MB, none with EXIF): map crop with the boxes framed in red,
+then crops of the close-ups. The question on the things lying loose on the `Electronics` front
+uses a crop of the overview. README: Status count and "Drawers so far" updated.

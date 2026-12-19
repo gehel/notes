@@ -21,7 +21,8 @@ expects the `TMPDIR` line only; a legolas session wrote down `?no_tmp_dir=true` 
 string without checking the Pi (changelog, "Photos attached"). Either works; record which is there.
 
 **Open: questions on the drawers (Guillaume)**, in [questions/questions.md](questions/questions.md):
-29 questions (`Screws & nails`, `M screws`, `Connectors`), one picture each, answered inline. When
+55 questions (`Screws & nails`, `M screws`, `Connectors`, `Electronics`, `Switches`), one picture
+each, answered inline. When
 one is answered, Claude updates the item, logs it in `changelog.md`, and removes the question and
 its picture.
 
@@ -457,8 +458,10 @@ Decided 2026-12-17 (first inventory: the workshop parts cupboard).
 - **In the MCP, use the asset ID or the full name with its position**: the same part can be in two
   bins.
 - **Drawers so far:** `Screws & nails`, the lowest one (inventoried from photos, 2026-12-17),
-  `M screws` just above it (metric screws, nuts, washers, standoffs, inserts; 2026-12-18), and
-  `Connectors` (2026-12-18). All three are 13 x 11. Use the drawer's name, not a number.
+  `M screws` just above it (metric screws, nuts, washers, standoffs, inserts; 2026-12-18),
+  `Connectors` (2026-12-18), `Electronics` and `Switches` (2026-12-19). All are 13 x 11. Use the
+  drawer's name, not a number. Photos received, not inventoried yet: `Tools & Batteries`,
+  `ICs & Components` (2026-12-19).
 - **Photos from Guillaume** (zips from the phone) go in `photos/`, which is gitignored: the
   originals carry GPS EXIF. Only re-encoded crops are uploaded or committed.
 - **Questions on the inventory** go in `questions/questions.md`: one section per question, one

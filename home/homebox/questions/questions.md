@@ -248,3 +248,227 @@ Panel fuse holders. F9 for 5x20 mm fuses and L6 for 6.3x32 mm?
 ![F9 and L6 (1x2 each)](connectors/F9-L6.jpg)
 
 **Answer:**
+
+## Electronics
+
+### Electronics: A1 and B1 (1x2 each)
+
+About six small boards in each box, stacked between black foam pads. What are they?
+
+![A1 and B1 (1x2 each)](electronics/A1-B1.jpg)
+
+**Answer:**
+
+### Electronics: C1 (1x2)
+
+Two things: a small display with a flex cable and a white 4-pin connector, and a metal-can module
+marked "HuiLy HLJ-6115ANL" with a U.FL pigtail. What are they?
+
+![C1 (1x2)](electronics/C1.jpg)
+
+**Answer:**
+
+### Electronics: A3 (1x2)
+
+A black USB-A plug device and a black foam pad. What is it?
+
+![A3 (1x2)](electronics/A3.jpg)
+
+**Answer:**
+
+### Electronics: D3
+
+Yellow parts with legs, wrapped in bubble wrap. What are they?
+
+![D3](electronics/D3.jpg)
+
+**Answer:**
+
+### Electronics: B6 and C6
+
+B6: a small green board with a 16-pin SOIC chip, a mounting tab and red/black leads. C6: black
+boards with angled pin headers. What are they?
+
+![B6 and C6](electronics/B6-C6.jpg)
+
+**Answer:**
+
+### Electronics: D7
+
+Small boards with a green 2-pin terminal block, in bubble wrap. INA219 current sensors?
+
+![D7](electronics/D7.jpg)
+
+**Answer:**
+
+### Electronics: E4
+
+Small boards with a camera lens, and flat ribbon cables. ESP32-CAM, Raspberry Pi camera, other?
+
+![E4](electronics/E4.jpg)
+
+**Answer:**
+
+### Electronics: E3 (2x1)
+
+Four Raspberry Pi Zero boards. Zero, Zero W or Zero 2 W?
+
+![E3 (2x1)](electronics/E3.jpg)
+
+**Answer:**
+
+### Electronics: A9 (2x2)
+
+About five black panel-mount housings with a red window. Digital panel meters (volt, amp)?
+
+![A9 (2x2)](electronics/A9.jpg)
+
+**Answer:**
+
+### Electronics: E11
+
+Black aluminium heatsinks, but the sticker seems to say "ESP-WROOM 32". Is the sticker old, or
+did the heatsinks end up in the wrong box?
+
+![E11](electronics/E11.jpg)
+
+**Answer:**
+
+### Electronics: I1 and J11
+
+Purple sensor boards. I1 has a sticker "... Pressure+Temp" (first line unreadable); J11 has no
+sticker but similar boards with CSB/SDO pins. BMP280, BME280, other?
+
+![I1 and J11](electronics/I1-J11.jpg)
+
+**Answer:**
+
+### Electronics: J1 (2x2)
+
+YHDC current transformers (TA17-03?) with 3-wire cables, and a white ElecFreaks board dated
+12/08/2011. What is the board, and does it go with the transformers?
+
+![J1 (2x2)](electronics/J1.jpg)
+
+**Answer:**
+
+### Electronics: L1 (1x2)
+
+With the rainbow jumper wires: a red board with a 2x3 header and a white 4-pin connector, and a
+white 6-pin connector. What is the red board?
+
+![L1 (1x2)](electronics/L1.jpg)
+
+**Answer:**
+
+### Electronics: J3 (1x2)
+
+Flat black holders with red/black leads ending in small 2-pin plugs, on cardboard. Battery
+holders? Which size?
+
+![J3 (1x2)](electronics/J3.jpg)
+
+**Answer:**
+
+### Electronics: L6 and M4 (1x2 each)
+
+Stickers "Red+Green" (L6) and "Red+Blue" (M4). Bicolour LEDs, or two colours mixed?
+
+![L6 and M4 (1x2 each)](electronics/M4-L6.jpg)
+
+**Answer:**
+
+### Electronics: I4 and I5
+
+Clear LEDs with no sticker. What colour?
+
+![I4 and I5](electronics/I4-I5.jpg)
+
+**Answer:**
+
+### Electronics: loose on the drawer front
+
+Lying on the front of the drawer, outside the grid: a silver anti-static bag with a red board
+(marked "MEGA 2560 PRO"?), and a black display frame with an orange flex cable. Do they belong
+in a box of this drawer, or somewhere else?
+
+![loose on the drawer front](electronics/front.jpg)
+
+**Answer:**
+
+## Switches
+
+### Switches: A1 and B1
+
+A1: small black switches with PCB pins. B1: black round parts with lugs (coin-cell holders?).
+What are they?
+
+![A1 and B1](switches/A1-B1.jpg)
+
+**Answer:**
+
+### Switches: A2 (4x1)
+
+At the left end of the box, black switches with pins (slide switches?), next to bags of nuts and
+washers. What are they?
+
+![A2 (4x1)](switches/A2.jpg)
+
+**Answer:**
+
+### Switches: D3
+
+Black plastic parts (rings or knobs?). What are they?
+
+![D3](switches/D3.jpg)
+
+**Answer:**
+
+### Switches: E2
+
+Black parts, one with a metal ring. Knobs, grommets, DC jacks?
+
+![E2](switches/E2.jpg)
+
+**Answer:**
+
+### Switches: A6 and B6
+
+Small adapter boards, purple (A6) and red (B6). What are they?
+
+![A6 and B6](switches/A6-B6.jpg)
+
+**Answer:**
+
+### Switches: A7
+
+Black plastic parts. Servo horns, RC parts, other?
+
+![A7](switches/A7.jpg)
+
+**Answer:**
+
+### Switches: B9 (1x2)
+
+A plastic bag of white/clear parts. What is in it?
+
+![B9 (1x2)](switches/B9.jpg)
+
+**Answer:**
+
+### Switches: H9 (2x1)
+
+Dark olive 3D-printed parts: a gear, levers and links. What are they from?
+
+![H9 (2x1)](switches/H9.jpg)
+
+**Answer:**
+
+### Switches: J11 and K11
+
+Small black and silver parts with pins (slide switches, jacks?). Both boxes stick out at the back
+of the grid. What are they?
+
+![J11 and K11](switches/J11-K11.jpg)
+
+**Answer:**
