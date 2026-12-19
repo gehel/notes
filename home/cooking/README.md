@@ -71,7 +71,8 @@ constraint yet.
   `*(restes)*`), dry runs unless given `--apply`. The meal plan keeps lunch/dinner and each
   line's text. Its shopping list is `Courses`: set
   `MEALIE_SHOPPING_LIST=Courses` for `shop`, since Mealie has other lists too. `shop --have "Oignon,Beurre"` leaves off the
-  list the `Article`s already in the house, for that run only; `PANTRY` staples (salt, oil,
+  list the `Article`s already in the house, for that run only; `--scale 2` multiplies the quantities, for guests (one run per
+  meal when the meals need different scales). `PANTRY` staples (salt, oil,
   dried spices…) are never added. A non-recipe item (lessive…) is a Mealie food too: add it
   to `mealie-catalog.json` (label `Foyer` for household goods) before putting it on the
   list. The token is `MEALIE_TOKEN`: the nono sandbox sets it from the keyring entry
