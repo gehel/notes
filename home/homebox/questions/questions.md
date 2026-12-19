@@ -472,3 +472,81 @@ of the grid. What are they?
 ![J11 and K11](switches/J11-K11.jpg)
 
 **Answer:**
+
+## Tools & Batteries
+
+### Tools & Batteries: A3 (1x2)
+
+Battery leaflets (safety text) and white folded items. What are the white items, and should the
+leaflets stay?
+
+![A3 (1x2)](tools-batteries/A3.jpg)
+
+**Answer:**
+
+### Tools & Batteries: A5
+
+A small bag of tiny parts with red and blue ends. What are they?
+
+![A5](tools-batteries/A5.jpg)
+
+**Answer:**
+
+### Tools & Batteries: C4 and C5
+
+C4: long brass pins, threaded at one end, pointed or stepped at the other: heat-set insert tips
+for a soldering iron? C5: brass knurled parts and pins: heat-set inserts? Which sizes?
+
+![C4 and C5](tools-batteries/C4-C5.jpg)
+
+**Answer:**
+
+### Tools & Batteries: F3
+
+Two small clear cases, each with a dark triangular part. Blades? For what?
+
+![F3](tools-batteries/F3.jpg)
+
+**Answer:**
+
+### Tools & Batteries: G2
+
+Many silver parts: a round flange and a pointed, fluted body. Rivets? Wall anchors? Size?
+
+![G2](tools-batteries/G2.jpg)
+
+**Answer:**
+
+### Tools & Batteries: G10
+
+A threaded metal fitting in an orange plastic part. What is it?
+
+![G10](tools-batteries/G10.jpg)
+
+**Answer:**
+
+### Tools & Batteries: K6
+
+Four red boxes marked "10 pieces", and a stack of thin blades in paper. Razor blades, scalpel
+blades?
+
+![K6](tools-batteries/K6.jpg)
+
+**Answer:**
+
+### Tools & Batteries: K7 (1x4)
+
+About four thin black rods, ~150 mm, maybe serrated. Saw blades, carbon rods, other?
+
+![K7 (1x4)](tools-batteries/K7.jpg)
+
+**Answer:**
+
+### Tools & Batteries: tap wrench on the drawer front
+
+A T-handle tap wrench lies loose on the front of the drawer, outside the grid, in front of J1-L1.
+Does it belong in this drawer (with the taps in I1?) or somewhere else?
+
+![tap wrench on the drawer front](tools-batteries/tap-wrench.jpg)
+
+**Answer:**

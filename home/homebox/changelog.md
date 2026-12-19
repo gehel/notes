@@ -646,3 +646,32 @@ They cover every item marked "To identify". Pictures in `questions/electronics/`
 `questions/switches/` (26 JPEGs, 2.8 MB, none with EXIF): map crop with the boxes framed in red,
 then crops of the close-ups. The question on the things lying loose on the `Electronics` front
 uses a crop of the overview. README: Status count and "Drawers so far" updated.
+
+## `Tools & Batteries` drawer created in Homebox (2026-12-19)
+
+From `tools-batteries.zip` (one overview and 26 close-ups), same method. Overview and close-ups
+were shot with the front on the left, and both were turned 90°. The drawer's label reads "Tools &
+batteries"; the location uses Guillaume's spelling, `Tools & Batteries`.
+- **New location** `Workshop / Parts cupboard / Tools & Batteries` (000-513). Its description holds
+  the grid, the cells with no box (D10-F11, G11, H11, L10, M10, K5), the I11 box sticking out at
+  the back, and a T-handle tap wrench lying loose on the drawer front (in front of J1-L1).
+- **New tags** under `Electronics`: `Battery`, `Soldering`, `Memory card`. Under `General`:
+  `Tool`, `Bit`, `Blade`, `Marker`, `Adhesive`, `Abrasive`, `3D printing`.
+- **66 items** (000-514 to 000-579) in 66 boxes: 30 `1x1`, 15 `1x2`, 7 `1x3`, 6 `1x4`, 4 `3x1`,
+  and one each of `2x1`, `2x2`, `4x1`, `5x1` (the glue sticks), for 143 cells with the 11 bare
+  ones. Many boxes are 3D-printed holders (batteries, bits, nozzles). 16 items are "To identify"
+  or "To confirm".
+- **Two transient API errors:** HTTP 500 on the update of 000-531 (M2) and of 000-579 (I11). The
+  script's retry (added for `Switches`) redid the PUT and it went through both times.
+- **Verified:** export before (481 rows, the one taken after `Switches`) and after (548 rows).
+  None of the old rows changed. The 67 new rows match the planned table. Each item has exactly 1
+  photo, primary, titled `Bin <position>`. The 66 photos and the map were downloaded again and are
+  byte-identical. No EXIF in the 67 files. `inventory_stats`: 532 items, 16 locations, 53 tags.
+  The 10 new tags have the intended parents.
+
+## Questions for `Tools & Batteries` (2026-12-19)
+
+9 new questions in `questions/questions.md` (64 in all): the 9 boxes marked "To identify" (C4 and
+C5 share one) and the tap wrench lying on the drawer front. Pictures in
+`questions/tools-batteries/` (9 JPEGs, 0.8 MB, no EXIF). README: Status count and "Drawers so far"
+updated.
