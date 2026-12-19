@@ -550,3 +550,51 @@ Does it belong in this drawer (with the taps in I1?) or somewhere else?
 ![tap wrench on the drawer front](tools-batteries/tap-wrench.jpg)
 
 **Answer:**
+
+## ICs & Components
+
+### ICs & Components: A1
+
+One 8-pin DIP chip. The label reads "MCP 6022". Is it an MCP6022, or more MCP6002 like the box in
+J4?
+
+![A1](ics-components/A1.jpg)
+
+**Answer:**
+
+### ICs & Components: L1
+
+About 15 TO-92 parts. The label reads "J113 PNP", but J113 is an N-channel JFET, and K2 holds
+"J113 N-JFET". What are these: a P-channel JFET (J175, J176?), a PNP transistor, or more J113?
+
+![L1](ics-components/L1.jpg)
+
+**Answer:**
+
+### ICs & Components: L8 (1x2)
+
+Two or three gold aluminium-clad power resistors with mounting tabs, no label on the box. Which
+values and wattage?
+
+![L8 (1x2)](ics-components/L8.jpg)
+
+**Answer:**
+
+### ICs & Components: A10
+
+TO-220 regulators. The label reads "L7?12CV linear reg", next to B10 "L7812CV". Is A10 the -12 V
+L7912CV?
+
+![A10](ics-components/A10.jpg)
+
+**Answer:**
+
+### ICs & Components: IC tubes on the drawer front
+
+Two IC shipping tubes lie loose on the front of the drawer, outside the grid: one full of black
+DIP chips (left) and a Texas Instruments one with more DIPs. Which chips, and should they get an
+item (or a box)?
+
+![IC tubes on the drawer front](ics-components/front.jpg)
+
+**Answer:**

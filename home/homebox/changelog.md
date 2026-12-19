@@ -675,3 +675,50 @@ batteries"; the location uses Guillaume's spelling, `Tools & Batteries`.
 C5 share one) and the tap wrench lying on the drawer front. Pictures in
 `questions/tools-batteries/` (9 JPEGs, 0.8 MB, no EXIF). README: Status count and "Drawers so far"
 updated.
+
+## `ICs & Components` drawer created in Homebox (2026-12-19)
+
+From `ics-components.zip` (an overview, a portrait shot of the front-left corner and 50
+close-ups), same method. The overview was turned 90°; the close-ups were shot from the front and
+needed no turn. Every box has a handwritten label on its back wall, so item names follow the
+labels. The labels use an N-like glyph for µ ("15µF", "10µF 16V radial"), with n written
+lowercase ("47nF"). The grid is not square on the photo, because columns widen to the right and
+rows grow towards the front. It was fitted from measured column and row boundaries, with rows
+interpolated from left to right.
+- **New location** `Workshop / Parts cupboard / ICs & Components` (000-580). Its description
+  holds:
+  - the grid;
+  - the six two-compartment boxes (A11, A3, C1, E1, H9, I9), each with one item per compartment;
+  - the two empty compartments (A11 LM2576T 3.3V, A3 S9012);
+  - the cells with no box (B11-M11, J10-M10);
+  - the IC shipping tubes lying along the drawer front.
+- **New tags** under `Electronics`: `Transistor`, `IC` (logic, timers, MCU, drivers), `Regulator`
+  (regulators, references, charge pumps, DC-DC controllers) and `Inductor`. The BBD delay chips,
+  the PT2399, the NE571 and the LM386 went under the existing `Audio` tag.
+- **127 items** (000-581 to 000-707) in 123 boxes: 119 `1x1` and four `1x2` (F9 solar power
+  manager board, L4 N556, L6 10 µF non-polar, L8 power resistors). That makes 143 cells with the
+  16 bare ones. By tag:
+  - Transistor 34;
+  - Capacitor 23;
+  - IC 21;
+  - Op-amp 17;
+  - Regulator 16;
+  - Audio 6;
+  - Power 3;
+  - Sensor 2 and Inductor 2;
+  - Relay, Resistor and Module 1 each.
+
+  4 items are "To identify": A1, L1, L8 and A10.
+- **One transient API error:** HTTP 500 on the update of 000-705 (H10). The retry went through.
+- **Verified:** export before (548 rows, the one taken after `Tools & Batteries`) and after (676
+  rows). None of the old rows changed. The 128 new rows match the planned table. Each item has
+  exactly 1 photo, primary, titled `Bin <position>`. The 123 box photos and the map were
+  downloaded again and are byte-identical. No EXIF in the 124 files. `inventory_stats`: 659 items,
+  17 locations, 57 tags. The 4 new tags have `Electronics` as parent (checked with `list_tags`).
+
+## Questions for `ICs & Components` (2026-12-19)
+
+5 new questions in `questions/questions.md` (69 in all): the 4 boxes marked "To identify" (A1,
+L1, L8, A10), and the two IC tubes full of DIP chips lying on the drawer front. Pictures in
+`questions/ics-components/` (5 JPEGs, 0.45 MB, no EXIF). README: Status count and "Drawers so
+far" updated.
