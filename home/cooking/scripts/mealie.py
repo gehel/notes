@@ -6,7 +6,7 @@ Usage:
   mealie.py sync-catalog [--apply]
   mealie.py sync-recipes [--apply] [recipes/x.md ...]
   mealie.py sync-plan [--prune] [--apply]
-  mealie.py shop [--apply] [--have A,B] DATE|recipes/x.md ...
+  mealie.py shop [--apply] [--have A,B] [--scale N] DATE|recipes/x.md ...
 
 pull writes a read-only snapshot of Mealie to mealie/ (gitignored) and
 prints a summary.
@@ -44,7 +44,9 @@ planning.md: a day gives all its recipes, except the meals marked
 "(restes)". Mealie adds the quantities to the items already on the
 list, so do not run shop twice for the same meal. --have "Oignon,Beurre"
 gives the Articles that are already in the house: shop does not add them
-for this run.
+for this run. --scale 2 multiplies the quantities of every recipe of the
+run (Mealie's recipe scale), for guests: run shop once per meal when the
+meals need different scales.
 
 The write commands only print what they would do, unless --apply is
 given.
@@ -650,9 +652,9 @@ def managed(summaries):
     return by_file
 
 
-def describe(i):
+def describe(i, scale=1):
     unit = f" {i['unit']['name']}" if i["unit"] else ""
-    qty = f"{i['quantity']:g}{unit} " if i["quantity"] is not None else ""
+    qty = f"{i['quantity'] * scale:g}{unit} " if i["quantity"] is not None else ""
     note = f" — {i['note']}" if i["note"] else ""
     return f"{qty}{i['food']['name']}{note}"
 
@@ -871,10 +873,10 @@ def cmd_shop(api, args):
         keep = [i for i in parsed["recipeIngredient"]
                 if not i["optional"] and i["article"].casefold() not in PANTRY
                 and i["article"].casefold() not in have]
-        print(f"{recipe['name']}:")
+        print(f"{recipe['name']}" + (f" ×{args.scale:g}:" if args.scale != 1 else ":"))
         for i in keep:
-            print(f"  {describe(i)}")
-        bulk.append({"recipeId": recipe["id"], "recipeIncrementQuantity": 1,
+            print(f"  {describe(i, args.scale)}")
+        bulk.append({"recipeId": recipe["id"], "recipeIncrementQuantity": args.scale,
                      "recipeIngredients": [to_api(i) for i in keep]})
     warn_unused_on_hand(have, have_used)
     print(f"→ shopping list '{target['name']}'")
@@ -935,6 +937,8 @@ def main():
     p = sub.add_parser("shop")
     p.add_argument("--apply", action="store_true")
     p.add_argument("--have", metavar="A,B", help="Articles already in the house, not to add")
+    p.add_argument("--scale", type=float, default=1,
+                   help="multiply the recipes' quantities (guests)")
     p.add_argument("what", nargs="+")
     args = parser.parse_args()
     api = Api()
