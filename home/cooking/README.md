@@ -72,7 +72,8 @@ constraint yet.
   line's text. Its shopping list is `Courses`: set
   `MEALIE_SHOPPING_LIST=Courses` for `shop`, since Mealie has other lists too. `shop --have "Oignon,Beurre"` leaves off the
   list the `Article`s already in the house, for that run only; `--scale 2` multiplies the quantities, for guests (one run per
-  meal when the meals need different scales). `PANTRY` staples (salt, oil,
+  meal when the meals need different scales), and `shop --remove` with the same `--scale` takes
+  a dropped meal's recipe back off the list. `PANTRY` staples (salt, oil,
   dried spices…) are never added. A non-recipe item (lessive…) is a Mealie food too: add it
   to `mealie-catalog.json` (label `Foyer` for household goods) before putting it on the
   list. The token is `MEALIE_TOKEN`: the nono sandbox sets it from the keyring entry
@@ -159,6 +160,8 @@ constraint yet.
 | [Curry de butternut et tofu, tomate et coco](recipes/curry-butternut-tofu.md) | Yes (without the rice) | Baseline |
 | [Risotto au citron](recipes/risotto-au-citron.md) | No — rice (lunch dish) | Baseline |
 | [Escalopes de poulet](recipes/escalopes-de-poulet.md) | Yes | Baseline |
+| [Gratin de spätzli au lard](recipes/gratin-de-spatzli-au-lard.md) | No — spätzli (lunch dish) | Baseline |
+| [Riz au lait au lait de coco](recipes/riz-au-lait-coco.md) | No — rice and sugar (dessert) | Baseline |
 
 ## Conventions
 
@@ -171,7 +174,10 @@ constraint yet.
   without `--apply` to see which names Mealie doesn't know yet.
 - **Quantities in grams or millilitres, never "boîte"** (Guillaume, 2026-12-10): canned and
   packed goods take a weight or a volume, e.g. `- Tomates en morceaux : 800 g`.
-- **Planning a meal:** add it to `planning.md`, then `mealie.py sync-catalog --apply` if a
+- **Propose first, then write to Mealie** (Guillaume, 2026-12-19): give him the menu and the
+  shopping changes, and touch Mealie (plan, recipes, catalog, `Courses`) only after his OK.
+  Local drafts (recipe files) are fine before that.
+- **Planning a meal:** once agreed, add it to `planning.md`, then `mealie.py sync-catalog --apply` if a
   recipe brings a new `Article`, `sync-recipes --apply` for any new recipe,
   `sync-plan --apply`, and `shop DATE --apply` if it needs shopping. Run `pull` first:
   the family also edits the planner and the shopping list in the app. A planner change made

@@ -304,19 +304,21 @@ repas. Le bilan de chaque repas va dans l'`## Historique` de la recette.
 ## 2026-12-19 sam
 
 - midi : Guillaume seul — rien à planifier.
-- soir : [saumon au four et brocoli](recipes/saumon-brocoli.md) (~650 g, 2 têtes de
-  brocoli), [pommes de terre bouillies](recipes/pommes-de-terre-bouillies.md) pour France et
-  les enfants. Rapide et léger, du poisson entre deux repas végétariens.
+- soir : [œufs au plat](recipes/oeufs-brunch.md) (8 : 3 pour Guillaume, 2 pour France, 2 pour
+  Oscar, 1 pour Augustin), [carottes rôties](recipes/carottes-roties.md) (~1 kg),
+  [pommes de terre bouillies](recipes/pommes-de-terre-bouillies.md) pour France et les
+  enfants. En dessert, [riz au lait de coco](recipes/riz-au-lait-coco.md) pour France et les
+  enfants (recette ×2, 8 ramequins : le reste pour dimanche midi), à lancer l'après-midi.
 
 ## 2026-12-20 dim
 
-- midi : avec une amie et sa fille, 6 personnes :
-  [filet mignon de porc, carottes et panais rôtis](recipes/filet-mignon-porc-carottes-panais.md)
-  (recette ×2 : ~1,2 kg de filet, deux filets frais), [spätzli](recipes/spatzli.md) pour tout le
-  monde (×2 : 600 g de farine, 6 œufs). Lancer le bain sous vide vers 10 h 30.
-- soir : [curry de butternut et tofu](recipes/curry-butternut-tofu.md) pour 6 (recette ×2 :
-  2 butternuts, ~900 g de tofu), [riz](recipes/riz.md) pour les cinq autres (3 mesures).
-  Toujours avec l'amie et sa fille.
+- midi : avec une amie et sa fille (3–4 ans, pas comptée), 5 personnes :
+  [gratin de spätzli au lard](recipes/gratin-de-spatzli-au-lard.md), sans crème, avec une
+  grande conserve de petits pois et carottes, [spätzli](recipes/spatzli.md) de la recette de
+  base (500 g de farine, 5 œufs). En dessert, le reste du riz au lait de samedi.
+- soir : [curry de butternut et tofu](recipes/curry-butternut-tofu.md) (recette ×2 :
+  2 butternuts, ~900 g de tofu), [riz](recipes/riz.md) pour les autres (3 mesures). Toujours
+  avec l'amie et sa fille ; le reste du curry pour lundi midi.
 
 ## 2026-12-24 jeu
 
