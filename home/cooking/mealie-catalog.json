@@ -39,6 +39,7 @@
     {"name": "farine de panification", "aliases": ["mix pour pain"], "label": "Baking"},
     {"name": "farine de seigle", "label": "Baking"},
     {"name": "filet d'agneau", "pluralName": "filets d'agneau", "label": "Viande"},
+    {"name": "foie gras de canard", "label": "Viande"},
     {"name": "fruits", "aliases": ["fruit"], "label": "Fruits & Légumes"},
     {"name": "gousse de vanille", "pluralName": "gousses de vanille", "label": "Baking"},
     {"name": "graine de lin", "pluralName": "graines de lin", "label": "Collations"},
@@ -78,7 +79,8 @@
     {"name": "son de blé", "label": "Céréales"},
     {"name": "sultanine", "pluralName": "sultanines", "label": "Fruits & Légumes"},
     {"name": "tofu fumé", "label": "Produits sains"},
-    {"name": "viande hachée", "label": "Viande"}
+    {"name": "viande hachée", "label": "Viande"},
+    {"name": "whiskey", "aliases": ["whisky"], "label": "Boissons"}
   ],
   "units": [
     {"name": "décilitre", "pluralName": "décilitres", "abbreviation": "dl"},

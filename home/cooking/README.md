@@ -162,6 +162,7 @@ constraint yet.
 | [Escalopes de poulet](recipes/escalopes-de-poulet.md) | Yes | Baseline |
 | [Gratin de spätzli au lard](recipes/gratin-de-spatzli-au-lard.md) | No — spätzli (lunch dish) | Baseline |
 | [Riz au lait au lait de coco](recipes/riz-au-lait-coco.md) | No — rice and sugar (dessert) | Baseline |
+| [Foie gras mi-cuit sous vide, vanille et whiskey](recipes/foie-gras-mi-cuit-vanille-whiskey.md) | Yes, a small slice without bread — very fatty (starter) | Guillaume's ingredients and cooking (56 °C, 1 h), other steps baseline |
 
 ## Conventions
 
@@ -201,7 +202,7 @@ constraint yet.
     tout"): keep only what the fields can't say (start at 15 h, unattended part…)
     (2026-12-09).
   - `**Catégorie :**` — one of `Plat principal`, `Accompagnement légumes`,
-    `Accompagnement féculent`, `Soupe`.
+    `Accompagnement féculent`, `Soupe`, `Entrée`, `Dessert`.
   - `**Tags :**` — from: `Assiette du soir` (fits Guillaume's evening plate, possibly
     without the carb side), the protein (`Volaille`, `Bœuf`, `Porc`, `Poisson`,
     `Végétarien`, `Protéine végétale`), `Plat de midi`, `Rapide` (≤ ~30 min),
