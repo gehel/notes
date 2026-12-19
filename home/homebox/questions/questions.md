@@ -598,3 +598,131 @@ item (or a box)?
 ![IC tubes on the drawer front](ics-components/front.jpg)
 
 **Answer:**
+
+## Potentiometers & knobs
+
+### Potentiometers & knobs: L10, M10, L9, L8, M8 (guitar tuners)
+
+Five boxes along the right edge with no label. M10, L9, L8 and M8 look like guitar tuning machines
+(chrome, some with black oval buttons). Are they? L10 holds chrome parts with black pieces that
+don't look like the others: what are they?
+
+![L10, M10, L9, L8, M8](potentiometers-knobs/guitar-tuners.jpg)
+
+**Answer:**
+
+### Potentiometers & knobs: M6
+
+Green-housed parts with a metal threaded bushing and shaft, about 9 mm, no label. Are they
+potentiometers or rotary encoders, and which value?
+
+![M6](potentiometers-knobs/M6.jpg)
+
+**Answer:**
+
+### Potentiometers & knobs: E5 (1x2), F6, F5 (rotary switches)
+
+Wafer rotary switches labelled '4' (E5), '8' (F6) and '12' (F5). Is the number the count of
+positions? And how many poles?
+
+![E5, F6, F5](potentiometers-knobs/rotary-switches.jpg)
+
+**Answer:**
+
+### Potentiometers & knobs: C3, E3, F3 (B100k) and G5, H5 (B10k 103)
+
+Three 1x2 boxes of 16 mm B100k pots (C3, E3, F3), and two 1x2 boxes of 9 mm B10k pots (G5, H5).
+What sets each box apart (shaft length or type, pins, solder lugs vs PCB), or can they be merged?
+
+![C3, E3, F3 and G5, H5](potentiometers-knobs/duplicates.jpg)
+
+**Answer:**
+
+## Misc
+
+### Misc: E11
+
+No label. Short clear tubes with something yellow inside. Mini glow sticks (fishing type)? Or
+something else?
+
+![E11](misc/E11.jpg)
+
+**Answer:**
+
+### Misc: L11
+
+No label. Bent bronze-coloured metal clips, some with a hole. What are they (fuse clips, spring
+clips, ...)?
+
+![L11](misc/L11.jpg)
+
+**Answer:**
+
+### Misc: M8, M7, M6 (ring terminals)
+
+Ring terminals for 5 mm studs. The red (M8) and blue (M6) labels both read 'Ø5mm 0.5-1.5mm²', and
+the yellow one (M7) is half hidden ('?-1.5mm²'). The usual colour code is red 0.5-1.5, blue
+1.5-2.5 and yellow 4-6 mm². Are the blue and yellow labels wrong?
+
+![M8, M7, M6](misc/ring-terminals.jpg)
+
+**Answer:**
+
+### Misc: G4 (1x2)
+
+No label. A black cable with a ribbed black handle, a flat black piece with a hole, and something
+red. What is it?
+
+![G4 (1x2)](misc/G4.jpg)
+
+**Answer:**
+
+### Misc: H5 (2x1)
+
+No label. White nylon parts: square bases, some with a snap-in post, some with a keyhole.
+Self-adhesive PCB supports, cable-tie mounts, or both?
+
+![H5 (2x1)](misc/H5.jpg)
+
+**Answer:**
+
+### Misc: A2 (1x2)
+
+No label. A bag of white cord with some purple. What is it (elastic cord, thread, string)?
+
+![A2 (1x2)](misc/A2.jpg)
+
+**Answer:**
+
+### Misc: J3 (2x1)
+
+No label. Coils of white and black cord tied with gold twist ties. Are they cables (USB, power)
+or elastic cord?
+
+![J3 (2x1)](misc/J3.jpg)
+
+**Answer:**
+
+### Misc: D1
+
+A thin pinkish sheet in a bag. The label is half hidden: '…magnetic / … Ø2?'. What is it, and
+what does the full label say?
+
+![D1](misc/D1.jpg)
+
+**Answer:**
+
+### Misc: D0 and loose parts in front of the grid
+
+Not in any cell:
+- a box of clear 5 mm LEDs standing on the drawer floor in front of D1 and sticking out past the
+  front (its item uses position `D0`);
+- two long springs in front of J1-L1;
+- a small part with two magnets in front of F1.
+
+Where should they go: another drawer, or a box in this one? And is `D0` all right as the LED
+box's position?
+
+![Front of the Misc drawer](misc/front.jpg)
+
+**Answer:**

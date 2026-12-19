@@ -722,3 +722,83 @@ interpolated from left to right.
 L1, L8, A10), and the two IC tubes full of DIP chips lying on the drawer front. Pictures in
 `questions/ics-components/` (5 JPEGs, 0.45 MB, no EXIF). README: Status count and "Drawers so
 far" updated.
+
+## `Potentiometers & knobs` and `Misc` photos received (2026-12-19)
+
+Guillaume added `potentiometer-knobs.zip` (37 photos, drawer "Potentiometers & knobs") and
+`misc.zip` (33 photos, drawer "Misc") to `home/homebox/`. Moved to `photos/` (gitignored, `git
+check-ignore` confirms both), names unchanged. Extracted to the session scratchpad only.
+
+## `Potentiometers & knobs` drawer created in Homebox (2026-12-19)
+
+From `potentiometer-knobs.zip` (one overview and 36 close-ups), same method. The overview was turned 90°;
+the close-ups needed no turn. The photo is skewed (plate slightly rotated, columns leaning), so the
+grid was fitted from measured boundaries with separate column boundaries at the back and the front
+(new `xs_front` in `build.py`). Column A touches the photo's left edge, so the map's row numbers
+are drawn just inside it.
+- **New location** `Workshop / Parts cupboard / Potentiometers & knobs` (000-708). Its
+  description holds:
+  - the grid;
+  - the label conventions (A = log, B = linear, x2 = dual gang);
+  - the multi-compartment header boxes (E10, G10, I10);
+  - the empty box M5;
+  - the 24 bare cells (most of rows 10-11, C9, I9, J9, G8-J8).
+- **New tags:** `Knob` under `Electronics`, `Guitar` under `General` (tuning machines).
+- **79 items** (000-709 to 000-787) in 72 boxes. Box sizes:
+  - 35 `1x1`, 28 `1x2`, 5 `1x3`;
+  - 2 `2x1`: the header boxes, with four compartments each, so one item per compartment;
+  - 2 `2x2`: the large knobs, MF-A03 and MF-A04.
+
+  By tag: Potentiometer 41 (single-turn and multi-turn trimmers, 16 mm and 9 mm pots), Knob 15,
+  Connector 11, Guitar 5, Switch 3, Washer 2, Nut 1, LED 1. Five items are "To identify": L10,
+  the rotary switches E5, F6 and F5, and M6.
+- **One transient API error:** HTTP 500 on the update of 000-732 (C8). The retry went through.
+- **Verified:** export before (676 rows, the one taken after `ICs & Components`) and after (756
+  rows). None of the old rows changed. The 80 new rows match the planned table. Each item has
+  exactly 1 photo, primary, titled `Bin <position>`. The 72 box photos and the map were
+  downloaded again and are byte-identical. No EXIF in the 73 files. `inventory_stats`: 738
+  items, 18 locations, 59 tags.
+
+## `Misc` drawer created in Homebox (2026-12-19)
+
+From `misc.zip` (one overview and 32 close-ups), same method. The overview was turned 90°; the
+close-ups needed no turn. The uniform grid fitted the back and the left side. Rows on the right
+side sit about 100 px higher at the front and the front columns sit about 50 px further right, so
+`ys_right` and `xs_front` were fitted to the box rims.
+- **New location** `Workshop / Parts cupboard / Misc` (000-788). Its description holds:
+  - the grid;
+  - the multi-compartment box H2 (jumper caps, six colours);
+  - `D0`, which is not a cell but a box of clear LEDs standing on the drawer floor in front of D1,
+    sticking out past the front (its photo is a fixed crop: new `crops` option in `build.py`);
+  - what lies loose in front of the grid: two long springs (in front of J1-L1) and a small black
+    finned part with two magnets (in front of F1);
+  - the 8 bare cells: H11-K11, J10, L10, L9, L5.
+- **New tags:** `Magnet`, `Bearing` and `Game` under `General`, `Bracket` under `Fastener`.
+- **75 items** (000-789 to 000-863) in 70 boxes. Box sizes:
+  - 33 `1x1`, 13 `1x2`, 1 `1x3`, 1 `1x4`;
+  - 7 `2x1`, 11 `2x2`, 4 `3x1`;
+  - the `1x3` box H2 has six compartments (jumper caps by colour), so one item per compartment.
+
+  By tag: Connector 20 (ferrules E5008 to E10-12, ring terminals, jumper caps, sockets and
+  plugs), Cable 11, General 9, Magnet 5, Fuse 4, Fuse holder 3, LED 3, Power 3, Module 2, Audio 2,
+  Adhesive 2, and one each for Appliances, Game, Nail, Plumbing, Motor, Display, Cable clip, Hook,
+  Bracket, Bearing and Heatsink. Ten items are "To identify": E11, L11, M7, M6, G4, H5, A2, J3, D1
+  and D0.
+- **Verified:** export before (756 rows, the one taken after `Potentiometers & knobs`) and after
+  (832 rows). None of the old rows changed. The 76 new rows match the planned table. Each item has
+  exactly 1 photo, primary, titled `Bin <position>`. The 70 box photos and the map were
+  downloaded again and are byte-identical. No EXIF in the 71 files. `inventory_stats`: 813 items,
+  19 locations, 63 tags. `list_tags(detail=true)` shows the parents of the six tags added today:
+  `Knob` under `Electronics`; `Guitar`, `Magnet`, `Bearing` and `Game` under `General`; `Bracket`
+  under `Fastener`.
+
+## Questions on `Potentiometers & knobs` and `Misc` (2026-12-19)
+
+13 new questions in `questions/questions.md` (82 in all):
+- `Potentiometers & knobs`, 4: the guitar tuners and the odd parts in L10, M6 (pots or encoders),
+  the rotary switches E5/F6/F5, and the duplicate boxes (C3/E3/F3 B100k, G5/H5 B10k).
+- `Misc`, 9: E11, L11, the ring terminal labels (M8/M7/M6), G4, H5, A2, J3, D1, and D0 with the
+  loose parts in front of the grid.
+
+Pictures in `questions/potentiometers-knobs/` (4 JPEGs) and `questions/misc/` (9 JPEGs), 1.28 MB
+in all, no EXIF. README: Status count, "Drawers so far" and a note on position `D0` updated.
