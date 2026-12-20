@@ -21,14 +21,19 @@ expects the `TMPDIR` line only; a legolas session wrote down `?no_tmp_dir=true` 
 string without checking the Pi (changelog, "Photos attached"). Either works; record which is there.
 
 **Open: questions on the drawers (Guillaume)**, in [questions/questions.md](questions/questions.md):
-82 questions (`Screws & nails`, `M screws`, `Connectors`, `Electronics`, `Switches`,
-`Tools & Batteries`, `ICs & Components`, `Potentiometers & knobs`, `Misc`), one picture each,
-answered inline. When
+68 questions (`M screws`, `Connectors`, `Electronics`, `Switches`, `Tools & Batteries`,
+`ICs & Components`, `Potentiometers & knobs`, `Misc`; `Screws & nails` is all answered), one
+picture each, answered inline. When
 one is answered, Claude updates the item, logs it in `changelog.md`, and removes the question and
 its picture.
 
-**For the next reorg of the drawers (Guillaume, 2026-12-18):** merge `Connectors` B8 and E9
-(DIP-28 sockets, flat pins, probably the same part).
+**For the next reorg of the drawers:**
+- merge `Connectors` B8 and E9 (DIP-28 sockets, flat pins, probably the same part; Guillaume,
+  2026-12-18);
+- throw away the screws in `M screws` H9 (Guillaume, 2026-12-20), then Claude deletes their item,
+  000-150 (`... (to scrap) · H9`);
+- `Screws & nails` H5: its sticker says SX 8x40, but it holds 4-5x50 screws; the SX 8x40 plugs are
+  in J4 (2026-12-20). Relabel or move.
 
 **2026-12-18: TLS is Let's Encrypt** (step 6, verified): no more browser warning, and the MCP
 works without a pinned CA on the desktop. `caddy-root.crt` removed from the repo. legolas's
@@ -479,7 +484,10 @@ Decided 2026-12-17 (first inventory: the workshop parts cupboard).
 - **Quantity** = count in the bin, only when it was counted. `1` means **not counted**, unless
   the notes or name say otherwise.
 - **Sizes:** from the bin's sticker, or estimated from the photo: then `~` in the name
-  (`Wood screw ~4x40 countersunk`) and `Size from` = `estimate`.
+  (`Wood screw ~4x40 countersunk`) and `Size from` = `estimate`. A size Guillaume gives in an
+  answer has `Size from` = `Guillaume` (since 2026-12-20; earlier answers kept `sticker` or
+  `estimate`). A thread Claude converts from his rough measure stays `~` and `estimate`
+  (pipe fittings: `~1/2" BSP`). Pipe threads go in `Thread` too (`1/2" BSP`).
 - **Tags:** `Electronics` > `Op-amp`, `Capacitor`, `Connector`, `IC socket`, `Fuse holder`,
   `LED holder`; `Fastener` > `Screw` (metric machine screws),
   `Wood screw` (also self-tapping), `Nail`, `Wall plug`, `Dowel`, `Hook`, `Cable clip`, `Nut`,
@@ -488,7 +496,7 @@ Decided 2026-12-17 (first inventory: the workshop parts cupboard).
 - **Custom fields:** `Package` (`DIP-8`, `Radial`, ...), `Rating` (capacitors: voltage, e.g.
   `50V`), `Thread` (`M3`, also on nuts, washers, standoffs and inserts) and `Length (mm)` for
   screws and standoffs, `Diameter (mm)` for wood screws, nails, plugs and dowels,
-  `Size from` (`sticker` or `estimate`), `Position` (`F8`), `Box` (box size). All are **text**
+  `Size from` (`sticker`, `Guillaume` or `estimate`), `Position` (`F8`), `Box` (box size). All are **text**
   fields, numbers included (see Hard-won lessons). The model number field holds the part
   number (`TL072`).
 - **Other name examples** (before the position): `Op-amp TL072 dual`,

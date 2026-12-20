@@ -10,113 +10,7 @@ the code of its front-left cell (its lowest letter and number). In each picture,
 a red frame are crops of the drawer map (the frame marks the box, its code in yellow); the others
 are close-ups. Sizes marked `~` in Homebox are estimates from the photos.
 
-## Screws & nails
-
-### Screws & nails: J5
-
-Short, thick-walled black plastic cylinders. What are they?
-
-![J5](screws-and-nails/J5.jpg)
-
-**Answer:**
-
-### Screws & nails: J8 (1x2)
-
-Female pipe couplings, brass hex and round steel. Thread size?
-
-![J8 (1x2)](screws-and-nails/J8.jpg)
-
-**Answer:**
-
-### Screws & nails: K8 (1x2)
-
-Male hex nipples. Thread size?
-
-![K8 (1x2)](screws-and-nails/K8.jpg)
-
-**Answer:**
-
-### Screws & nails: D1
-
-Small black screws in zip bags. One bag says 2x8 (or 8x2?). Size of the others?
-
-![D1](screws-and-nails/D1.jpg)
-
-**Answer:**
-
-### Screws & nails: H5 (1x2) and J4
-
-H5 says SX 8x40 (a wall plug size) but holds 2 round-head screws. Are the 2 large plugs in J4 the SX 8x40 that belong in H5?
-
-![H5 (1x2) and J4](screws-and-nails/H5-J4.jpg)
-
-**Answer:**
-
-### Screws & nails: A3
-
-Short black pan-head screws, no sticker. Size?
-
-![A3](screws-and-nails/A3.jpg)
-
-**Answer:**
-
-### Screws & nails: A2
-
-Tiny black Phillips pan-head screws, no sticker. Size?
-
-![A2](screws-and-nails/A2.jpg)
-
-**Answer:**
-
-### Screws & nails: C1
-
-One pan-head screw, no sticker. Size?
-
-![C1](screws-and-nails/C1.jpg)
-
-**Answer:**
-
-### Screws & nails: E1
-
-About 5 countersunk screws, silver and yellow zinc. Size?
-
-![E1](screws-and-nails/E1.jpg)
-
-**Answer:**
-
-### Screws & nails: Hook and M1 (1x3)
-
-A loose screw hook lies on the drawer front, outside the bins. Does it go in M1, with the other hooks?
-
-![Hook and M1 (1x3)](screws-and-nails/M1.jpg)
-
-**Answer:**
-
 ## M screws
-
-### M screws: E9
-
-No sticker: a few pan-head screws and one longer reddish button head. What size (M5?), or leftovers to throw away?
-
-![E9](m-screws/E9.jpg)
-
-**Answer:**
-
-### M screws: G9
-
-No sticker: one screw with a domed washer/cap and two small brass-coloured screws. What are they?
-
-![G9](m-screws/G9.jpg)
-
-**Answer:**
-
-### M screws: H9
-
-No sticker: zinc screws with a coarse, pointed thread. Self-tapping for plastic? Diameter and length?
-
-![H9](m-screws/H9.jpg)
-
-**Answer:**
 
 ### M screws: I9 (2x1)
 
@@ -191,15 +85,6 @@ No stickers. Box M3 (1x2): long brass standoffs, M3x50? Box L3: long black butto
 **Answer:**
 
 ## Connectors
-
-### Connectors: H11 (3x1)
-
-XLR, male and female (your answer, 2026-12-18; already in Homebox). Still open, for when you
-check: which are male, which female, and how many pins?
-
-![H11 (3x1)](connectors/H11.jpg)
-
-**Answer:**
 
 ### Connectors: L4 (1x2) and M5
 

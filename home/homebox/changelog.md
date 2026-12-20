@@ -802,3 +802,41 @@ side sit about 100 px higher at the front and the front columns sit about 50 px 
 
 Pictures in `questions/potentiometers-knobs/` (4 JPEGs) and `questions/misc/` (9 JPEGs), 1.28 MB
 in all, no EXIF. README: Status count, "Drawers so far" and a note on position `D0` updated.
+
+## Answers from Guillaume, third batch (2026-12-20)
+
+From `questions/questions.md`: 14 answers, all applied through the MCP (legolas). New `Size from`
+value `Guillaume` for sizes he gave (README, Inventory conventions).
+- `Screws & nails`:
+  - J5 (000-089): black plastic cylinders, Ø15 mm outside, 8 mm inside, 5 and 15 mm long.
+    Renamed `Spacer, plastic, black, Ø15/8 mm, 5 and 15 mm long` ("spacer" is Claude's word).
+  - J8 (000-056): couplings about 20 mm inside, "probably imperial". Read as `~1/2" BSP`
+    (20.96 mm major diameter), `Thread` = `1/2" BSP`, `Size from` = `estimate`.
+  - K8 (000-057): adapter from about 25 to about 19 mm. Read as a reducing nipple
+    `~3/4" x 1/2" BSP` (26.44 and 20.96 mm; both measures 1.5-2 mm under), `estimate`.
+  - D1 (000-126): one bag each of 2x4, 2x6, 2x8, 2x10. Kept as one item,
+    `Wood screw 2x4/2x6/2x8/2x10, black, in zip bags`.
+  - H5 (000-081): 4x50 or 5x50. Renamed `Wood screw 4x50 or 5x50, round head`; "(for SX 8x40
+    wall plugs)" dropped, the sticker is a leftover.
+  - J4 (000-102): SX 8x40 *and* SX 4x20 plugs. Split: 000-102 is now `Wall plug SX 8x40`
+    (quantity 2), new item **000-864** `Wall plug SX 4x20 · J4` (quantity 2, the count on the
+    photo; tags `Fastener`, `Wall plug`; `Box` 1x1), with J4's bin photo copied as its primary
+    photo (byte-identical, no EXIF).
+  - A3 (000-103): 3x5. A2 (000-116): Guillaume wrote "4x2"; **read as 2x4** (diameter first, a
+    2 mm long screw is unlikely), noted on the item. C1 (000-136): 4x30. E1 (000-127): 3x22,
+    quantity 6.
+  - The loose screw hook: Guillaume put it in M1 (000-115, notes updated).
+- `M screws`:
+  - E9 (000-147): M4, male and female threads. Renamed `Screw M4, assorted, male and female
+    thread`, `Thread` = `M4`, the `~25` length estimate cleared.
+  - G9 (000-149): `Screw M6x8 countersunk`.
+  - H9 (000-150): to be scrapped. Not deleted yet: renamed `... (to scrap) · H9`, and listed in
+    README, Status, "For the next reorg"; delete the item once the bin is emptied.
+- `Connectors` H11 (000-251): 3 pins, male and female in the box. Renamed
+  `XLR connector 3-pin, metal, male and female`.
+- README, Status: H5's stale sticker added to "For the next reorg".
+- **Verified:** export before (832 rows) and after (833). The only new row is 000-864. The 15
+  changed rows differ only in name, notes, quantity, `Thread`, `Diameter (mm)`, `Length (mm)` and
+  `Size from`, each as intended; `Position`, `Box`, tags and location unchanged.
+- `questions/`: the 14 questions and their pictures removed (`screws-and-nails/` is now gone);
+  68 left.
