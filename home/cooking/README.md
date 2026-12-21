@@ -158,6 +158,7 @@ constraint yet.
 | [Curry de butternut et tofu, tomate et coco](recipes/curry-butternut-tofu.md) | Yes (without the rice) | Baseline |
 | [Risotto au citron](recipes/risotto-au-citron.md) | No — rice (lunch dish) | Baseline |
 | [Escalopes de poulet](recipes/escalopes-de-poulet.md) | Yes | Baseline |
+| [Fenouil vapeur](recipes/fenouil-vapeur.md) | Yes | Baseline |
 
 ## Conventions
 
