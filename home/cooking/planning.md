@@ -303,8 +303,8 @@ repas. Le bilan de chaque repas va dans l'`## Historique` de la recette.
 
 ## 2026-12-21 lun
 
-- midi : saucisses de veau, [pâtes](recipes/pates.md), un légume pris à la Coop (sans doute
-  du fenouil). Rapide ; France mange plus tard, ça se réchauffe.
+- midi : saucisses de veau, [pâtes](recipes/pates.md), fenouil (pris à la Coop). Rapide ;
+  France mange plus tard, ça se réchauffe.
 - soir : le reste du [curry de butternut et tofu](recipes/curry-butternut-tofu.md) de
   dimanche *(restes)*, [riz](recipes/riz.md) pour les autres. Léger, avant le kendo.
 
