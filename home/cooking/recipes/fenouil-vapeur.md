@@ -2,7 +2,8 @@
 
 - **Assiette du soir de Guillaume :** oui. Le fenouil est un légume, pas un féculent.
 - **Statut :** recette de base générique, pas encore la version de Guillaume.
-- **Pour :** 4 en accompagnement, ~3 bulbes (~800 g). Le soir, une grosse part pour Guillaume.
+- **Pour :** 4 en accompagnement, ~3 bulbes (~800 g) ; 4, c'est trop
+  (2026-12-21). Le soir, une grosse part pour Guillaume.
 - **Portions :** 4
 - **Temps :** préparation 10 min, cuisson 15 min, total 25 min
 - **Catégorie :** Accompagnement légumes
@@ -32,3 +33,6 @@
 - Se réchauffe bien, à la vapeur ou au micro-ondes.
 
 ## Historique
+
+- 2026-12-21 midi — avec des saucisses de veau et des pâtes, pour 4. 4 bulbes : un peu
+  trop, 3 suffisent (Guillaume).

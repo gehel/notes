@@ -33,3 +33,4 @@
 ## Historique
 
 - 2026-11-20 soir — avec du saumon poêlé et des carottes, pour France et les enfants.
+- 2026-12-21 midi — avec des saucisses de veau et du [fenouil vapeur](fenouil-vapeur.md), pour 4.
