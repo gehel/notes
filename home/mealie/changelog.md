@@ -125,3 +125,25 @@ so `shop` needs `MEALIE_SHOPPING_LIST=Courses`.
 linked the two list items to these foods through the API. Read back: both show the label
 `Foyer`; `sync-catalog` gives `0 change(s)`. Then the same for `biscottes` (`Céréales`) and
 `fruits` (`Fruits & Légumes`): no item on `Courses` is without a label any more.
+
+## 2026-12-19 — weekend with guests: scaled, removed and single shopping items
+
+`home/cooking/scripts/mealie.py shop` gained `--scale N` (sent as Mealie's
+`recipeIncrementQuantity`) and `--remove` (Mealie's own
+`POST /households/shopping/lists/{id}/recipe/{recipe_id}/delete`, with
+`recipeDecrementQuantity`), and a new `add` command creates single items
+(`POST /households/shopping/items`). Read back after use: the curry at `--scale 2` gave
+900 g of tofu for the recipe's 450 g (`recipeScale` 2.0); removing the salmon (×1) and the
+filet mignon and spätzli (×2) deleted their items and took the merged garlic from 10 to 4
+cloves, the curry's share, with its reference intact. `add` gave `2 litres lait` and `7 œufs`,
+with no recipe reference.
+
+`sync-catalog --apply` created the foods `gousse de vanille` (Baking), `lait de coco en
+brique` (Produits sains, kept apart from canned `lait de coco` so the list does not add them
+up) and `petits pois et carottes` (Conserves). `sync-recipes` pushed
+`gratin-de-spatzli-au-lard.md` and `riz-au-lait-coco.md`, which created the category
+`Dessert`. `sync-plan` afterwards: `147 entries already in sync`.
+
+From now on, Guillaume approves the menu and the shopping changes before anything is written
+to Mealie (see `home/cooking/README.md`). The first version of this weekend (salmon, filet
+mignon) went to Mealie without that and was taken back off.

@@ -6,7 +6,8 @@ Usage:
   mealie.py sync-catalog [--apply]
   mealie.py sync-recipes [--apply] [recipes/x.md ...]
   mealie.py sync-plan [--prune] [--apply]
-  mealie.py shop [--apply] [--have A,B] DATE|recipes/x.md ...
+  mealie.py shop [--apply] [--have A,B] [--scale N] [--remove] DATE|recipes/x.md ...
+  mealie.py add [--apply] "Article : quantité, précisions" ...
 
 pull writes a read-only snapshot of Mealie to mealie/ (gitignored) and
 prints a summary.
@@ -44,7 +45,17 @@ planning.md: a day gives all its recipes, except the meals marked
 "(restes)". Mealie adds the quantities to the items already on the
 list, so do not run shop twice for the same meal. --have "Oignon,Beurre"
 gives the Articles that are already in the house: shop does not add them
-for this run.
+for this run. --scale 2 multiplies the quantities of every recipe of the
+run (Mealie's recipe scale), for guests: run shop once per meal when the
+meals need different scales. --remove takes the recipes back off the
+list, with the same --scale as when they were added (Mealie's own
+"remove recipe": it lowers the merged items, and deletes those left with
+nothing), for a meal dropped from the plan.
+
+add puts single items on the shopping list, written like a recipe
+ingredient ("Lait : 2 l", "Œufs : 7, 6 au frigo"), for what no recipe
+gives: household needs, or a quantity --have can't express (some
+already in the house, not all). The Article must be a Mealie food.
 
 The write commands only print what they would do, unless --apply is
 given.
@@ -366,6 +377,39 @@ def numbered(lines):
     return steps
 
 
+def parse_ingredient(text, cat):
+    """Parse one "Article : quantité, précisions" line.
+
+    Return (ingredient, Article); the ingredient is None when the Article
+    is not a Mealie food.
+    """
+    original = plain(text).strip()
+    optional = bool(OPTIONAL.search(original))
+    line = OPTIONAL.sub("", original)
+    article, _, description = (p.strip() for p in line.partition(":"))
+    food = cat.food.get(article.casefold())
+    if not food:
+        return None, article
+    quantity, details = split_quantity(description)
+    number, unit, rest = parse_amount(quantity, cat.unit)
+    rest = rest.lstrip("—– ").strip()
+    note = ", ".join(p for p in (rest, details) if p)
+    if optional:
+        note = (note + " (facultatif)").strip()
+    return {
+        "article": article,
+        "optional": optional,
+        "quantity": number,
+        "unit": ref(unit),
+        "food": ref(food),
+        "note": note,
+        "originalText": original,
+        "title": None,
+        "display": "",
+        "referenceId": str(uuid.uuid4()),
+    }, article
+
+
 def parse_recipe(path, cat):
     """Read a recipe file. Return (recipe fields, unknown Articles)."""
     md = path.read_text()
@@ -373,32 +417,11 @@ def parse_recipe(path, cat):
     secs = sections(md)
     ingredients, unknown = [], []
     for text in bullets(secs.get("Ingrédients", [])):
-        original = plain(text).strip()
-        optional = bool(OPTIONAL.search(original))
-        line = OPTIONAL.sub("", original)
-        article, _, description = (p.strip() for p in line.partition(":"))
-        food = cat.food.get(article.casefold())
-        if not food:
+        ingredient, article = parse_ingredient(text, cat)
+        if ingredient:
+            ingredients.append(ingredient)
+        else:
             unknown.append(article)
-            continue
-        quantity, details = split_quantity(description)
-        number, unit, rest = parse_amount(quantity, cat.unit)
-        rest = rest.lstrip("—– ").strip()
-        note = ", ".join(p for p in (rest, details) if p)
-        if optional:
-            note = (note + " (facultatif)").strip()
-        ingredients.append({
-            "article": article,
-            "optional": optional,
-            "quantity": number,
-            "unit": ref(unit),
-            "food": ref(food),
-            "note": note,
-            "originalText": original,
-            "title": None,
-            "display": "",
-            "referenceId": str(uuid.uuid4()),
-        })
     header, meta = [], {}
     for b in bullets(md.split("## ", 1)[0].splitlines()):
         m = META_BULLET.match(b)
@@ -650,9 +673,9 @@ def managed(summaries):
     return by_file
 
 
-def describe(i):
+def describe(i, scale=1):
     unit = f" {i['unit']['name']}" if i["unit"] else ""
-    qty = f"{i['quantity']:g}{unit} " if i["quantity"] is not None else ""
+    qty = f"{i['quantity'] * scale:g}{unit} " if i["quantity"] is not None else ""
     note = f" — {i['note']}" if i["note"] else ""
     return f"{qty}{i['food']['name']}{note}"
 
@@ -871,16 +894,43 @@ def cmd_shop(api, args):
         keep = [i for i in parsed["recipeIngredient"]
                 if not i["optional"] and i["article"].casefold() not in PANTRY
                 and i["article"].casefold() not in have]
-        print(f"{recipe['name']}:")
+        if args.remove:
+            print(f"REMOVE {recipe['name']}" + (f" ×{args.scale:g}" if args.scale != 1 else ""))
+            if args.apply:
+                api.post(f"/households/shopping/lists/{target['id']}/recipe/{recipe['id']}"
+                         "/delete", {"recipeDecrementQuantity": args.scale})
+            continue
+        print(f"{recipe['name']}" + (f" ×{args.scale:g}:" if args.scale != 1 else ":"))
         for i in keep:
-            print(f"  {describe(i)}")
-        bulk.append({"recipeId": recipe["id"], "recipeIncrementQuantity": 1,
+            print(f"  {describe(i, args.scale)}")
+        bulk.append({"recipeId": recipe["id"], "recipeIncrementQuantity": args.scale,
                      "recipeIngredients": [to_api(i) for i in keep]})
     warn_unused_on_hand(have, have_used)
     print(f"→ shopping list '{target['name']}'")
-    if args.apply and bulk:
+    if args.apply and bulk and not args.remove:
         api.post(f"/households/shopping/lists/{target['id']}/recipe", bulk)
     if not args.apply:
+        print("\nDry run. Run again with --apply to write.")
+
+
+def cmd_add(api, args):
+    cat = Catalog(api)
+    items = []
+    for text in args.items:
+        ingredient, article = parse_ingredient(text, cat)
+        if not ingredient:
+            sys.exit(f"No Mealie food for {article}: add it to mealie-catalog.json.")
+        items.append(ingredient)
+        print(f"  {describe(ingredient)}")
+    target = shopping_list(api, args.apply)
+    print(f"→ shopping list '{target['name']}'")
+    if args.apply:
+        for i in items:
+            api.post("/households/shopping/items", {
+                "shoppingListId": target["id"], "isFood": True,
+                "foodId": i["food"]["id"], "unitId": (i["unit"] or {}).get("id"),
+                "quantity": i["quantity"] or 0, "note": i["note"]})
+    else:
         print("\nDry run. Run again with --apply to write.")
 
 
@@ -935,7 +985,14 @@ def main():
     p = sub.add_parser("shop")
     p.add_argument("--apply", action="store_true")
     p.add_argument("--have", metavar="A,B", help="Articles already in the house, not to add")
+    p.add_argument("--scale", type=float, default=1,
+                   help="multiply the recipes' quantities (guests)")
+    p.add_argument("--remove", action="store_true",
+                   help="take the recipes back off the list")
     p.add_argument("what", nargs="+")
+    p = sub.add_parser("add")
+    p.add_argument("--apply", action="store_true")
+    p.add_argument("items", nargs="+")
     args = parser.parse_args()
     api = Api()
     {
@@ -944,6 +1001,7 @@ def main():
         "sync-recipes": cmd_sync_recipes,
         "sync-plan": cmd_sync_plan,
         "shop": cmd_shop,
+        "add": cmd_add,
     }[args.command](api, args)
 
 

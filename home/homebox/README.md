@@ -20,20 +20,34 @@ read, write and photo upload all used.
 expects the `TMPDIR` line only; a legolas session wrote down `?no_tmp_dir=true` on the storage
 string without checking the Pi (changelog, "Photos attached"). Either works; record which is there.
 
-**Open: `Screws & nails` drawer, to check on site** (positions: see "Inventory conventions"; each
-item's photo in Homebox shows its bin). When one is answered, update the item, log it in
-`changelog.md`, and remove it here:
-- What is it: J7 (black plastic cylinders), F11 (thin pins with a round head), E10 (PC fan
-  screws?). G10: threaded at both ends (double-ended dowel screws)?
-- Thread size: J3, K3. Sticker hard to read: F8 (3x12 or 3x18?), bag in D11 (2x8?).
-- Sticker that does not match: H6 (says SX 8x40, holds 2 screws; are the plugs the ones in J8?).
-- No size at all: A9, A10, C11, E11.
-- A loose hook lies on the drawer front, outside the bins: probably from M9.
-- Sizes marked `~` are estimates.
+**Open: questions on the drawers (Guillaume)**, in [questions/questions.md](questions/questions.md):
+68 questions (`M screws`, `Connectors`, `Electronics`, `Switches`, `Tools & Batteries`,
+`ICs & Components`, `Potentiometers & knobs`, `Misc`; `Screws & nails` is all answered), one
+picture each, answered inline. When
+one is answered, Claude updates the item, logs it in `changelog.md`, and removes the question and
+its picture.
+
+**For the next reorg of the drawers:**
+- merge `Connectors` B8 and E9 (DIP-28 sockets, flat pins, probably the same part; Guillaume,
+  2026-12-18);
+- throw away the screws in `M screws` H9 (Guillaume, 2026-12-20), then Claude deletes their item,
+  000-150 (`... (to scrap) · H9`);
+- `Screws & nails` H5: its sticker says SX 8x40, but it holds 4-5x50 screws; the SX 8x40 plugs are
+  in J4 (2026-12-20). Relabel or move.
 
 **2026-12-18: TLS is Let's Encrypt** (step 6, verified): no more browser warning, and the MCP
-works without a pinned CA on the desktop. `caddy-root.crt` removed from the repo. **Open
-(Guillaume):** legolas's launcher still sets `SSL_CERT_FILE` (step 6d), so the MCP fails there.
+works without a pinned CA on the desktop. `caddy-root.crt` removed from the repo. legolas's
+launcher no longer sets `SSL_CERT_FILE` (step 6d, 2026-12-18).
+
+**2026-12-18: DNS fixed (verified).** Pi-hole has `local=/homebox.home.ledcom.fr/` in
+`misc.dnsmasq_lines` (set on its host with `pihole-FTL --config`; the web UI refuses this
+option). It answers every query for the name from its local record: A `.20.70`, other types
+empty. LAN clients no longer see the public CNAME. If the local record is renamed or removed,
+change or remove the line too. Details: changelog "DNS fixed".
+
+**2026-12-18: the MCP works on legolas (verified)** after the launcher fix, the Pi-hole line and a
+reconnect (`/mcp`): `inventory_stats` and `get_item` answer through the MCP itself, with no
+workaround.
 
 **Not done, by choice:** the test from outside the LAN (Caddy's `remote_ip` check).
 
@@ -431,13 +445,16 @@ Decided 2026-12-17 (first inventory: the workshop parts cupboard).
 - **The drawer is the last location level** (Guillaume, 2026-12-17): items sit directly in
   `Workshop / Parts cupboard / <drawer>`. Rows and columns as locations were tried the same day
   and dropped: too many clicks to browse.
-- **The position is the end of the item name:** `Wood screw 4x16 countersunk · D4`. In the name
+- **The position is the end of the item name:** `Wood screw 4x16 countersunk · D8`. In the name
   because the name shows in both the card and the table views; the description shows only on cards,
   and custom fields in neither (v0.27.1). The same code is also in the `Position` field
   (Guillaume, 2026-12-17). Moving a part to another bin means changing both.
-- **Position code:** letter = column, from left to right; number = row, from back to front, seen
-  from the front. `Screws & nails`: A to M, 1 to 11 (Gridfinity units of 42 mm). A large bin has
-  the code of its back-left cell.
+- **Position code:** letter = column, from left to right; number = row, from front to back (row 1
+  along the drawer's front), seen from the front (Guillaume, 2026-12-18). A to M, 1 to 11
+  (Gridfinity units of 42 mm). A large bin has the code of its front-left cell, so that the code
+  stays its lowest letter and number (Claude's choice, same day). Until 2026-12-18 rows ran from
+  back to front: changelog entries before "Rows renumbered" use the old codes, and that entry
+  gives the conversion.
 - **`Box` field = size of the Gridfinity box**, in cells, columns x rows (`1x1` = 42x42 mm, `2x2`,
   `1x3`...), on every item, for reorganizing the boxes later (Guillaume, 2026-12-17). With the
   position, it also gives the box's span (`E1` + `2x2` = E1 to F2). An empty box has no item: list
@@ -446,19 +463,41 @@ Decided 2026-12-17 (first inventory: the workshop parts cupboard).
   `Wood screw 3x12 pan head`, `Nail 1.2x20`, `Wall plug ~6x30, grey`.
 - **In the MCP, use the asset ID or the full name with its position**: the same part can be in two
   bins.
-- **Drawers so far:** `Screws & nails`, the lowest one (inventoried from photos, 2026-12-17). The
-  drawer above it is labelled "M screws", not inventoried yet. Use the drawer's name, not a
-  number.
+- **Drawers so far:** `Screws & nails`, the lowest one (inventoried from photos, 2026-12-17),
+  `M screws` just above it (metric screws, nuts, washers, standoffs, inserts; 2026-12-18),
+  `Connectors` (2026-12-18), `Electronics`, `Switches`, `Tools & Batteries`,
+  `ICs & Components`, `Potentiometers & knobs` and `Misc` (2026-12-19). All are 13 x 11. Use the
+  drawer's name, not a number. In `ICs & Components` every box carries a handwritten label, so
+  item names follow it; there an N-like glyph means µ ("15µF") and n is written lowercase
+  ("47nF"). In `Misc`, position `D0` is not a cell: it is a box of LEDs standing in front of the
+  grid, in front of D1 (a row 0, outside the 13 x 11).
+- **Photos from Guillaume** (zips from the phone) go in `photos/`, which is gitignored: the
+  originals carry GPS EXIF. Only re-encoded crops are uploaded or committed.
+- **Questions on the inventory** go in `questions/questions.md`: one section per question, one
+  picture in `questions/<drawer>/` (map crop with the box framed in red, plus close-ups), and an
+  **Answer:** line that Guillaume fills in.
+- **Photos shot from the side:** both later drawers were photographed with the front (the drawer's
+  label) on the left of the frame. Turn the photos 90° counter-clockwise so that the front is at
+  the bottom, then grid them.
+- **One item per kind of part:** where a box's compartments hold different parts, each part is
+  its own item, with the same position and box (`M screws` M9, M6, B4, I1).
 - **Quantity** = count in the bin, only when it was counted. `1` means **not counted**, unless
   the notes or name say otherwise.
 - **Sizes:** from the bin's sticker, or estimated from the photo: then `~` in the name
-  (`Wood screw ~4x40 countersunk`) and `Size from` = `estimate`.
-- **Tags:** `Electronics` > `Op-amp`, `Capacitor`; `Fastener` > `Screw` (metric machine screws),
-  `Wood screw` (also self-tapping), `Nail`, `Wall plug`, `Dowel`, `Hook`, `Cable clip`;
-  `Plumbing`. Add a child tag per new kind of part rather than a new top-level tag.
+  (`Wood screw ~4x40 countersunk`) and `Size from` = `estimate`. A size Guillaume gives in an
+  answer has `Size from` = `Guillaume` (since 2026-12-20; earlier answers kept `sticker` or
+  `estimate`). A thread Claude converts from his rough measure stays `~` and `estimate`
+  (pipe fittings: `~1/2" BSP`). Pipe threads go in `Thread` too (`1/2" BSP`).
+- **Tags:** `Electronics` > `Op-amp`, `Capacitor`, `Connector`, `IC socket`, `Fuse holder`,
+  `LED holder`; `Fastener` > `Screw` (metric machine screws),
+  `Wood screw` (also self-tapping), `Nail`, `Wall plug`, `Dowel`, `Hook`, `Cable clip`, `Nut`,
+  `Washer`, `Standoff`, `Threaded insert`; `Plumbing`; `General`. Add a child tag per new kind of
+  part rather than a new top-level tag.
 - **Custom fields:** `Package` (`DIP-8`, `Radial`, ...), `Rating` (capacitors: voltage, e.g.
-  `50V`), `Thread` (`M3`) and `Length (mm)` for screws, `Diameter (mm)` for wood screws, nails, plugs and dowels,
-  `Size from` (`sticker` or `estimate`), `Position` (`F8`), `Box` (box size). The model number field holds the part
+  `50V`), `Thread` (`M3`, also on nuts, washers, standoffs and inserts) and `Length (mm)` for
+  screws and standoffs, `Diameter (mm)` for wood screws, nails, plugs and dowels,
+  `Size from` (`sticker`, `Guillaume` or `estimate`), `Position` (`F8`), `Box` (box size). All are **text**
+  fields, numbers included (see Hard-won lessons). The model number field holds the part
   number (`TL072`).
 - **Other name examples** (before the position): `Op-amp TL072 dual`,
   `Capacitor electrolytic 10µF 25V`, `Screw M3x10 socket head`.
@@ -495,3 +534,16 @@ Decided 2026-12-17 (first inventory: the workshop parts cupboard).
   0.27.1): they move to the top level, where `Row 1`, `Column 1`, ... become ambiguous and the MCP
   cannot target them any more. Delete from the bottom up: items, columns, rows, then the drawer.
   Compare `inventory_stats` before and after.
+- **Pass custom-field values as strings in the MCP** (2026-12-18). `create_item` and `set_fields`
+  pick the field type from the JSON type, so `{"Length (mm)": 16}` makes a *number* field, while
+  the existing ones are text. The CSV export then shows an empty cell. Use `"16"`.
+- **Pi-hole's local record covers A only; every other type goes upstream** (2026-12-18): AAAA,
+  HTTPS, MX... With a public CNAME on the same name, systemd-resolved follows it and lands on
+  Pi-hole's local `home.ledcom.fr` (HA, `.20.60`). `dig A` looks right, while `getent hosts`
+  shows the address clients really use. This is the second time (see `vpn.ledcom.fr`,
+  `home/network/changelog.md` 2026-10-30). The fix is `local=/<name>/` in Pi-hole's
+  `misc.dnsmasq_lines`, set on the Pi-hole host (`pihole-FTL --config`); the web UI refuses it.
+- **When the MCP cannot connect, its functions still work from a script** (2026-12-18): import
+  `homebox_mcp` from `~/.local/share/homebox-mcp` (legolas) with `HOMEBOX_URL` and `HOMEBOX_TOKEN`
+  set, and call `create_item`, `attach_document`, `export_csv`... as plain functions. The API in
+  v0.27 is `/api/v1/entities` (`/locations/tree` is a 404; it is `/entities/tree`).

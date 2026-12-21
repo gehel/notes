@@ -44,7 +44,8 @@ the router is its DMZ host, so IPv4 is double-NATed and IPv6 uses NAT66 on the d
 
 **DNS and NTP are self-contained** — no LAN device needs the public internet for either.
 Pi-hole (`192.168.20.40`) is every device's resolver. For anything it doesn't know, it
-conditionally forwards to the router (`192.168.0.0/16` → `192.168.10.1`), which keeps a live
+conditionally forwards to the router (`192.168.0.0/16` → `192.168.10.1`; as of 2026-12-18 only
+reverse lookups do, finding 45), which keeps a live
 `<hostname>.home.ledcom.fr` entry for every bound DHCP lease, via a `lease-script` on all three
 DHCP servers. NTP works the same way: the router runs an NTP server, `chain=input` accepts it
 from all three VLANs, and every device should use its own VLAN's gateway for time (DHCP option
@@ -107,6 +108,9 @@ re-baseline are done.
 - 44: the router's `device-mode` `home` turns off the scheduler, fetch, the sniffer and RoMON.
   Proposal: `basic`, which needs a physical button press and a reboot. First, the next
   `dump-configs.sh` shows every device's mode.
+- 45: Pi-hole sends forward lookups of DHCP lease names (`<host>.home.ledcom.fr`) to public DNS,
+  not to the router; only reverse lookups reach it. Check `dns.revServers` on Pi-hole and the
+  router's upstream before changing anything.
 - Older, informational: 22 (`connection-state=new` on `chain=input`), 25 (`home.ledcom.fr`
   DDNS, reported fixed, not reconciled; `vpn.ledcom.fr` is now a hand-kept A record).
 
@@ -550,3 +554,12 @@ one accept each in `users2services`/`iot2services`. IPv6 has no such chains yet.
   cache flush cannot catch this. Wait past the TTL and query again. Clients use `vpn.ledcom.fr`,
   a plain A record at Gandi. The phone's app resolves once, at tunnel start, so the phone works
   with either name (2026-10-30).
+- **A Pi-hole local record answers only its own type; every other type for that name is
+  forwarded.** If the name also has a public CNAME, AAAA and HTTPS queries bring it back.
+  systemd-resolved then follows the CNAME for the whole lookup, so a CNAME to `home.ledcom.fr`
+  lands on HA (`192.168.20.60`). `dig A` looks right, while `getent hosts` shows what clients
+  really get (`homebox.home.ledcom.fr`, 2026-12-18). Fix: `local=/<name>/` in Pi-hole's
+  `misc.dnsmasq_lines`. Pi-hole then answers every type for that name from its local record, and
+  the types it has no record for get an empty answer. Tested on dnsmasq 2.92 (see
+  `home/homebox/changelog.md`). Any new public name that also gets a Pi-hole local record needs
+  the same line.

@@ -301,6 +301,25 @@ repas. Le bilan de chaque repas va dans l'`## Historique` de la recette.
   Pas de volaille, de choux ni de riz après le repas de midi. La courge et les pommes de terre
   cuisent ensemble à 200 °C ; le halloumi se poêle en dernier.
 
+## 2026-12-19 sam
+
+- midi : Guillaume seul — rien à planifier.
+- soir : [œufs au plat](recipes/oeufs-brunch.md) (8 : 3 pour Guillaume, 2 pour France, 2 pour
+  Oscar, 1 pour Augustin), [carottes rôties](recipes/carottes-roties.md) (~1 kg),
+  [pommes de terre bouillies](recipes/pommes-de-terre-bouillies.md) pour France et les
+  enfants. En dessert, [riz au lait de coco](recipes/riz-au-lait-coco.md) pour France et les
+  enfants (recette ×2, 8 ramequins : le reste pour dimanche midi), à lancer l'après-midi.
+
+## 2026-12-20 dim
+
+- midi : avec une amie et sa fille (3–4 ans, pas comptée), 5 personnes :
+  [gratin de spätzli au lard](recipes/gratin-de-spatzli-au-lard.md), sans crème, avec une
+  grande conserve de petits pois et carottes, [spätzli](recipes/spatzli.md) de la recette de
+  base (500 g de farine, 5 œufs). En dessert, le reste du riz au lait de samedi.
+- soir : [curry de butternut et tofu](recipes/curry-butternut-tofu.md) (recette ×2 :
+  2 butternuts, ~900 g de tofu), [riz](recipes/riz.md) pour les autres (3 mesures). Toujours
+  avec l'amie et sa fille ; le reste du curry pour lundi soir.
+
 ## 2026-12-21 lun
 
 - midi : saucisses de veau, [pâtes](recipes/pates.md),

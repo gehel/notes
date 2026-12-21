@@ -39,7 +39,9 @@
     {"name": "farine de panification", "aliases": ["mix pour pain"], "label": "Baking"},
     {"name": "farine de seigle", "label": "Baking"},
     {"name": "filet d'agneau", "pluralName": "filets d'agneau", "label": "Viande"},
+    {"name": "foie gras de canard", "label": "Viande"},
     {"name": "fruits", "aliases": ["fruit"], "label": "Fruits & Légumes"},
+    {"name": "gousse de vanille", "pluralName": "gousses de vanille", "label": "Baking"},
     {"name": "graine de lin", "pluralName": "graines de lin", "label": "Collations"},
     {"name": "graine de pavot", "pluralName": "graines de pavot", "label": "Collations"},
     {"name": "huile de tournesol", "label": "Oils"},
@@ -47,6 +49,7 @@
     {"name": "légumes", "aliases": ["légume"], "label": "Fruits & Légumes"},
     {"name": "jus de légumes", "label": "Boissons"},
     {"name": "lait écrémé en poudre", "label": "Produits laitiers"},
+    {"name": "lait de coco en brique", "aliases": ["boisson coco"], "label": "Produits sains"},
     {"name": "lardons", "label": "Charcuterie"},
     {"name": "lessive", "label": "Foyer"},
     {"name": "levure chimique", "label": "Baking"},
@@ -66,6 +69,7 @@
       ],
       "label": "Fruits & Légumes"
     },
+    {"name": "petits pois et carottes", "label": "Conserves"},
     {"name": "piment d'Espelette", "label": "Épices"},
     {"name": "pâte feuilletée", "label": "Produits cuisinés"},
     {"name": "pâtes", "label": "Céréales"},
@@ -77,7 +81,8 @@
     {"name": "son de blé", "label": "Céréales"},
     {"name": "sultanine", "pluralName": "sultanines", "label": "Fruits & Légumes"},
     {"name": "tofu fumé", "label": "Produits sains"},
-    {"name": "viande hachée", "label": "Viande"}
+    {"name": "viande hachée", "label": "Viande"},
+    {"name": "whiskey", "aliases": ["whisky"], "label": "Boissons"}
   ],
   "units": [
     {"name": "décilitre", "pluralName": "décilitres", "abbreviation": "dl"},
