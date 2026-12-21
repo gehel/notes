@@ -301,6 +301,13 @@ repas. Le bilan de chaque repas va dans l'`## Historique` de la recette.
   Pas de volaille, de choux ni de riz après le repas de midi. La courge et les pommes de terre
   cuisent ensemble à 200 °C ; le halloumi se poêle en dernier.
 
+## 2026-12-21 lun
+
+- midi : saucisses de veau, [pâtes](recipes/pates.md), un légume pris à la Coop (sans doute
+  du fenouil). Rapide ; France mange plus tard, ça se réchauffe.
+- soir : le reste du [curry de butternut et tofu](recipes/curry-butternut-tofu.md) de
+  dimanche *(restes)*, [riz](recipes/riz.md) pour les autres. Léger, avant le kendo.
+
 ## 2026-12-24 jeu
 
 - midi : [bœuf bourguignon](recipes/boeuf-bourguignon.md) (ajouté dans Mealie).
