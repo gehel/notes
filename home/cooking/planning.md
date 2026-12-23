@@ -328,6 +328,19 @@ repas. Le bilan de chaque repas va dans l'`## Historique` de la recette.
 - soir : le reste du [curry de butternut et tofu](recipes/curry-butternut-tofu.md) de
   dimanche *(restes)*, [riz](recipes/riz.md) pour les autres. Léger, avant le kendo.
 
+## 2026-12-23 mer
+
+- soir : [poulet sauce moutarde](recipes/poulet-sauce-moutarde.md),
+  [brocoli vapeur](recipes/brocoli-vapeur.md) (~1 kg), [pâtes](recipes/pates.md) pour France et
+  les enfants. Tout sur la plaque : le four reste libre pour le bourguignon de jeudi.
+
 ## 2026-12-24 jeu
 
-- midi : [bœuf bourguignon](recipes/boeuf-bourguignon.md) (ajouté dans Mealie).
+- midi : 6 personnes : [bœuf bourguignon](recipes/boeuf-bourguignon.md) au jarret, à cuire la
+  veille (3 h 30 à 4 h), 8 os à moelle rôtis à part (15–20 min à 220 °C),
+  [purée de pommes de terre](recipes/puree-pommes-de-terre.md) (recette ×2 : 2 kg), pain
+  italien maison (machine à pain, menu 2, taille M, 1 h 55 sans départ différé : à lancer vers
+  9 h 30), [plateau de fromages](recipes/plateau-de-fromages.md) (~400 g), chips au paprika.
+- soir : [sardines en boîte](recipes/sardines-en-boite.md) (2 boîtes),
+  [carottes rôties](recipes/carottes-roties.md) (~1 kg), [riz](recipes/riz.md) pour France et
+  les enfants.

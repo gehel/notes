@@ -72,5 +72,10 @@
 - La [purée](puree-pommes-de-terre.md) et les légumes rôtis se font pendant la dernière
   demi-heure.
 - Les restes se congèlent bien.
+- Avec du jarret de bœuf : ~1,5 kg sans os, ou ~2 kg avec os. Il est plus ferme que le
+  paleron : compter 3 h 30 à 4 h à 150 °C.
+- Avec des os à moelle : ne pas les mettre dans la cocotte dès le début, la moelle fondrait
+  dans la sauce. Les rôtir à part 15–20 min à 220 °C, et les servir avec de la fleur de sel et
+  du pain.
 
 ## Historique

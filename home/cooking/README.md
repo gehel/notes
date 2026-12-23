@@ -164,6 +164,8 @@ constraint yet.
 | [Riz au lait au lait de coco](recipes/riz-au-lait-coco.md) | No — rice and sugar (dessert) | Baseline |
 | [Foie gras mi-cuit sous vide, vanille et whiskey](recipes/foie-gras-mi-cuit-vanille-whiskey.md) | Yes, a small slice without bread — very fatty (starter) | Guillaume's ingredients and cooking (56 °C, 1 h), other steps baseline |
 | [Fenouil vapeur](recipes/fenouil-vapeur.md) | Yes | Baseline |
+| [Brocoli vapeur](recipes/brocoli-vapeur.md) | Yes | Baseline |
+| [Sardines en boîte](recipes/sardines-en-boite.md) | Yes (without the rice) | Baseline |
 
 ## Conventions
 
