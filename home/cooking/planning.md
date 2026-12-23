@@ -332,12 +332,12 @@ repas. Le bilan de chaque repas va dans l'`## Historique` de la recette.
 
 - soir : [poulet sauce moutarde](recipes/poulet-sauce-moutarde.md),
   [brocoli vapeur](recipes/brocoli-vapeur.md) (~1 kg), [pâtes](recipes/pates.md) pour France et
-  les enfants. Tout sur la plaque : le four reste libre pour le bourguignon de jeudi.
+  les enfants. Tout sur la plaque.
 
 ## 2026-12-24 jeu
 
-- midi : 6 personnes : [bœuf bourguignon](recipes/boeuf-bourguignon.md) au jarret, à cuire la
-  veille (3 h 30 à 4 h), 8 os à moelle rôtis à part (15–20 min à 220 °C),
+- midi : 6 personnes : [bœuf bourguignon](recipes/boeuf-bourguignon.md) au jarret, à la
+  mijoteuse, 8 os à moelle ajoutés 20 min avant de servir,
   [purée de pommes de terre](recipes/puree-pommes-de-terre.md) (recette ×2 : 2 kg), pain
   italien maison (machine à pain, menu 2, taille M, 1 h 55 sans départ différé : à lancer vers
   9 h 30), [plateau de fromages](recipes/plateau-de-fromages.md) (~400 g), chips au paprika.

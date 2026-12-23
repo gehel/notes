@@ -5,13 +5,14 @@
   [purée de pommes de terre](puree-pommes-de-terre.md) ; Guillaume prend plus de viande et un
   légume en plus (par exemple des [choux de Bruxelles rôtis](choux-de-bruxelles-rotis.md)).
   Attention au gras : dégraisser la sauce avant de servir (voir les étapes).
-- **Statut :** recette de base générique, pas encore la version de Guillaume.
+- **Statut :** cuisson de Guillaume (mijoteuse, os à moelle ajoutés à la fin, 2026-12-23) ; le
+  reste est une recette de base générique.
 - **Pour :** toute la famille, avec un peu de restes : ~1,5 kg de bœuf.
 - **Portions :** 6
-- **Temps :** préparation 45 min, cuisson 3 h, total 3 h 30
+- **Temps :** préparation 45 min, cuisson 8 h, total 9 h
 - **Catégorie :** Plat principal
 - **Tags :** Assiette du soir, Bœuf, Se réchauffe
-- **Ustensiles :** Cocotte, Four, Poêle
+- **Ustensiles :** Mijoteuse, Cocotte, Poêle, Casserole
 
 ## Ingrédients
 
@@ -24,7 +25,8 @@
 - Ail : 3 gousses, écrasées
 - Concentré de tomates : 1 cs
 - Vin rouge : 75 cl, un bourgogne ou un autre rouge corsé
-- Bouillon de bœuf : ~3 dl
+- Bouillon de bœuf : ~1,5 dl, ~3 dl au four
+- Os à moelle : 8 (facultatif)
 - Thym : quelques branches
 - Laurier : 2 feuilles
 - Huile d'olive : 2 cs
@@ -51,31 +53,31 @@
    concentré de tomates, cuire 1 min en remuant.
 5. Verser un verre de vin et gratter le fond pour décoller les sucs. Ajouter le reste du vin,
    porter à ébullition et laisser bouillir ~5 min.
-6. Remettre la viande et les lardons. Ajouter le bouillon (la viande doit être presque
-   couverte), le thym et le laurier.
-7. Couvrir et cuire au four à 150 °C (ou à feu très doux) **~2 h 30–3 h**, jusqu'à ce que la
-   viande se défasse à la fourchette.
+6. Mettre les légumes au fond de la mijoteuse, puis la viande, les lardons, le vin, le
+   bouillon, le thym et le laurier. La viande doit être presque couverte, pas plus : rien ne
+   s'évapore dans une mijoteuse.
+7. Couvrir et cuire **~8 h sur « low »**, ou ~5 h sur « high », sans soulever le couvercle,
+   jusqu'à ce que la viande se défasse à la fourchette.
 8. Pendant la dernière demi-heure : faire dorer les champignons et les petits oignons dans le
    beurre, dans une poêle bien chaude.
 9. Sortir la viande et les carottes avec une écumoire. Retirer le thym et le laurier. Laisser
-   reposer la sauce quelques minutes et retirer le gras qui remonte à la surface avec une
-   louche. Faire réduire la sauce à découvert ~10–15 min, jusqu'à ce qu'elle nappe la
-   cuillère. Goûter, rectifier l'assaisonnement.
-10. Remettre la viande, les carottes, les champignons et les oignons dans la sauce. Réchauffer
-    et servir avec du persil.
+   reposer la sauce quelques minutes et retirer le gras avec une louche. La faire réduire à
+   découvert dans une casserole ~15–20 min, jusqu'à ce qu'elle nappe la cuillère. Goûter,
+   rectifier l'assaisonnement.
+10. Remettre le tout dans la mijoteuse avec les champignons et les oignons. Ajouter les os à
+    moelle 20 min avant de servir. Servir avec du persil.
 
 ## Notes
 
-- Commencer vers 15 h pour un repas vers 19 h.
+- Au four, sans mijoteuse : en cocotte couverte à 150 °C, ~2 h 30–3 h.
 - Encore meilleur réchauffé : on peut le faire la veille. Le gras fige au frigo et se retire
   alors facilement.
 - La [purée](puree-pommes-de-terre.md) et les légumes rôtis se font pendant la dernière
   demi-heure.
 - Les restes se congèlent bien.
 - Avec du jarret de bœuf : ~1,5 kg sans os, ou ~2 kg avec os. Il est plus ferme que le
-  paleron : compter 3 h 30 à 4 h à 150 °C.
-- Avec des os à moelle : ne pas les mettre dans la cocotte dès le début, la moelle fondrait
-  dans la sauce. Les rôtir à part 15–20 min à 220 °C, et les servir avec de la fleur de sel et
-  du pain.
+  paleron : au four, compter 3 h 30 à 4 h à 150 °C.
+- Os à moelle : pas dès le début, la moelle fondrait dans la sauce. Les servir avec de la
+  fleur de sel et du pain.
 
 ## Historique
