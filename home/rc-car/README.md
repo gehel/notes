@@ -5,7 +5,8 @@ with OpenTX Companion (`companion23`).
 
 **Active work:** none. The car model is set up and was verified on the bench on 2026-11-22
 (see "Checks before the first run"). On 2026-12-06 the steering was inverted and SB got three
-speed modes. Still open: take a backup of the final configuration (see "Backups"). History is
+speed modes. On 2026-12-24 the steering range was limited to ±70 in the config. Still open:
+check the ±70 steering limit on the car (no buzzing or binding at full lock), and take a backup of the final configuration (see "Backups"). History is
 in [`changelog.md`](changelog.md).
 
 ## Hardware
@@ -92,8 +93,9 @@ Create the model in an empty slot so the existing models stay untouched.
 
 **Outputs tab**
 - CH1: **Invert** ticked (since 2026-12-06: right stick left turned the car right). Subtrim 0.
-  Use **Subtrim** to make the car drive straight, and lower **Min/Max** if the servo buzzes or
-  binds at full lock. OpenTX reverses the channel *after* subtrim and Min/Max, so toggling
+  **Min -70, Max +70** (since 2026-12-24) to limit the steering range. OpenTX scales the output
+  to these limits, so the full stick travel stays usable. Lower them if the servo buzzes or
+  binds at full lock. Use **Subtrim** to make the car drive straight. OpenTX reverses the channel *after* subtrim and Min/Max, so toggling
   Invert moves an existing subtrim to the other side. Recheck tracking after toggling it.
 - CH2: leave it alone. The ESC learns its direction and range during calibration. The speed
   modes live in the input so that this range stays the one the ESC learned.
@@ -124,7 +126,7 @@ There's no main battery voltage, because the ESC sends no telemetry. RxBt stays 
 until the pack is nearly empty, so the ESC's low-voltage cutoff is what protects the LiPo.
 
 Before writing to the radio, check the model in Companion's **Simulator**: steering moves CH1
-only, throttle moves CH2 only, SA holds CH2 at 0, and full throttle up/down gives CH2 ±100,
+only (±70 at full stick), throttle moves CH2 only, SA holds CH2 at 0, and full throttle up/down gives CH2 ±100,
 ±50 and ±20 in SB's three positions. Then use **Write Models and Settings to Radio**.
 
 ## Registering and binding the receiver (on the radio)
@@ -194,7 +196,9 @@ Added on 2026-12-06:
 - The `.otx` file is a zip of raw OpenTX 2.3 structs, so you can check a change by
   `unzip`-ing it and diffing `xxd` dumps of the model file. The car is `MODELS/model3.bin`
   (named `car`). Offsets in that file: mixes at `0x39` (20 bytes each), outputs at `0x539`
-  (11 bytes per channel, Invert = bit 12 of the 16-bit word at +4), inputs at `0x699`
+  (11 bytes per channel: the 32-bit little-endian word at +0 holds Min in bits 0–10 and Max in
+  bits 11–21, both signed, in 0.1% steps, as offsets from -100 and +100; Invert = bit 12 of the
+  16-bit word at +4), inputs at `0x699`
   (17 bytes per line), logical switches at `0xD59`, special functions at `0xF99`.
 - To run Companion in English on this French system:
   `env LC_ALL=C.UTF-8 LANGUAGE=en companion23`. No `en_*` locale is installed, but `C.UTF-8`

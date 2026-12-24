@@ -48,3 +48,12 @@
   `SF1` (the SA safety override) is on `SA↑`, and SB full speed is on `SB↓`. Recorded both in
   the README.
 - Documented in the README how to decode the `.otx` model file to check a change.
+
+## 2026-12-24
+
+- Limited the steering range: CH1 Min -70 / Max +70 in the Outputs tab (was ±100). Saved over
+  `frsky-taranis-x-lite-pro.otx`. Checked by decoding the file: Min -70.0, Max +70.0, Invert
+  still on, Subtrim 0. Nothing else changed in the car model, and `model1`/`model2` are
+  untouched. Two adjacent bytes also changed in the radio settings (`radio.bin`, offset
+  `0x56`), not identified.
+- Still to do: confirm on the car that full lock is right on both sides.
