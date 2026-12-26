@@ -5720,3 +5720,19 @@ Guillaume's). Steps, checks and test: `home/homebox/README.md` (Status) and
   Details: `home/homebox/changelog.md`.
 - New finding 45 (`config-review.md`): Pi-hole sends forward lookups of DHCP lease names to
   public DNS. Only reverse lookups reach the router. The README's DNS paragraph now points to it.
+
+## Public IP changed after a power cut, WireGuard down: finding 25 (2026-12-26)
+
+After a power cut on the evening of 2026-12-25, the phone's WireGuard no longer worked. The
+public IP had changed from `178.192.223.49` to `178.198.149.142` (`api.ipify.org`, `ifconfig.me`,
+`icanhazip.com`, from legolas on the LAN), while `home` and `vpn` still had the old address on all
+three Gandi name servers the next morning. **Nothing had updated `home`** (finding 25).
+
+Guillaume changed the A records of `home`, `vpn` and `signaire` at Gandi by hand. Checked:
+all three give `178.198.149.142`, TTL 300, on the three Gandi name servers, `1.1.1.1` and
+`8.8.8.8`; Pi-hole gives the new address for `vpn` and its LAN records for `home` and `signaire`.
+HA answers `200` on the new address, tested from inside the LAN only.
+
+Guillaume then reported the VPN working again (2026-12-26). The router itself was not checked, so
+there is no `last-handshake` evidence here (SSH from legolas: `Host key verification failed`).
+Finding 25 stays open: nothing updates the records automatically.

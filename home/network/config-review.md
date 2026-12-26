@@ -73,6 +73,13 @@ decided: add `vpn` to whatever updates `home`, once that is identified (Home Ass
 runs `device-mode` `home`, which already refuses `/tool/sniffer`: check that `fetch` is allowed
 before designing that.
 
+**Happened again, 2026-12-26: nothing updates `home`.** A power cut on 2026-12-25 changed the
+public IP to `178.198.149.142`. The next morning `home` and `vpn` still had `178.192.223.49` at
+Gandi, so WireGuard was down until Guillaume changed `home`, `vpn` and `signaire` by hand. This
+contradicts the 2026-09-22 report and the 2026-10-30 inference above. Whatever fixes this must
+cover all three names. Proposal, not decided: a small script on signaire calling Gandi's
+LiveDNS API, on a timer.
+
 Found 2026-09-11, during the Internet-Box replacement (see `changelog.md`). The record is a
 plain A record at Gandi, manually maintained — nothing watches for the ISP-assigned public IP
 changing and updates it. The box swap changed the public IP *twice* in one day (once from the
