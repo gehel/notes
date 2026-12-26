@@ -65,6 +65,7 @@
     {"name": "os à moelle", "label": "Viande"},
     {"name": "pain d'épice", "aliases": ["pain d'épices"], "label": "Céréales"},
     {"name": "passata", "label": "Conserves"},
+    {"name": "pile 9V", "pluralName": "piles 9V", "label": "Foyer"},
     {
       "name": "oignon grelot",
       "pluralName": "oignons grelots",

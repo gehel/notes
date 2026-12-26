@@ -147,3 +147,9 @@ up) and `petits pois et carottes` (Conserves). `sync-recipes` pushed
 From now on, Guillaume approves the menu and the shopping changes before anything is written
 to Mealie (see `home/cooking/README.md`). The first version of this weekend (salmon, filet
 mignon) went to Mealie without that and was taken back off.
+
+## 2026-12-26 — 9V battery on the shopping list
+
+Added the food `pile 9V` (label `Foyer`) to `home/cooking/mealie-catalog.json`, ran
+`sync-catalog --apply`, then `add --apply "pile 9V : 1"`. Read back: `1 pile 9V` on `Courses`,
+unchecked, label `Foyer`.

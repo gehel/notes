@@ -166,6 +166,7 @@ constraint yet.
 | [Fenouil vapeur](recipes/fenouil-vapeur.md) | Yes | Baseline |
 | [Brocoli vapeur](recipes/brocoli-vapeur.md) | Yes | Baseline |
 | [Sardines en boîte](recipes/sardines-en-boite.md) | Yes (without the rice) | Baseline |
+| [Pâtes au brocoli, pois chiches et citron](recipes/pates-brocoli-pois-chiches.md) | No — pasta and legumes (lunch dish) | Baseline |
 
 ## Conventions
 
