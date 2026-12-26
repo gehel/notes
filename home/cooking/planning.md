@@ -349,14 +349,15 @@ repas. Le bilan de chaque repas va dans l'`## Historique` de la recette.
 
 - midi : [pâtes au brocoli, pois chiches et citron](recipes/pates-brocoli-pois-chiches.md),
   carottes en crudité. Guillaume avec les enfants, France n'est pas là.
-- soir : [cabillaud au four sur lit de poireaux fondus](recipes/cabillaud-poireaux-fondus.md)
-  (2 poireaux seulement), [carottes rôties](recipes/carottes-roties.md) (~800 g),
-  [pommes de terre bouillies](recipes/pommes-de-terre-bouillies.md) pour France et les
-  enfants. Les carottes d'abord au four, le cabillaud à la fin.
+- soir : [hauts de cuisse de poulet, carottes et oignons](recipes/hauts-de-cuisse-poulet-actifry.md)
+  à l'Actifry, [pommes de terre bouillies](recipes/pommes-de-terre-bouillies.md) pour France et
+  les enfants.
 
 ## 2026-12-27 dim
 
 - midi : pizza maison ([pâte à pizza](recipes/pate-a-pizza.md)), tomate, mozzarella, jambon et
   champignons. Guillaume avec les enfants, France n'est pas là. Pâte à lancer vers 10 h 30.
-- soir : [gratin de chou-fleur et brocoli au gruyère](recipes/gratin-chou-fleur-brocoli.md),
-  [pain](recipes/pain.md) maison pour France et les enfants.
+- soir : [saumon poêlé, peau croustillante](recipes/saumon-poele.md),
+  [brocoli vapeur](recipes/brocoli-vapeur.md) avec le chou-fleur (ceux prévus pour le gratin),
+  2 poireaux fondus, [pain](recipes/pain.md) maison pour France et les enfants. Le saumon en
+  dernier.

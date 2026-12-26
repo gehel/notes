@@ -167,6 +167,8 @@ constraint yet.
 | [Brocoli vapeur](recipes/brocoli-vapeur.md) | Yes | Baseline |
 | [Sardines en boîte](recipes/sardines-en-boite.md) | Yes (without the rice) | Baseline |
 | [Pâtes au brocoli, pois chiches et citron](recipes/pates-brocoli-pois-chiches.md) | No — pasta and legumes (lunch dish) | Baseline |
+| [Hauts de cuisse de poulet à l'Actifry, carottes et oignons](recipes/hauts-de-cuisse-poulet-actifry.md) | Yes (without the potatoes) | Guillaume's idea, baseline quantities and steps |
+| [Saumon poêlé, peau croustillante](recipes/saumon-poele.md) | Yes | Guillaume's idea, baseline quantities and steps |
 
 ## Conventions
 
