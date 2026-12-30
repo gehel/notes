@@ -361,3 +361,24 @@ repas. Le bilan de chaque repas va dans l'`## Historique` de la recette.
   [brocoli vapeur](recipes/brocoli-vapeur.md) avec le chou-fleur (ceux prévus pour le gratin),
   2 poireaux fondus, [pain](recipes/pain.md) maison pour France et les enfants. Le saumon en
   dernier.
+
+## 2026-12-30 mer
+
+- midi : restes de pizza, de gratin de brocoli et de bœuf bourguignon.
+- soir : [moules marinières, fenouil et carottes](recipes/moules-marinieres.md),
+  [frites de patates douces](recipes/frites-patates-douces.md) pour France et les enfants. À 4.
+
+## 2026-12-31 jeu
+
+- midi : [pâtes au citron, parmesan et petits pois](recipes/pates-citron-parmesan-petits-pois.md),
+  avec des [pâtes fraîches maison](recipes/pates-fraiches.md) (recette ×2,5 : 625 g de
+  farine, 225 g d'eau ; 3 portions pour midi, 2 pour le soir). À 3.
+- soir : [Saint-Jacques snackées au citron](recipes/saint-jacques-snackees.md),
+  [purée de carottes](recipes/puree-de-carottes.md),
+  [fondue de poireaux](recipes/fondue-de-poireaux.md), le reste des pâtes fraîches pour ceux qui
+  mangent des féculents. À 3. Les Saint-Jacques en dernier.
+
+## 2027-01-01 ven
+
+- midi : pique-nique à 3 : pain (acheté le 31), jambon, fromage, carottes en crudités (~250 g),
+  thé froid, Coca Zéro, Rivella.

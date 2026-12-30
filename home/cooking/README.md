@@ -15,7 +15,7 @@ holds the household constraints every meal plan has to respect, and links everyt
 - **Known tastes:** Augustin doesn't love halloumi, but accepts it pan-fried.
 - **Everything is homemade** — spätzli, etc. Baselines should assume cooking from scratch,
   not bought shortcuts.
-- **Kitchen:** rice cooker, bread machine, Actifry — homemade bread doesn't tie up the oven.
+- **Kitchen:** rice cooker, bread machine, pasta machine, Actifry — homemade bread doesn't tie up the oven.
 - **Guillaume's diet: no carbs in the evening.** Everyone else does eat carbs. So a
   typical dinner is a shared low-carb main (protein + veg) that everyone eats, plus a carb
   side that only France and the kids eat. Guillaume makes up the missing volume with extra
@@ -169,6 +169,13 @@ constraint yet.
 | [Pâtes au brocoli, pois chiches et citron](recipes/pates-brocoli-pois-chiches.md) | No — pasta and legumes (lunch dish) | Baseline |
 | [Hauts de cuisse de poulet à l'Actifry, carottes et oignons](recipes/hauts-de-cuisse-poulet-actifry.md) | Yes (without the potatoes) | Guillaume's idea, baseline quantities and steps |
 | [Saumon poêlé, peau croustillante](recipes/saumon-poele.md) | Yes | Guillaume's idea, baseline quantities and steps |
+| [Moules marinières, fenouil et carottes](recipes/moules-marinieres.md) | Yes (without the fries) | Baseline |
+| [Frites de patates douces](recipes/frites-patates-douces.md) | No — carb side | Guillaume's idea, baseline quantities and steps |
+| [Pâtes fraîches maison](recipes/pates-fraiches.md) | No — carb side (fine at lunch) | Guillaume's version (pasta machine, no eggs) |
+| [Pâtes au citron, parmesan et petits pois](recipes/pates-citron-parmesan-petits-pois.md) | No — pasta and legumes (lunch dish) | Guillaume's idea, baseline quantities and steps |
+| [Saint-Jacques snackées au citron](recipes/saint-jacques-snackees.md) | Yes | Guillaume's idea, baseline quantities and steps |
+| [Purée de carottes](recipes/puree-de-carottes.md) | Yes | Baseline |
+| [Fondue de poireaux](recipes/fondue-de-poireaux.md) | Yes | Baseline |
 
 ## Conventions
 
