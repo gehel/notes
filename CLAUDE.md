@@ -52,6 +52,9 @@ document in the area:
 README holds the household constraints (notably Guillaume's no-carbs-in-the-evening diet) and
 its own conventions; the findings/changelog/dump conventions below don't apply to it.
 
+`home/vacations/` holds the family's packing list for trips, pushed to the Mealie
+shopping list `Vacations` by its `sync-mealie.py`. Same exception: those conventions don't apply to it.
+
 These documents exist so work can resume from the files alone, with no memory of prior
 sessions, which drives their conventions:
 

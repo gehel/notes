@@ -153,3 +153,31 @@ mignon) went to Mealie without that and was taken back off.
 Added the food `pile 9V` (label `Foyer`) to `home/cooking/mealie-catalog.json`, ran
 `sync-catalog --apply`, then `add --apply "pile 9V : 1"`. Read back: `1 pile 9V` on `Courses`,
 unchecked, label `Foyer`.
+
+## 2026-12-31 — shopping list `Vacations`
+
+Created the list `Vacations` through the API, with the 56 lines of the packing list in
+`home/vacations/README.md` as free-text items (no food, no label: they are not groceries),
+prefixed with who they are for. Read back: 56 items, same text and order as the file.
+
+Later that day, deleted `Oscar : carte Disney` from it, a duplicate of `Famille : cartes
+Disneyland Paris`. Read back: 55 items, same as the file.
+
+Then added the 14 suggestions Guillaume accepted, and renumbered the positions so each sits
+with its section. Read back: 69 items, same text and order as the file.
+
+Added `Famille : moulin à café` and `Famille : café`. Read back: 71 items, same as the file.
+
+Then replaced the prefixes with labels and real quantities (Guillaume's request), through the new
+`home/vacations/sync-mealie.py`: created the labels `Oscar`, `Augustin`, `Guillaume`, `Enfants`
+and `Famille`, first in the label order of `Vacations` only. Tested on a temporary list, since
+deleted: Mealie merges items with the same text even when their labels differ, so the script ends
+each section's items with a different number of zero-width spaces. Read back: 71 items under the
+right labels, nothing merged; a second run gives `0 to add, 0 to update`.
+
+Then replaced the zero-width spaces with a visible suffix (Guillaume's request), only on texts used
+in several sections: `pyjamas (Oscar)`, `pyjamas (Augustin)`. 25 items renamed in place. Read back:
+the same 71 items, checks and quantities unchanged, no zero-width space left; a second run gives
+`0 to add, 0 to update`.
+
+Added `appareil dentaire` for Oscar. A second run gives `0 to add, 0 to update` (72 items).
