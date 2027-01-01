@@ -5736,3 +5736,59 @@ HA answers `200` on the new address, tested from inside the LAN only.
 Guillaume then reported the VPN working again (2026-12-26). The router itself was not checked, so
 there is no `last-handshake` evidence here (SSH from legolas: `Host key verification failed`).
 Finding 25 stays open: nothing updates the records automatically.
+
+## legolas road-warrior VPN: laptop side prepared (2027-01-01)
+
+Guillaume is travelling, with legolas on the phone's hotspot. `router.home.ledcom.fr` gives
+`NXDOMAIN` there: expected, the name exists only on the home DNS. `vpn.ledcom.fr` resolves to
+`178.198.149.142`.
+
+Created on legolas: NetworkManager profile `wg-home` (`192.168.50.5/32`, endpoint
+`vpn.ledcom.fr:51820`, otherwise as x1's), through libnm, without activating it. Public key
+`gje3Pj8b6H0PFi1iC6Dq5Cwj+bO9rY7KfRBNrZc2cXA=`. Checked: `autoconnect` is off, and the
+stored private key gives that public key.
+
+**Not done:** `peer4` on the router and the `mgmt` entry (commands in [vpn.md](vpn.md)'s
+"legolas" section). The tunnel has not been tested.
+
+### legolas VPN working: endpoint changed to the IP address (2027-01-01)
+
+First activation failed: `ping: sendmsg: Destination address required`, no packet sent.
+NetworkManager's log shows exactly 10 s in `config` (10:48:05 to 10:48:15), consistent with the
+lookup of `vpn.ledcom.fr` timing out, then DNS switched to the tunnel. Why the lookup timed out is
+not known: the name resolved normally on the same wifi afterwards. Endpoint in `wg-home` changed to
+`178.198.149.142:51820`.
+
+Verified from legolas on an outside wifi (`_WIFI_LYRIA`), tunnel up: `192.168.50.1` 4/4 pings,
+57 ms; `api.ipify.org` gives `178.198.149.142`; `home.ledcom.fr` gives `192.168.20.60` (Pi-hole);
+TCP 22 on `192.168.10.1` connects. So `peer4` is on the router. Not checked: the router's own
+output, an SSH login, and the phone's hotspot. Tunnel brought down after the test.
+
+### legolas VPN: endpoint back to `vpn.ledcom.fr` (2027-01-01)
+
+Guillaume's call: no hardcoded IP. The first test was on a train, so a flaky network is the likely
+cause of the lookup timeout (not proven). `wg-home` set back to `vpn.ledcom.fr:51820`.
+
+Verified on the same wifi, three activations in a row: each up in under 150 ms, `192.168.50.1`
+answers (3/4, 4/4, 4/4 pings), `api.ipify.org` gives `178.198.149.142`. Each was brought down after
+about 5 s, so a long-running tunnel is not tested.
+
+### legolas VPN: router side reviewed (2027-01-01)
+
+Output pasted by Guillaume, from an SSH session on the router, legolas's tunnel up:
+- `peer4`: legolas's public key, `allowed-address=192.168.50.5/32`, `responder=yes`, no keepalive,
+  `current-endpoint-address=212.133.41.49`, `rx=694.1KiB tx=6.5MiB last-handshake=58s`.
+- `peer1` to `peer3` have the documented keys and addresses. `peer2` (x1) and `peer3` (France's
+  iPhone) show `rx=0 tx=0` and no handshake: not connected since the counters last started.
+- `mgmt`: `192.168.50.5` present (`creation-time=2027-01-01 10:47:36`, `dynamic=no`),
+  `192.168.50.4` absent, as intended. `192.168.10.6` (staging address) is still there.
+- The four `in-interface=wireguard1` dispatch jumps are present; `admin` has
+  `address=192.168.10.0/24,192.168.50.0/24`.
+
+Missing: the comments on `peer4` and on the `mgmt` entry, left out when typing on the phone.
+Added by
+Guillaume the same day and read back: `;;; legolas, kid's laptop` on `peer4`, `;;; legolas, via
+wireguard1` on `192.168.50.5` in `mgmt`.
+
+Left: `192.168.50.5` in `mgmt` on the switches and ap-main, if legolas should manage them over the
+tunnel.

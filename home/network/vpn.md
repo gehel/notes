@@ -34,6 +34,7 @@ Recorded so they are not re-litigated:
 | Phone tunnel address | `192.168.50.2/32` |
 | x1 (laptop) tunnel address | `192.168.50.3/32`, router peer `peer2`, endpoint `vpn.ledcom.fr` (see "x1" below) |
 | France's iPhone tunnel address | `192.168.50.4/32`, router peer `peer3`, endpoint `vpn.ledcom.fr`, **not in `mgmt`** (see "France's iPhone" below) |
+| legolas (laptop) tunnel address | `192.168.50.5/32`, router peer `peer4`, endpoint `vpn.ledcom.fr` (see "legolas" below) |
 | Persistent keepalive | 25s on the phone (it is usually behind carrier-grade NAT). Phone side only since 2026-10-28: the router's `peer1` has no keepalive and `responder=yes`, so it never starts a handshake (`config-review.md` finding 42) |
 | NAT | **None needed.** The existing `chain=srcnat action=masquerade out-interface-list=WAN` rule (`firewall.md`'s NAT table, rule 0) has no source restriction, so `wireguard1`-sourced traffic already gets masqueraded on its way out. |
 | `chain=input` | One new accept, `protocol=udp dst-port=51820 in-interface-list=WAN connection-state=new`, placed **before** rule 6 (`defconf: drop all from WAN`) — anything after that rule never sees WAN-sourced packets at all. |
@@ -206,6 +207,31 @@ Decided (Guillaume, 2026-12-09):
   opens. Pi-hole answers `192.168.20.70`, so this goes through
   `users2services: signaire HTTPS (8443)` from a source outside `mgmt`, the check that rule
   still lacks.
+
+## legolas (kid's laptop, Ubuntu)
+
+**Status, 2027-01-01: working and verified** from an outside wifi (`changelog.md`). Same
+NetworkManager profile as x1 (`wg-home`, above, full tunnel, `autoconnect=false`, endpoint
+`vpn.ledcom.fr:51820`), with `address1=192.168.50.5/32`. The endpoint stays a name, no hardcoded
+IP (Guillaume's call, 2027-01-01).
+
+If the tunnel comes up but `ping` says `sendmsg: Destination address required`, the lookup of
+`vpn.ledcom.fr` failed during activation (seen once, on a train). DNS then goes into a tunnel that
+has no endpoint. Take `wg-home` down and up again.
+
+The private key was generated on legolas and is only in that profile. legolas's public key:
+`gje3Pj8b6H0PFi1iC6Dq5Cwj+bO9rY7KfRBNrZc2cXA=`.
+
+Router side, from the phone over its own tunnel (SSH to `192.168.10.1`, not a name):
+```
+/interface/wireguard/peers/add interface=wireguard1 name=peer4 comment="legolas, kid's laptop" allowed-address=192.168.50.5/32 responder=yes public-key="gje3Pj8b6H0PFi1iC6Dq5Cwj+bO9rY7KfRBNrZc2cXA="
+```
+Management access, as legolas has at home (`.10.94`). Applied on the router 2027-01-01:
+```
+/ip/firewall/address-list/add list=mgmt address=192.168.50.5 comment="legolas, via wireguard1"
+```
+The switches and ap-main have their own `mgmt` lists and need the same line to be managed from
+legolas over the tunnel.
 
 ## Open / not yet decided
 
