@@ -25,6 +25,7 @@ France has her own list: she is not in this one.
 ## Trips
 
 - **Paris, 2027-01-01 to 2027-01-10.** Clothes for 6 days, washed there.
+  Forgotten, added to the list for next time: evening trousers for Guillaume, coffee scale.
 
 ## Liste
 
@@ -90,6 +91,7 @@ France has her own list: she is not in this one.
 - 2 paires de chaussures
 - bonnet
 - gants
+- pantalon pour le soir
 
 ### Enfants
 
@@ -114,3 +116,4 @@ France has her own list: she is not in this one.
 - sac à dos
 - moulin à café
 - café
+- balance à café
